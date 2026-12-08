@@ -28,6 +28,7 @@
     <string name="filler" formatted="true">Filler</string>
     <string name="duration_format" formatted="true">%d min</string>
     <string name="app_name">MUHITCine</string>
+    <string name="app_brand_tagline">Movies • Anime • More</string>
     <string name="play_with_app_name">Play with MUHITCine</string>
     <string name="title_home">Home</string>
     <string name="title_search">Search</string>
