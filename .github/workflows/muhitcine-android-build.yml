@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - muhitcine-branding
+      - muhitcine-full-ui-redesign
   workflow_dispatch:
 
 permissions:
