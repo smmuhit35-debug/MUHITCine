@@ -1,0 +1,8 @@
+{
+  "name": "MUHITCine Extensions",
+  "description": "CloudStream-compatible extension catalogue for MUHITCine. Provider packages are served from their upstream repository.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/plugins.json"
+  ]
+}
