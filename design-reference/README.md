@@ -1,6 +1,6 @@
 # MUHITCine UI design references
 
-The original `MUHITCine Phone.html` and `MUHITCine TV.html` prototypes are preserved as source files in the user's ChatGPT Library from the earlier project handoff. They have not been modified.
+The original `MUHITCine Phone.html` and `MUHITCine TV.html` prototypes are committed at the repository root as unchanged design-reference snapshots. See [Phone HTML](../MUHITCine%20Phone.html) and [TV HTML](../MUHITCine%20TV.html).
 
 They are the visual/interaction references for the Phone and Android TV experiences. The demo content arrays (`D`, `R`, and `SEAS`) have been normalized into [`catalog/demo-catalog.json`](../catalog/demo-catalog.json).
 
