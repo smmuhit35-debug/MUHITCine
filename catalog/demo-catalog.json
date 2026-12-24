@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "source": "Extracted from the MUHITCine Phone and TV HTML prototypes. All titles and providers below are fictional demo data, not real catalog entries or playable streams.",
+  "titles": [
+    {
+      "id": "harbor-lights",
+      "title": "Harbor Lights",
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "description": "A night ferry captain realises every passenger on her last crossing is hiding the same secret.",
+      "artworkHue": 8
+    },
+    {
+      "id": "neon-orchard",
+      "title": "Neon Orchard",
+      "genres": [
+        "Sci-fi",
+        "Thriller"
+      ],
+      "description": "In a city that grows food on its skyscrapers, a harvest inspector finds a crop that should not exist.",
+      "artworkHue": 150
+    },
+    {
+      "id": "the-quiet-season",
+      "title": "The Quiet Season",
+      "genres": [
+        "Drama"
+      ],
+      "description": "Three siblings reopen the family ski lodge for one final winter.",
+      "artworkHue": 210
+    },
+    {
+      "id": "paper-moons",
+      "title": "Paper Moons",
+      "genres": [
+        "Anime",
+        "Fantasy"
+      ],
+      "description": "A cartographer’s apprentice discovers maps that redraw themselves.",
+      "artworkHue": 280
+    },
+    {
+      "id": "delta-run",
+      "title": "Delta Run",
+      "genres": [
+        "Action"
+      ],
+      "description": "A courier races a flood front across six border crossings.",
+      "artworkHue": 30
+    },
+    {
+      "id": "salt-and-ember",
+      "title": "Salt & Ember",
+      "genres": [
+        "Comedy",
+        "Food"
+      ],
+      "description": "Two rival chefs are forced to share one food truck.",
+      "artworkHue": 350
+    },
+    {
+      "id": "low-orbit",
+      "title": "Low Orbit",
+      "genres": [
+        "Sci-fi"
+      ],
+      "description": "The crew of a decaying station vote on whether to go home.",
+      "artworkHue": 190
+    },
+    {
+      "id": "afterglow",
+      "title": "Afterglow",
+      "genres": [
+        "Romance"
+      ],
+      "description": "Two lighthouse keepers, one season, no radio.",
+      "artworkHue": 320
+    },
+    {
+      "id": "kite-season",
+      "title": "Kite Season",
+      "genres": [
+        "Family"
+      ],
+      "description": "A village flies kites to talk to the mountain.",
+      "artworkHue": 60
+    },
+    {
+      "id": "midnight-ledger",
+      "title": "Midnight Ledger",
+      "genres": [
+        "Crime"
+      ],
+      "description": "An accountant follows a trail of rounding errors to a syndicate.",
+      "artworkHue": 240
+    },
+    {
+      "id": "tidewater",
+      "title": "Tidewater",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "A year inside the world’s last hand-run salt marsh.",
+      "artworkHue": 170
+    },
+    {
+      "id": "brass-garden",
+      "title": "Brass Garden",
+      "genres": [
+        "Anime",
+        "Slice of life"
+      ],
+      "description": "Robots tend the gardens of a city that has forgotten them.",
+      "artworkHue": 100
+    }
+  ],
+  "phoneSections": [
+    {
+      "id": "continue-watching",
+      "title": "Continue watching",
+      "titleIndexes": [
+        0,
+        3,
+        6,
+        9,
+        1
+      ],
+      "progress": [
+        0.62,
+        0.2,
+        0.85,
+        0.4,
+        0.1
+      ]
+    },
+    {
+      "id": "provider-a-trending",
+      "title": "Trending on Provider A",
+      "titleIndexes": [
+        1,
+        4,
+        7,
+        10,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "provider-b-anime",
+      "title": "Anime from Provider B",
+      "titleIndexes": [
+        3,
+        11,
+        8,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "recently-added",
+      "title": "Recently added",
+      "titleIndexes": [
+        9,
+        2,
+        5,
+        7,
+        10,
+        4
+      ]
+    }
+  ],
+  "tvSections": [
+    {
+      "id": "continue-watching",
+      "title": "Continue watching",
+      "titleIndexes": [
+        0,
+        3,
+        6,
+        9,
+        1
+      ],
+      "progress": [
+        0.62,
+        0.2,
+        0.85,
+        0.4,
+        0.1
+      ]
+    },
+    {
+      "id": "provider-a-trending",
+      "title": "Trending on Provider A",
+      "titleIndexes": [
+        1,
+        4,
+        7,
+        10,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "top-10-today",
+      "title": "Top 10 today",
+      "titleIndexes": [
+        3,
+        6,
+        1,
+        11,
+        0,
+        9,
+        5,
+        8,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "provider-b-anime",
+      "title": "Anime from Provider B",
+      "titleIndexes": [
+        3,
+        11,
+        8,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "recently-added",
+      "title": "Recently added",
+      "titleIndexes": [
+        9,
+        2,
+        5,
+        7,
+        10,
+        4
+      ]
+    }
+  ],
+  "seasons": [
+    [
+      "Pilot",
+      "The Crossing",
+      "What the Tide Left",
+      "Quiet Hours",
+      "Static",
+      "Last Light"
+    ],
+    [
+      "Return Tide",
+      "Salt Lines",
+      "Open Water",
+      "Lanternfall",
+      "The Long Way",
+      "Home Port"
+    ]
+  ],
+  "playerOptions": {
+    "qualities": [
+      "Provider A • 1080p",
+      "Provider A • 720p",
+      "Provider B • 1080p"
+    ],
+    "subtitles": [
+      "Off",
+      "English",
+      "Bangla",
+      "Español"
+    ],
+    "speeds": [
+      1,
+      1.25,
+      1.5,
+      2,
+      0.75
+    ],
+    "audio": [
+      "English 5.1",
+      "Original",
+      "Bangla"
+    ],
+    "aspectRatios": [
+      "Fit",
+      "Fill",
+      "Zoom",
+      "16:9"
+    ],
+    "sleepTimer": [
+      "Off",
+      "15 min",
+      "30 min",
+      "60 min",
+      "End of episode"
+    ],
+    "subtitleSizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ]
+  },
+  "sampleSubtitleLines": [
+    "I thought the ferry had stopped running years ago.",
+    "It did. That is why nobody is supposed to be here.",
+    "Then explain the lights on the water.",
+    "Keep your voice down. They can hear everything."
+  ]
+}
