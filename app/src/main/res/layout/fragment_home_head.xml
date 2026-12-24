@@ -26,6 +26,14 @@
 
         </androidx.viewpager2.widget.ViewPager2>
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/background_shadow"
+            android:clickable="false"
+            android:focusable="false" />
+
         <include layout="@layout/loading_hero_banner" />
 
         <LinearLayout
