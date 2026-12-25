@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0e1424;color:#f4f4f6;font-family:system-ui,sans-serif;padding-bottom:76px}
+#top{padding:14px 18px 8px;font-weight:700;font-size:20px;color:#2fbf8f}
+.hero{margin:6px 18px;height:300px;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#16161d center/cover}
+.hero h1{font-size:28px;margin-bottom:10px;text-shadow:0 1px 8px #000}
+button{font:600 14px system-ui;border:0;background:none;color:inherit}
+.hero button{align-self:flex-start;padding:11px 20px;border-radius:10px;background:#f4f4f6;color:#111}
+h2{font-size:16px;margin:18px 18px 10px}
+.trk{display:flex;gap:10px;padding:0 18px;overflow-x:auto}
+.c{flex:0 0 112px;text-align:left}
+.c i{display:block;height:165px;border-radius:12px;background:#16161d center/cover}
+.c span{display:block;font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#101016;border-top:1px solid #23232d}
+nav button{flex:1;padding:14px 0;color:#a4a4b0;font-size:11px}
+#msg{padding:30px 18px;color:#a4a4b0}
+</style>
+<div id="top">MuhitCine</div><div id="main"><div id="msg">Loading…</div></div>
+<nav><button onclick="scrollTo(0,0)" style="color:#2fbf8f">Home</button><button onclick="M.close()">Search, Library, Extensions</button><button onclick="location.reload()">Refresh</button></nav>
+<script>
+function el(t,c,x){const e=document.createElement(t);e.className=c||'';e.textContent=x||'';return e}
+const bg=(e,u)=>{if(u)e.style.backgroundImage='linear-gradient(transparent 55%,#0008),url('+JSON.stringify(u)+')'};
+const open_=x=>M.open(x.u,x.a,x.n);
+function render(rows){
+ const m=document.getElementById('main');m.textContent='';
+ rows=rows.filter(r=>r.l.length);
+ if(!rows.length){m.append(el('div','','Kono list pawa jayni. Extensions theke plugin download kore Refresh din.'));m.firstChild.id='msg';return}
+ const f=rows[0].l[0],h=el('div','hero'),b=el('button','','▶ Play');
+ bg(h,f.p);b.onclick=()=>open_(f);h.append(el('h1','',f.n),b);m.append(h);
+ for(const r of rows){const t=el('div','trk');
+  for(const x of r.l){const c=el('button','c'),i=el('i');bg(i,x.p);c.append(i,el('span','',x.n));c.onclick=()=>open_(x);t.append(c)}
+  m.append(el('h2','',r.n),t)}
+}
+M.load();
+</script>
