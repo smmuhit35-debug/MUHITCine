@@ -1,3 +1,17 @@
+# MUHITCine
+
+**MUHITCine Extensions Repository**
+
+The MUHITCine extension repository provides a CloudStream-compatible repository manifest for the MUHITCine Android streaming app.
+
+- **Repository manifest (repo.json):** https://raw.githubusercontent.com/smmuhit35-debug/MUHITCine/muhitcine-repository/repo.json
+- **GitHub repository:** https://github.com/smmuhit35-debug/MUHITCine
+- **Repository branch:** `muhitcine-repository`
+
+Add the manifest URL above in the app's Extensions / Add Repository screen, if supported by the installed build. The current manifest references the upstream Phisher CloudStream plugin list; it is not yet an independently maintained provider catalogue.
+
+---
+
 # CloudStream
 
 **⚠️ Warning: By default, this app doesn't provide any video sources; you have to install extensions to add functionality to the app.**
