@@ -1,5 +1,9 @@
 name: MUHITCine APK
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - muhitcine/phase-1-ui
 permissions:
   contents: read
 jobs:
