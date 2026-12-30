@@ -16,7 +16,8 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPaddingRelative(dp(18), 0, dp(8), 0)
+        setPaddingRelative(dp(18), dp(7), dp(8), dp(7))
+        background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xB50B0D1D.toInt(), 0x99300B2D.toInt())).apply { setStroke(dp(1), 0x44FFFFFF); cornerRadius = dp(20).toFloat() }
         val wordmark = LinearLayout(context).apply {
             orientation = HORIZONTAL
             importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
@@ -59,7 +60,7 @@ internal fun attachPhoneIndicator(
     bar.isItemActiveIndicatorEnabled = false
     val thickness = (3 * bar.resources.displayMetrics.density).toInt()
     val line = android.graphics.drawable.GradientDrawable().apply {
-        setColor(0xff2fbf8f.toInt())
+        setColor(0xffc23cff.toInt())
         cornerRadius = thickness.toFloat()
     }
     bar.overlay.add(line)
