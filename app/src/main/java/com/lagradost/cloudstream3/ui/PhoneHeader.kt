@@ -16,23 +16,20 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPaddingRelative(dp(18), dp(7), dp(8), dp(7))
-        background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xB50B0D1D.toInt(), 0x99300B2D.toInt())).apply { setStroke(dp(1), 0x44FFFFFF); cornerRadius = dp(20).toFloat() }
+        setPaddingRelative(dp(18), 0, dp(8), 0)
         val wordmark = LinearLayout(context).apply {
-            orientation = HORIZONTAL
+            orientation = VERTICAL
             importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         }
-        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xffff3f83.toInt())) {
+        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xff2fbf8f.toInt())) {
             wordmark.addView(TextView(context).apply {
                 text = label
                 setTextColor(tint)
-                textSize = 21f
+                textSize = 18f
                 includeFontPadding = false
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
             })
         }
-        wordmark.background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0x993D176B.toInt(), 0x99220C28.toInt())).apply { cornerRadius = dp(16).toFloat(); setStroke(dp(1), 0x66FFFFFF) }
-        wordmark.setPadding(dp(12), dp(8), dp(12), dp(8))
         addView(wordmark, LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         shortcut(R.drawable.netflix_download, R.string.title_downloads, R.id.navigation_downloads)
         shortcut(R.drawable.settings_icon_selector, R.string.title_settings, R.id.navigation_settings)
@@ -45,7 +42,7 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
             setColorFilter(0xfff4f4f6.toInt())
             val ripple = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
-            background = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(0x553A1B52); setStroke(dp(1), 0x55FFFFFF) }
+            setBackgroundResource(ripple.resourceId)
             setOnClickListener { it.findNavController().navigate(destination) }
         }, LinearLayout.LayoutParams(dp(48), dp(48)))
     }
@@ -60,7 +57,7 @@ internal fun attachPhoneIndicator(
     bar.isItemActiveIndicatorEnabled = false
     val thickness = (3 * bar.resources.displayMetrics.density).toInt()
     val line = android.graphics.drawable.GradientDrawable().apply {
-        setColor(0xffc23cff.toInt())
+        setColor(0xff2fbf8f.toInt())
         cornerRadius = thickness.toFloat()
     }
     bar.overlay.add(line)
