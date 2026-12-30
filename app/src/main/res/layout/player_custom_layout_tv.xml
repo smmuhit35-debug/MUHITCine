@@ -1201,4 +1201,38 @@
         </androidx.recyclerview.widget.RecyclerView>
     </LinearLayout>
 
+
+    <!--
+        PlayerCustomLayoutBinding is shared with the phone layout. Keep the
+        phone-only binding IDs present in the TV variant so ViewBinding.bind()
+        can inflate the TV player without throwing a missing-view exception.
+        The TV layout uses its own remote-friendly controls above.
+    -->
+    <ImageButton
+        android:id="@+id/cine_player_settings"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        android:focusable="false"
+        android:clickable="false"
+        tools:ignore="ContentDescription" />
+
+    <ImageButton
+        android:id="@+id/player_rew"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        android:focusable="false"
+        android:clickable="false"
+        tools:ignore="ContentDescription" />
+
+    <ImageButton
+        android:id="@+id/player_ffwd"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        android:focusable="false"
+        android:clickable="false"
+        tools:ignore="ContentDescription" />
+
 </FrameLayout>
