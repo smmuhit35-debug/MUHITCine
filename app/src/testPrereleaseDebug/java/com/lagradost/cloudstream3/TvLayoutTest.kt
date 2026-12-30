@@ -48,6 +48,8 @@ class TvLayoutTest {
         bar.connect(nav) {}
         nav.addOnDestinationChangedListener { _, dest, _ -> bar.selectDestination(dest.id) }
         bar.visibility = View.VISIBLE
+        // The overlay has no composition in this detached layout fixture.
+        shared.composeView.visibility = View.GONE
         tv.root.measure(
             View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
