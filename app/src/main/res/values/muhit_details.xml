@@ -1,0 +1,4 @@
+<resources>
+    <string name="muhit_my_list">+ My list</string>
+    <string name="muhit_sources">Sources\nStreams come from extensions installed through your repositories.</string>
+</resources>

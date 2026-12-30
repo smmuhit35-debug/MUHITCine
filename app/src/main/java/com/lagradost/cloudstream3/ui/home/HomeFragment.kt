@@ -990,6 +990,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         val target =
             if (holder != null && holder.isVisible && holder.y >= 0f) R.id.home_change_api
             else View.NO_ID
+        val header = activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)
+        if (header?.isShown == true) {
+            binding?.homeChangeApi?.nextFocusUpId = header.getChildAt(1)?.id ?: View.NO_ID
+            return
+        }
         val rail = activity?.findViewById<View>(R.id.nav_rail_view) ?: return
         rail.nextFocusRightId = target
         for (focusView in arrayOf(
@@ -1036,7 +1041,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             currentFocus.id == R.id.home_change_api ||
             currentFocus.id == R.id.home_preview_reload_provider ||
             currentFocus.id == R.id.home_preview_search_button -> {
-                activity?.findViewById<View>(R.id.navigation_home)?.requestFocus()
+                activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)?.focusHome()
             }
             // Case 3: Any other location -> Use default back behavior
             else -> helper.runDefault()

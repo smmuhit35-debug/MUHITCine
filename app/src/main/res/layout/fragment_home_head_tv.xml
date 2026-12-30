@@ -34,42 +34,36 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/home_preview_info_btt"
                 android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_marginStart="10dp"
+                android:layout_height="212dp"
+                android:layout_marginStart="30dp"
                 android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
+                android:layout_marginEnd="30dp"
 
                 android:backgroundTint="@color/transparent"
                 android:focusable="true"
-                android:foreground="@drawable/outline_drawable"
+                android:foreground="@drawable/muhit_tv_focus"
                 android:nextFocusLeft="@id/home_preview_hidden_prev_focus"
                 android:nextFocusRight="@id/home_preview_hidden_next_focus"
                 android:nextFocusUp="@id/home_change_api"
                 android:nextFocusDown="@id/home_watch_child_recyclerview"
 
-                app:cardCornerRadius="@dimen/rounded_image_radius">
-
-                <androidx.viewpager2.widget.ViewPager2
-                    android:id="@+id/home_preview_viewpager"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:descendantFocusability="blocksDescendants"
-                    android:orientation="horizontal">
-
-                </androidx.viewpager2.widget.ViewPager2>
-
-                <include layout="@layout/loading_hero_banner" />
+                app:cardCornerRadius="16dp">
 
                 <LinearLayout
-                    android:id="@+id/home_preview_viewpager_text"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/player_gradient_tv"
+                    android:orientation="horizontal">
+                <LinearLayout
+                    android:id="@+id/home_preview_viewpager_text"
+                    android:layout_width="0dp"
+                    android:layout_weight="7"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/muhit_tv_panel"
                     android:layout_gravity="bottom"
                     android:layout_marginStart="@dimen/navbar_width"
-                    android:gravity="bottom"
+                    android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="14dp">
 
                     <ImageView
                         android:id="@+id/home_background_poster_watermark_badge_holder"
@@ -83,14 +77,15 @@
 
 
                     <TextView
-                        android:textColor="@color/textColor"
+                        android:textColor="#F4F4F6"
                         android:id="@+id/home_preview_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:textSize="25sp"
+                        android:textSize="24sp"
+                        android:textAllCaps="true"
                         android:textStyle="bold"
                         android:shadowColor="#B0000000"
                         android:shadowDx="0"
@@ -142,10 +137,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
-                        android:maxLines="3"
+                        android:maxLines="2"
                         android:paddingBottom="5dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/textColor"
+                        android:textSize="13sp"
+                        android:textColor="#F4F4F6"
                         android:shadowColor="#B0000000"
                         android:shadowDx="0"
                         android:shadowDy="2"
@@ -170,6 +165,28 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="3"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/muhit_hero"
+                        android:clipToOutline="true">
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/home_preview_viewpager"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:descendantFocusability="blocksDescendants"
+                    android:orientation="horizontal">
+
+                </androidx.viewpager2.widget.ViewPager2>
+
+                <include layout="@layout/loading_hero_banner" />
+
+
+                    </FrameLayout>
+                </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <View

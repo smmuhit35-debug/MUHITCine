@@ -563,14 +563,16 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }*/
 
         binding?.apply {
-            navRailView.isVisible = isNavVisible && isLandscape() && !isLayout(PHONE)
+            navRailView.isVisible = false
+            cineTvBar.isVisible = isNavVisible && isLayout(TV or EMULATOR)
+            cineTvBar.selectDestination(destination.id)
             navView.isVisible = isNavVisible && (!isLandscape() || isLayout(PHONE))
             navHostFragment.apply {
                 val marginPx = resources.getDimensionPixelSize(R.dimen.nav_rail_view_width)
                 layoutParams =
                     (navHostFragment.layoutParams as ViewGroup.MarginLayoutParams).apply {
                         marginStart =
-                            if (isNavVisible && isLandscape() && isLayout(TV or EMULATOR)) marginPx else 0
+                            if (navRailView.isVisible) marginPx else 0
                     }
             }
 
@@ -1700,6 +1702,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
+        if (isLayout(TV or EMULATOR)) {
+            binding?.cineTvBar?.connect(navController) { showAccountSelectLinear() }
+        }
 
         navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, bundle: Bundle? ->
             // Intercept search and add a query
@@ -1739,6 +1744,11 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 menu.add(Menu.NONE, R.id.navigation_settings_extensions, Menu.NONE, R.string.extensions)
                     .setIcon(R.drawable.muhit_extensions)
                 setBackgroundResource(R.drawable.muhit_tabs)
+                itemIconSize = (20 * resources.displayMetrics.density).toInt()
+                itemPaddingTop = (7 * resources.displayMetrics.density).toInt()
+                itemPaddingBottom = (6 * resources.displayMetrics.density).toInt()
+                itemTextAppearanceInactive = R.style.MuhitTabLabel
+                itemTextAppearanceActive = R.style.MuhitTabLabel
                 com.lagradost.cloudstream3.ui.attachPhoneIndicator(this, navController)
                 val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
                 itemIconTintList = ColorStateList(states, intArrayOf(0xff2fbf8f.toInt(), 0xffa4a4b0.toInt()))
@@ -1746,7 +1756,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_LABELED
             }
             itemRippleColor = rippleColor
-            itemActiveIndicatorColor = rippleColor
+            itemActiveIndicatorColor = ColorStateList.valueOf(0x00000000)
             setupWithNavController(navController)
             setOnItemSelectedListener { item ->
                 onNavDestinationSelected(

@@ -18,7 +18,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/primaryBlackBackground">
+    android:background="#0E1424">
 
     <FrameLayout
         android:id="@+id/background_poster_holder"
@@ -32,7 +32,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
             android:layout_width="match_parent"
             android:layout_height="275dp"
             android:layout_gravity="center"
-            android:alpha="0.8"
+            android:alpha="0.46"
             android:scaleType="matrix"
             app:cropYCenterOffsetPct="0.20"
             tools:src="@drawable/profile_bg_dark_blue" />
@@ -189,7 +189,8 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     android:gravity="center_vertical"
                     android:singleLine="true"
                     android:textColor="?attr/textColor"
-                    android:textSize="25sp"
+                    android:textSize="30sp"
+                    android:textAllCaps="true"
                     android:textStyle="bold"
                     tools:text="The Perfect Run The Perfect Run" />
 
@@ -325,6 +326,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_movie_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_movie_button"
                         android:nextFocusDown="@id/result_description"
@@ -351,6 +353,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_series_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_series_button"
                         android:nextFocusDown="@id/result_description"
@@ -377,6 +380,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_resume_series_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_resume_series_button"
                         android:nextFocusDown="@id/result_description"
@@ -403,6 +407,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_trailer_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_trailer_button"
                         android:nextFocusDown="@id/result_description"
@@ -427,6 +432,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_bookmark_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_bookmark_Button"
                         android:nextFocusDown="@id/result_description"
@@ -451,6 +457,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_favorite_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_favorite_Button"
                         android:nextFocusDown="@id/result_description"
@@ -475,6 +482,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_subscribe_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_subscribe_Button"
                         android:nextFocusDown="@id/result_description"
@@ -499,6 +507,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_search_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_search_Button"
                         android:nextFocusDown="@id/result_description"
@@ -525,6 +534,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_episodes_show_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusRight="@id/redirect_to_episodes"
                         android:nextFocusUp="@id/result_episodes_show_button"

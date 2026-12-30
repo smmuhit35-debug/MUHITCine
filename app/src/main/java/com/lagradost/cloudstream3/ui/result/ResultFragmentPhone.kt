@@ -435,6 +435,12 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         updateUIEvent += ::updateUI
 
         resultBinding = binding.fragmentResult
+        binding.fragmentResult.muhitMyList.setOnClickListener { binding.resultBookmarkFab.performClick() }
+        binding.root.apply {
+            translationY = resources.displayMetrics.heightPixels.toFloat()
+            animate().translationY(0f).setDuration(600)
+                .setInterpolator(android.view.animation.OvershootInterpolator(0.85f)).start()
+        }
         recommendationBinding = binding.resultRecommendations
         syncBinding = binding.resultSync
 
@@ -870,6 +876,8 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         observeNullable(viewModel.movie) { data ->
             resultBinding?.apply {
                 resultPlayMovie.isVisible = data is Resource.Success
+                muhitMyList.isVisible = data is Resource.Success
+                if (data is Resource.Success) binding.resultBookmarkFab.isVisible = false
                 downloadButton.isVisible =
                     data is Resource.Success && viewModel.currentRepo?.api?.hasDownloadSupport == true
 
@@ -957,7 +965,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                         }
                     }
                     resultPosterBackground.loadImage(
-                        d.posterBackgroundImage,
+                        d.posterImage ?: d.posterBackgroundImage,
                         headers = d.posterHeaders
                     ) {
                         error {
@@ -969,7 +977,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     }
 
                     bindLogo(
-                        url = d.logoUrl,
+                        url = null,
                         headers = d.posterHeaders,
                         titleView = resultTitle,
                         logoView = backgroundPosterWatermarkBadge
@@ -1052,7 +1060,12 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     resultErrorText.text = storedData.url.plus("\n") + data.errorString
                 }
 
-                binding.resultBookmarkFab.isVisible = data is Resource.Success
+                binding.resultBookmarkFab.isVisible = data is Resource.Success && !resultPlayMovie.isShown
+                resultPlayMovie.post {
+                    if (this@ResultFragmentPhone.binding === binding) {
+                        binding.resultBookmarkFab.isVisible = data is Resource.Success && !resultPlayMovie.isShown
+                    }
+                }
                 resultFinishLoading.isVisible = data is Resource.Success
 
                 resultLoading.isVisible = data is Resource.Loading
@@ -1267,6 +1280,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         observe(viewModel.watchStatus) { watchType ->
             binding.resultBookmarkFab.apply {
                 setText(watchType.stringRes)
+                binding.fragmentResult.muhitMyList.setText(
+                    if (watchType == WatchType.NONE) R.string.muhit_my_list else watchType.stringRes
+                )
                 if (watchType == WatchType.NONE) {
                     context?.colorFromAttribute(R.attr.white)
                 } else {

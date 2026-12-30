@@ -388,14 +388,14 @@ class HomeParentItemAdapterPreview(
                 homePreviewText.text = item.name.html()
                 populateChips(
                     homePreviewTags,
-                    item.tags?.take(6) ?: emptyList(),
+                    item.tags?.take(3) ?: emptyList(),
                     R.style.ChipFilledSemiTransparent,
                     null
                 )
 
 
                 bindLogo(
-                    url = item.logoUrl,
+                    url = null,
                     headers = item.posterHeaders,
                     titleView = homePreviewText,
                     logoView = homeBackgroundPosterWatermarkBadgeHolder

@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
 
     android:layout_height="match_parent"
+    android:background="@drawable/muhit_sky"
     tools:context=".ui.home.HomeFragment">
 
 
@@ -41,7 +42,7 @@
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="400dp"
+                    android:layout_height="212dp"
                     android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
@@ -130,7 +131,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:descendantFocusability="afterDescendants"
-        android:nextFocusLeft="@id/navigation_home"
+        android:nextFocusLeft="@id/cine_tv_home"
         android:nextFocusUp="@id/home_bookmarked_child_recyclerview"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/homepage_parent_tv"
@@ -170,7 +171,7 @@
             android:layout_marginEnd="0dp"
             android:background="@drawable/player_button_tv_attr_no_bg"
             android:gravity="center"
-            android:nextFocusLeft="@id/navigation_home"
+            android:nextFocusLeft="@id/cine_tv_home"
             tools:text="Hello!"
             android:nextFocusRight="@id/home_preview_settings_button"
             android:nextFocusDown="@id/home_preview_info_btt" >

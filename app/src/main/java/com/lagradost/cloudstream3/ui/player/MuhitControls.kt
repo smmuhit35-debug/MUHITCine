@@ -18,7 +18,7 @@ import com.lagradost.cloudstream3.databinding.PlayerCustomLayoutBinding
 
 /** Style the existing controls without replacing Media3 listeners or the seek preview. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
+internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     val density = root.resources.displayMetrics.density
     fun dp(value: Int) = (value * density + 0.5f).toInt()
     fun ImageView.circle(size: Int, inset: Int, fill: Int, ink: Int) {
@@ -33,6 +33,17 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
                 setColor(fill)
             }, null
         )
+        if (tv) {
+            val normal = background
+            background = android.graphics.drawable.StateListDrawable().apply {
+                addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(fill)
+                    setStroke(dp(4), 0xff2fbf8f.toInt())
+                })
+                addState(intArrayOf(), normal)
+            }
+        }
         setPadding(dp(inset), dp(inset), dp(inset), dp(inset))
         imageTintList = ColorStateList.valueOf(ink)
         setColorFilter(ink)
@@ -41,7 +52,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
     playerPausePlay.circle(76, 19, Color.WHITE, 0xff111111.toInt())
     playerRew.circle(58, 9, 0x24FFFFFF, Color.WHITE)
     playerFfwd.circle(58, 9, 0x24FFFFFF, Color.WHITE)
-    playerGoBack.circle(44, 11, 0x24FFFFFF, Color.WHITE)
+    if (!tv) playerGoBack.circle(44, 11, 0x24FFFFFF, Color.WHITE)
     playerGoBack.setImageResource(R.drawable.ic_baseline_close_24)
     playerGoBackHolder.updateLayoutParams<ViewGroup.MarginLayoutParams> {
         marginStart = dp(12)
@@ -51,6 +62,10 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
     playerCenterMenu.updateLayoutParams<ConstraintLayout.LayoutParams> {
         width = 0
         matchConstraintMaxWidth = dp(444)
+    }
+    if (tv) {
+        playerVideoTitle.setTextColor(Color.WHITE)
+        playerVideoTitleRez.setTextColor(0xff8ff5d6.toInt())
     }
     playerCenterMenu.translationY = -dp(6).toFloat()
     playerVideoTitle.apply {
@@ -75,7 +90,10 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
         for (child in group.children) {
             when (child) {
                 is MaterialButton -> child.apply {
-                    backgroundTintList = ColorStateList.valueOf(0x22FFFFFF)
+                    backgroundTintList = ColorStateList(
+                        arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
+                        intArrayOf(0xff14604a.toInt(), 0x22FFFFFF)
+                    )
                     cornerRadius = dp(24)
                     iconTint = ColorStateList.valueOf(Color.WHITE)
                     setTextColor(Color.WHITE)

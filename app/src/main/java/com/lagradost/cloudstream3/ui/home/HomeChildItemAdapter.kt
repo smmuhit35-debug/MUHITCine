@@ -135,16 +135,9 @@ open class HomeChildItemAdapter(
             setHeight = size * 100 / 114
             return
         }
-        setWidth = if (!isHorizontal) {
-            minPosterSize
-        } else {
-            maxPosterSize
-        }
-        setHeight = if (!isHorizontal) {
-            maxPosterSize
-        } else {
-            minPosterSize
-        }
+        val zoom = minPosterSize.takeIf { it > 0 } ?: 114.toPx
+        setWidth = zoom * 156 / 114
+        setHeight = zoom * 92 / 114
     }
 
     protected var setWidth = 0
@@ -162,7 +155,14 @@ open class HomeChildItemAdapter(
             parent,
             false
         ) else HomeResultGridBinding.inflate(inflater, parent, false)
-        if (!isLayout(TV or EMULATOR)) {
+        if (isLayout(TV or EMULATOR)) {
+            binding.root.foreground = androidx.core.content.ContextCompat.getDrawable(
+                parent.context, R.drawable.muhit_tv_focus
+            )
+            binding.root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(
+                parent.context, R.animator.muhit_tv_scale
+            )
+        } else {
             binding.root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(
                 parent.context, R.animator.muhit_card_press
             )

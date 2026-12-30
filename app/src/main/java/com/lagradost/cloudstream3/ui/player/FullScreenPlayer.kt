@@ -1580,7 +1580,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
                 toggleEpisodesOverlay(show = true)
             }
         }
-        if (isLayout(PHONE)) playerBinding?.applyMuhitControls()
+        playerBinding?.applyMuhitControls(tv = isLayout(TV or EMULATOR))
         // init UI
         try {
             uiReset()
