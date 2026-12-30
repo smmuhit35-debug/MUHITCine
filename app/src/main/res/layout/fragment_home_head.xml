@@ -27,11 +27,12 @@
             android:text="@string/muhit_featured"
             android:textColor="#F4F4F6"
             android:textStyle="bold"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:visibility="gone" />
 
         <FrameLayout
         android:layout_width="match_parent"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="6dp"
         android:layout_height="300dp"
         android:layout_marginStart="18dp"
         android:layout_marginEnd="18dp"
