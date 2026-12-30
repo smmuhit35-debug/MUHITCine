@@ -49,6 +49,60 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
         setColorFilter(ink)
     }
 
+    cinePlayerSettings.circle(46, 11, 0x24FFFFFF, Color.WHITE)
+    cinePlayerSettings.setOnClickListener { anchor ->
+        val options = listOf(
+            playerSourcesBtt, playerTracksBtt, playerSpeedBtt, playerResizeBtt,
+            playerSubtitleOffsetBtt, playerRotateBtt, playerCompressorBtt
+        ).filter { it.visibility == View.VISIBLE && it.isEnabled && it.hasOnClickListeners() && it.text.isNotBlank() }
+        if (options.isEmpty()) return@setOnClickListener
+        val context = anchor.context
+        val panel = android.widget.LinearLayout(context).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setBackgroundColor(0xff0f0f15.toInt())
+        }
+        val scroll = android.widget.ScrollView(context).apply {
+            addView(panel)
+            isFillViewport = true
+        }
+        val popup = android.widget.PopupWindow(scroll,
+            minOf(dp(320), (root.width * 0.62f).toInt()), root.height, true).apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            isOutsideTouchable = true
+            elevation = dp(12).toFloat()
+        }
+        fun row(label: CharSequence, action: () -> Unit) {
+            panel.addView(android.widget.TextView(context).apply {
+                text = label
+                textSize = 16f
+                gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                setPadding(dp(16), 0, dp(16), 0)
+                setTextColor(Color.WHITE)
+                isFocusable = true
+                background = android.graphics.drawable.StateListDrawable().apply {
+                    for (state in listOf(android.R.attr.state_focused, android.R.attr.state_pressed)) {
+                        addState(intArrayOf(state), GradientDrawable().apply {
+                            cornerRadius = dp(12).toFloat()
+                            setColor(0xff14604a.toInt())
+                        })
+                    }
+                }
+                setOnClickListener { popup.dismiss(); action() }
+            }, ViewGroup.LayoutParams.MATCH_PARENT, dp(52))
+        }
+        row("×    " + context.getString(R.string.title_settings)) {}
+        options.forEach { target -> row(target.text) { target.performClick() } }
+        val listener = object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) = Unit
+            override fun onViewDetachedFromWindow(v: View) = popup.dismiss()
+        }
+        anchor.addOnAttachStateChangeListener(listener)
+        popup.setOnDismissListener { anchor.removeOnAttachStateChangeListener(listener) }
+        popup.showAtLocation(root, Gravity.END or Gravity.TOP, 0, 0)
+        if (tv) panel.getChildAt(1).requestFocus()
+    }
+
     playerPausePlay.circle(76, 19, Color.WHITE, 0xff111111.toInt())
     playerRew.circle(58, 9, 0x24FFFFFF, Color.WHITE)
     playerFfwd.circle(58, 9, 0x24FFFFFF, Color.WHITE)

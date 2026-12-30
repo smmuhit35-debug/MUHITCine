@@ -1292,6 +1292,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     // Put here any button you don't want focusing it to center the view
                     val exceptionButtons = listOf(
                         //R.id.home_preview_play_btt,
+                        R.id.cine_feature_play,
+                        R.id.cine_feature_info,
                         R.id.home_preview_info_btt,
                         R.id.home_preview_hidden_next_focus,
                         R.id.home_preview_hidden_prev_focus,
@@ -1312,7 +1314,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     }
                 }
 
-                ActivityMainBinding.bind(newLocalBinding.root) // this may crash
+                ActivityMainBinding.bind(newLocalBinding.root)
             } else {
                 val newLocalBinding = ActivityMainBinding.inflate(layoutInflater, null, false)
                 setContentView(newLocalBinding.root)

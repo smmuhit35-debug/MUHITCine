@@ -32,8 +32,8 @@ class TvLayoutTest {
         inflater.factory2 = object : LayoutInflater.Factory2 {
             override fun onCreateView(name: String, context: Context, attrs: AttributeSet): View? =
                 when (name) {
-                    "fragment" -> FrameLayout(context)
-                    FragmentContainerView::class.java.name -> FragmentContainerView(context)
+                    "fragment" -> FrameLayout(context, attrs)
+                    FragmentContainerView::class.java.name -> FragmentContainerView(context).apply { id = R.id.nav_host_fragment }
                     else -> null
                 }
             override fun onCreateView(parent: View?, name: String, context: Context, attrs: AttributeSet) =
@@ -46,6 +46,7 @@ class TvLayoutTest {
         nav.setGraph(R.navigation.mobile_navigation)
         val bar = shared.cineTvBar
         bar.connect(nav) {}
+        nav.addOnDestinationChangedListener { _, dest, _ -> bar.selectDestination(dest.id) }
         bar.visibility = View.VISIBLE
         tv.root.measure(
             View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY),
@@ -66,6 +67,12 @@ class TvLayoutTest {
         open(R.string.title_search, R.id.navigation_search, KeyEvent.KEYCODE_DPAD_CENTER)
         open(R.string.title_settings, R.id.navigation_settings, KeyEvent.KEYCODE_ENTER)
         open(R.string.title_home, R.id.navigation_home, KeyEvent.KEYCODE_DPAD_CENTER)
+        shared.navHostFragment.isFocusable = true
+        assertTrue(bar.focusActive())
+        bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
+        assertTrue(shared.navHostFragment.hasFocus())
+        assertTrue(bar.focusActive())
+        assertEquals(R.id.cine_tv_home, bar.focusedChild?.id)
         println("MUHITCine TV binding and remote navigation verified")
     }
 
