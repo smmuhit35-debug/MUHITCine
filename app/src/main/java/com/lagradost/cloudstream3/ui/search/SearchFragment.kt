@@ -228,7 +228,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
         // Fix grid
         currentSpan = view.context.getSpanCount()
-        binding?.searchAutofitResults?.spanCount = currentSpan
+        binding?.searchAutofitResults?.spanCount = if (isLayout(PHONE)) 2 else currentSpan
         HomeFragment.configEvent.invoke()
     }
 
@@ -236,6 +236,20 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         binding: FragmentSearchBinding,
         savedInstanceState: Bundle?
     ) {
+        if (isLayout(PHONE)) {
+            binding.mainSearch.findViewById<android.widget.EditText>(androidx.appcompat.R.id.search_src_text)?.apply {
+                setTextColor(0xfff4f4f6.toInt())
+                setHintTextColor(0xffa4a4b0.toInt())
+                textSize = 14f
+                val field = (binding.mainSearch.parent as? View)?.parent as? View
+                field?.isSelected = hasFocus()
+                val previous = onFocusChangeListener
+                setOnFocusChangeListener { input, focused ->
+                    field?.isSelected = focused
+                    previous?.onFocusChange(input, focused)
+                }
+            }
+        }
         reloadRepos()
         binding.apply {
             val adapter =

@@ -128,6 +128,13 @@ open class HomeChildItemAdapter(
         }
 
     private fun updateCachedPosterSize() {
+        if (!isLayout(TV or EMULATOR)) {
+            // Retain the user's poster zoom level for landscape tiles.
+            val size = minPosterSize.takeIf { it > 0 } ?: 114.toPx
+            setWidth = size * 146 / 114
+            setHeight = size * 100 / 114
+            return
+        }
         setWidth = if (!isHorizontal) {
             minPosterSize
         } else {
@@ -140,12 +147,12 @@ open class HomeChildItemAdapter(
         }
     }
 
+    protected var setWidth = 0
+    protected var setHeight = 0
+
     init {
         updateCachedPosterSize()
     }
-
-    protected var setWidth = 0
-    protected var setHeight = 0
 
     override fun onCreateContent(parent: ViewGroup): ViewHolderState<Boolean> {
         val expanded = parent.context.isBottomLayout()

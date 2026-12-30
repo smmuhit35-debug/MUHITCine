@@ -62,7 +62,8 @@ class HomeScrollAdapter(
                 binding.homeScrollPreviewTags.apply {
                     text = item.tags?.joinToString(" • ") ?: ""
                     isGone = item.tags.isNullOrEmpty()
-                    maxLines = 2
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
                 }
                 binding.homeScrollPreviewTitle.text = item.name.html()
 

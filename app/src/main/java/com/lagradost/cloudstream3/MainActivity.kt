@@ -585,7 +585,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_download_queue
                 ) -> {
                     navRailView.menu.findItem(R.id.navigation_downloads).isChecked = true
-                    navView.menu.findItem(R.id.navigation_downloads).isChecked = true
+                    navView.menu.findItem(R.id.navigation_downloads)?.isChecked = true
                 }
 
                 in listOf(
@@ -603,7 +603,12 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_test_providers
                 ) -> {
                     navRailView.menu.findItem(R.id.navigation_settings).isChecked = true
-                    navView.menu.findItem(R.id.navigation_settings).isChecked = true
+                    val tab = when (destination.id) {
+                        R.id.navigation_settings_extensions, R.id.navigation_settings_plugins ->
+                            navView.menu.findItem(R.id.navigation_settings_extensions)
+                        else -> null
+                    }
+                    (tab ?: navView.menu.findItem(R.id.navigation_settings))?.isChecked = true
                 }
             }
         }
@@ -1713,6 +1718,18 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val rippleColor = ColorStateList.valueOf(getResourceColor(R.attr.colorPrimary, 0.1f))
 
         binding?.navView?.apply {
+            if (isLayout(PHONE)) {
+                // Keep the rail and its TV focus targets intact.
+                menu.removeItem(R.id.navigation_downloads)
+                menu.removeItem(R.id.navigation_settings)
+                menu.add(Menu.NONE, R.id.navigation_settings_extensions, Menu.NONE, R.string.extensions)
+                    .setIcon(R.drawable.muhit_extensions)
+                setBackgroundResource(R.drawable.muhit_tabs)
+                val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+                itemIconTintList = ColorStateList(states, intArrayOf(0xff2fbf8f.toInt(), 0xffa4a4b0.toInt()))
+                itemTextColor = ColorStateList(states, intArrayOf(0xfff4f4f6.toInt(), 0xffa4a4b0.toInt()))
+                labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_LABELED
+            }
             itemRippleColor = rippleColor
             itemActiveIndicatorColor = rippleColor
             setupWithNavController(navController)

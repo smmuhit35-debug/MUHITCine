@@ -267,7 +267,24 @@ object ExtensionsScreen : Screen {
                 }
             }
         }
-        Content(state = state, onAction = viewModel::onAction, highLightState = highLight)
+        val scheme = MaterialTheme.colorScheme
+        val phone = isLayout(PHONE)
+        val colors = if (phone) scheme.copy(
+            background = Color(0xFF0E1424),
+            surface = Color(0xFF0E1424),
+            surfaceVariant = Color(0xFF141C2E),
+            surfaceContainer = Color(0xFF141C2E),
+            surfaceContainerHigh = Color(0xFF16161D),
+            onBackground = Color(0xFFF4F4F6),
+            onSurface = Color(0xFFF4F4F6),
+            onSurfaceVariant = Color(0xFFA4A4B0),
+            primary = Color(0xFF2FBF8F),
+            onPrimary = Color(0xFF0E1424),
+            outline = Color(0xFFA4A4B0)
+        ) else scheme
+        MaterialTheme(colorScheme = colors) {
+            Content(state = state, onAction = viewModel::onAction, highLightState = highLight)
+        }
     }
 
     @Composable
@@ -1072,6 +1089,13 @@ object ExtensionsScreen : Screen {
 
         BasePreferenceWidget(
             modifier = modifier
+                .then(
+                    if (isLayout(PHONE)) Modifier
+                        .padding(horizontal = 18.dp, vertical = 5.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                    else Modifier
+                )
                 .focusRequester(backgroundFocusRequester)
                 .focusProperties {
                     end = buttonsFocusRequester
@@ -1554,7 +1578,7 @@ object ExtensionsScreen : Screen {
         val scope = rememberCoroutineScope()
 
         ExtendedFloatingActionButton(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (isLayout(PHONE)) Color(0xFF1F8F6C) else MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onBackground,
             elevation = FloatingActionButtonDefaults.elevation(
                 defaultElevation = 0.dp,

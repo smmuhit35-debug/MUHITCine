@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginTop="@dimen/navbar_height"
-    android:background="?attr/primaryGrayBackground"
+    android:background="@drawable/muhit_sky"
     tools:context=".ui.search.SearchFragment">
 
     <LinearLayout
@@ -14,12 +14,16 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+    <com.lagradost.cloudstream3.ui.PhoneHeader
+        android:layout_width="match_parent"
+        android:layout_height="64dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingBottom="10dp"
-        android:background="?attr/primaryGrayBackground">
+        android:background="@android:color/transparent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -40,14 +44,14 @@
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:layout_margin="10dp"
-                android:background="@drawable/search_background"
+                android:background="@drawable/muhit_field"
                 android:visibility="visible">
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="30dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="30dp">
 
@@ -69,7 +73,7 @@
                         android:paddingStart="-10dp"
                         app:iconifiedByDefault="false"
                         app:queryBackground="@color/transparent"
-                        app:queryHint="@string/search_hint"
+                        app:queryHint="@string/muhit_search_titles"
                         app:searchIcon="@drawable/search_icon"
                         app:closeIcon="@drawable/ic_baseline_close_24"
                         tools:ignore="RtlSymmetry">
@@ -123,7 +127,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
 
-        android:background="?attr/primaryBlackBackground"
+        android:background="@android:color/transparent"
         android:clipToPadding="false"
         android:descendantFocusability="afterDescendants"
         android:nextFocusLeft="@id/nav_rail_view"
@@ -132,7 +136,7 @@
         android:paddingTop="5dp"
         android:paddingEnd="8dp"
         android:visibility="gone"
-        app:spanCount="3"
+        app:spanCount="2"
         tools:listitem="@layout/search_result_grid" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -140,7 +144,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
 
-        android:background="?attr/primaryBlackBackground"
+        android:background="@android:color/transparent"
         android:descendantFocusability="afterDescendants"
 
         android:nextFocusLeft="@id/nav_rail_view"
@@ -152,7 +156,7 @@
         android:id="@+id/search_history_recycler"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/primaryBlackBackground"
+        android:background="@android:color/transparent"
         android:descendantFocusability="afterDescendants"
         android:nextFocusLeft="@id/nav_rail_view"
         android:nextFocusUp="@id/tvtypes_chips"
@@ -165,8 +169,8 @@
         android:id="@+id/search_suggestions_recycler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
-        android:background="?attr/primaryGrayBackground"
+        android:layout_marginTop="172dp"
+        android:background="#141C2E"
         android:elevation="8dp"
         android:visibility="gone"
         tools:listitem="@layout/search_suggestion_item" />

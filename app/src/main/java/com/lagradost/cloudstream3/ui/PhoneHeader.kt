@@ -1,0 +1,49 @@
+package com.lagradost.cloudstream3.ui
+
+import android.content.Context
+import android.util.AttributeSet
+import android.view.Gravity
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.navigation.findNavController
+import com.lagradost.cloudstream3.R
+
+/** Shortcuts for the destinations moved off the phone tab bar. */
+class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
+    private fun dp(n: Int) = (n * resources.displayMetrics.density + 0.5f).toInt()
+
+    init {
+        orientation = HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPaddingRelative(dp(18), 0, dp(8), 0)
+        val wordmark = LinearLayout(context).apply {
+            orientation = VERTICAL
+            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xff2fbf8f.toInt())) {
+            wordmark.addView(TextView(context).apply {
+                text = label
+                setTextColor(tint)
+                textSize = 18f
+                includeFontPadding = false
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+            })
+        }
+        addView(wordmark, LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        shortcut(R.drawable.netflix_download, R.string.title_downloads, R.id.navigation_downloads)
+        shortcut(R.drawable.settings_icon_selector, R.string.title_settings, R.id.navigation_settings)
+    }
+
+    private fun shortcut(icon: Int, label: Int, destination: Int) {
+        addView(ImageButton(context).apply {
+            contentDescription = context.getString(label)
+            setImageResource(icon)
+            setColorFilter(0xfff4f4f6.toInt())
+            val ripple = android.util.TypedValue()
+            context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
+            setBackgroundResource(ripple.resourceId)
+            setOnClickListener { it.findNavController().navigate(destination) }
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
+    }
+}
