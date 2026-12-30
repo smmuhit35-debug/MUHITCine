@@ -404,6 +404,10 @@ class HomeParentItemAdapterPreview(
                 homePreviewTags.isGone =
                     item.tags.isNullOrEmpty()
 
+                cineFeaturePlay.setOnClickListener { view ->
+                    viewModel.click(LoadClickCallback(START_ACTION_RESUME_LATEST, view, position, item))
+                }
+                cineFeatureInfo.setOnClickListener { homePreviewInfoBtt.performClick() }
                 homePreviewInfoBtt.setOnClickListener { view ->
                     viewModel.click(
                         LoadClickCallback(0, view, position, item)

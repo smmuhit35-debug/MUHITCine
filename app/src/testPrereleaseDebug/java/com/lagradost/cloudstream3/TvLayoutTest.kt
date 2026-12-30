@@ -1,0 +1,78 @@
+package com.lagradost.cloudstream3
+
+import android.app.Application
+import android.content.Context
+import android.util.AttributeSet
+import android.view.ContextThemeWrapper
+import android.view.KeyEvent
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.FrameLayout
+import androidx.core.view.children
+import androidx.fragment.app.FragmentContainerView
+import androidx.navigation.testing.TestNavHostController
+import com.lagradost.cloudstream3.databinding.ActivityMainBinding
+import com.lagradost.cloudstream3.databinding.ActivityMainTvBinding
+import com.lagradost.cloudstream3.databinding.FragmentHomeBinding
+import com.lagradost.cloudstream3.databinding.FragmentSearchBinding
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [35], qualifiers = "sw720dp-w1280dp-h720dp-land-television-night")
+class TvLayoutTest {
+    @Test fun tvLayoutBindsAndRemoteOpensDestinations() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val inflater = LayoutInflater.from(context).cloneInContext(context)
+        // Isolate Cast and NavHost fragment lifecycles. Inflate the actual TV views and menus.
+        inflater.factory2 = object : LayoutInflater.Factory2 {
+            override fun onCreateView(name: String, context: Context, attrs: AttributeSet): View? =
+                when (name) {
+                    "fragment" -> FrameLayout(context)
+                    FragmentContainerView::class.java.name -> FragmentContainerView(context)
+                    else -> null
+                }
+            override fun onCreateView(parent: View?, name: String, context: Context, attrs: AttributeSet) =
+                onCreateView(name, context, attrs)
+        }
+        val tv = ActivityMainTvBinding.inflate(inflater)
+        val shared = ActivityMainBinding.bind(tv.root)
+        assertSame(tv.cineTvBar, shared.cineTvBar)
+        val nav = TestNavHostController(context)
+        nav.setGraph(R.navigation.mobile_navigation)
+        val bar = shared.cineTvBar
+        bar.connect(nav) {}
+        bar.visibility = View.VISIBLE
+        tv.root.measure(
+            View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
+        )
+        tv.root.layout(0, 0, 1280, 720)
+        assertEquals(View.GONE, shared.navRailView.visibility)
+        assertEquals(0, bar.top)
+        assertTrue(bar.height > 0)
+        assertTrue(shared.navHostFragment.top >= bar.bottom)
+        fun open(label: Int, target: Int, key: Int) {
+            val button = bar.children.first { it.contentDescription == context.getString(label) }
+            assertTrue(button.requestFocus())
+            bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, key))
+            bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, key))
+            assertEquals(target, nav.currentDestination?.id)
+        }
+        open(R.string.title_search, R.id.navigation_search, KeyEvent.KEYCODE_DPAD_CENTER)
+        open(R.string.title_settings, R.id.navigation_settings, KeyEvent.KEYCODE_ENTER)
+        open(R.string.title_home, R.id.navigation_home, KeyEvent.KEYCODE_DPAD_CENTER)
+        println("MUHITCine TV binding and remote navigation verified")
+    }
+
+    @Test fun sharedContentBindingsResolveOnTv() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val inflater = LayoutInflater.from(context)
+        FragmentHomeBinding.bind(inflater.inflate(R.layout.fragment_home_tv, null))
+        FragmentSearchBinding.bind(inflater.inflate(R.layout.fragment_search_tv, null))
+    }
+}

@@ -65,6 +65,7 @@ android {
     @Suppress("UnstableApiUsage")
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
 
     // Looks like google likes to add metadata only they can read https://gitlab.com/IzzyOnDroid/repo/-/work_items/491
@@ -217,6 +218,8 @@ android {
 dependencies {
     // Testing
     testImplementation(libs.junit)
+    testImplementation("org.robolectric:robolectric:4.16.1")
+    testImplementation("androidx.navigation:navigation-testing:${libs.versions.navigationKtx.get()}")
     testImplementation(libs.json)
     androidTestImplementation(libs.core)
     androidTestImplementation(libs.espresso.core)
@@ -357,5 +360,12 @@ dokka {
                 remoteLineSuffix = "#L"
             }
         }
+    }
+}
+
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

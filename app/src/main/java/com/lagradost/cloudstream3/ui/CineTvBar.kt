@@ -25,7 +25,8 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         label.background = GradientDrawable().apply {
             cornerRadius = dp(22).toFloat()
             setColor(when {
-                focus -> 0xfff4f4f6.toInt()
+                focus -> 0xff2fbf8f.toInt()
+                label.tag == "profile" -> 0xff14604a.toInt()
                 selected -> 0x4d2fbf8f
                 else -> Color.TRANSPARENT
             })
@@ -33,9 +34,9 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         label.setTextColor(when {
             focus -> 0xff10121c.toInt()
             selected -> Color.WHITE
-            else -> 0xffc1c4d0.toInt()
+            else -> 0xffa4a4b0.toInt()
         })
-        val zoom = if (focus) 1.08f else 1f
+        val zoom = if (focus) 1.1f else 1f
         label.animate().scaleX(zoom).scaleY(zoom).setDuration(180).start()
     }
 
@@ -49,21 +50,44 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) return true
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER ||
+            event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER || event.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) focusedChild?.performClick()
+            return true
+        }
         return super.dispatchKeyEvent(event)
     }
 
+    fun focusActive(): Boolean = (tabs[active] ?: tabs[R.id.navigation_home])?.requestFocus() == true
+
     fun focusHome() = tabs[R.id.navigation_home]?.requestFocus() == true
+
+    private fun focusContent(): Boolean {
+        val host = rootView.findViewById<View>(R.id.nav_host_fragment) ?: return false
+        val ids = when (active) {
+            R.id.navigation_home -> listOf(R.id.cine_feature_play, R.id.home_preview_info_btt, R.id.home_change_api)
+            R.id.navigation_search -> listOf(R.id.main_search)
+            else -> emptyList()
+        }
+        for (id in ids) {
+            val target = host.findViewById<View>(id)
+            if (target != null && target.isShown && target.requestFocus()) return true
+        }
+        return host.requestFocus(View.FOCUS_DOWN)
+    }
 
     fun connect(controller: NavController, account: () -> Unit) {
         removeAllViews()
         tabs.clear()
         gravity = Gravity.CENTER_VERTICAL
         orientation = HORIZONTAL
-        setPaddingRelative(dp(20), 0, dp(20), 0)
+        setPaddingRelative(dp(36), dp(4), dp(36), 0)
         setBackgroundColor(0xff0e1424.toInt())
         addView(TextView(context).apply {
-            text = "MUHIT\nCINE"
-            setTextColor(0xff2fbf8f.toInt())
+            text = android.text.SpannableString("MUHIT\nCINE").apply {
+                setSpan(android.text.style.ForegroundColorSpan(0xff2fbf8f.toInt()), 6, 10, 0)
+            }
+            setTextColor(Color.WHITE)
             textSize = 15f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
         }, LinearLayout.LayoutParams(dp(76), android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -73,7 +97,11 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
                 gravity = Gravity.CENTER
                 contentDescription = title
                 textSize = 14f
-                if (icon == 0) text = title else {
+                if (dest == View.NO_ID) {
+                    tag = "profile"
+                    text = "M"
+                    setTypeface(typeface, android.graphics.Typeface.BOLD)
+                } else if (icon == 0) text = title else {
                     val image = androidx.core.content.ContextCompat.getDrawable(context, icon)?.mutate()
                     image?.setTint(Color.WHITE)
                     image?.setBounds(0, 0, dp(20), dp(20))
@@ -89,11 +117,7 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
                 }
                 setOnKeyListener { _, code, event ->
                     if (event.action == KeyEvent.ACTION_DOWN && code == KeyEvent.KEYCODE_DPAD_DOWN) {
-                        val host = rootView.findViewById<View>(R.id.nav_host_fragment)
-                        val target = if (active == R.id.navigation_home)
-                            host?.findViewById<View>(R.id.home_change_api) else null
-                        target?.takeIf { it.isShown }?.requestFocus() == true ||
-                            host?.requestFocus(View.FOCUS_DOWN) == true
+                        focusContent()
                     } else false
                 }
                 setOnClickListener {
@@ -106,20 +130,37 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
                             .setPopUpTo(controller.graph.findStartDestination().id, false, true)
                             .build()
                         controller.navigate(dest, null, options)
+                        post { if (isShown && controller.currentDestination?.id == dest) focusContent() }
+                    } else {
+                        focusContent()
                     }
                 }
             }
             tabs[dest] = label
-            addView(label, if (icon == 0) LinearLayout.LayoutParams(0, dp(36), 1f) else LinearLayout.LayoutParams(dp(44), dp(36)))
+            addView(label, when {
+                dest == View.NO_ID -> LayoutParams(dp(34), dp(34))
+                icon != 0 -> LayoutParams(dp(44), dp(36))
+                else -> LayoutParams(0, dp(36), if (dest == R.id.navigation_settings_extensions) 1.35f else 1f)
+            })
             paintTab(label, dest == active)
         }
         tab(R.id.navigation_home, resources.getString(R.string.title_home))
         tab(R.id.navigation_search, resources.getString(R.string.title_search))
         tab(R.id.navigation_library, resources.getString(R.string.library))
         tab(R.id.navigation_settings_extensions, resources.getString(R.string.extensions))
+        addView(View(context), LayoutParams(0, 1, 0.8f))
         tab(R.id.navigation_downloads, resources.getString(R.string.title_downloads), R.drawable.netflix_download)
         tab(R.id.navigation_settings, resources.getString(R.string.title_settings), R.drawable.settings_icon_selector)
-        tab(View.NO_ID, "Profile", android.R.drawable.ic_menu_myplaces)
+        addView(android.widget.TextClock(context).apply {
+            gravity = Gravity.CENTER
+            textSize = 13f
+            format12Hour = "h:mm"
+            format24Hour = "HH:mm"
+            setTextColor(0xffa4a4b0.toInt())
+        }, LayoutParams(dp(60), dp(36)))
+        tab(View.NO_ID, "Profile")
+        tabs.values.first().nextFocusLeftId = tabs.values.first().id
+        tabs.values.last().nextFocusRightId = tabs.values.last().id
         tabs.values.toList().zipWithNext { a, b ->
             a.nextFocusRightId = b.id
             b.nextFocusLeftId = a.id

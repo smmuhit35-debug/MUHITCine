@@ -34,7 +34,7 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/home_preview_info_btt"
                 android:layout_width="match_parent"
-                android:layout_height="212dp"
+                android:layout_height="232dp"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="30dp"
@@ -45,7 +45,7 @@
                 android:nextFocusLeft="@id/home_preview_hidden_prev_focus"
                 android:nextFocusRight="@id/home_preview_hidden_next_focus"
                 android:nextFocusUp="@id/home_change_api"
-                android:nextFocusDown="@id/home_watch_child_recyclerview"
+                android:nextFocusDown="@id/cine_feature_play"
 
                 app:cardCornerRadius="16dp">
 
@@ -56,7 +56,7 @@
                 <LinearLayout
                     android:id="@+id/home_preview_viewpager_text"
                     android:layout_width="0dp"
-                    android:layout_weight="7"
+                    android:layout_weight="6"
                     android:layout_height="match_parent"
                     android:background="@drawable/muhit_tv_panel"
                     android:layout_gravity="bottom"
@@ -97,7 +97,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="4dp"
                         android:layout_marginBottom="4dp"
                         android:gravity="center_vertical">
 
@@ -158,6 +158,41 @@
                         android:paddingBottom="5dp"
                         tools:text="Cast: Actor One, Actor Two" />
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/cine_feature_play"
+                            android:layout_width="114dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:text="@string/home_play"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"
+                            android:background="@drawable/cine_action"
+                            android:nextFocusUp="@id/home_preview_info_btt"
+                            android:nextFocusLeft="@id/cine_tv_home"
+                            android:nextFocusRight="@id/cine_feature_info" />
+                        <TextView
+                            android:id="@+id/cine_feature_info"
+                            android:layout_width="100dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="10dp"
+                            android:gravity="center"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:text="@string/home_info"
+                            android:textColor="#FFFFFF"
+                            android:background="@drawable/cine_action"
+                            android:nextFocusUp="@id/home_preview_info_btt"
+                            android:nextFocusLeft="@id/cine_feature_play"
+                            android:nextFocusRight="@id/home_preview_hidden_next_focus" />
+                    </LinearLayout>
+
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/home_preview_tags"
                         style="@style/ChipParent"
@@ -168,7 +203,7 @@
 
                     <FrameLayout
                         android:layout_width="0dp"
-                        android:layout_weight="3"
+                        android:layout_weight="4"
                         android:layout_height="match_parent"
                         android:layout_marginStart="12dp"
                         android:background="@drawable/muhit_hero"

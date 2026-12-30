@@ -566,7 +566,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             navRailView.isVisible = false
             cineTvBar.isVisible = isNavVisible && isLayout(TV or EMULATOR)
             cineTvBar.selectDestination(destination.id)
-            navView.isVisible = isNavVisible && (!isLandscape() || isLayout(PHONE))
+            navView.isVisible = isNavVisible && !isLayout(TV or EMULATOR) && (!isLandscape() || isLayout(PHONE))
             navHostFragment.apply {
                 val marginPx = resources.getDimensionPixelSize(R.dimen.nav_rail_view_width)
                 layoutParams =
@@ -694,8 +694,21 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
-        CommonActivity.dispatchKeyEvent(this, event) ?: super.dispatchKeyEvent(event)
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val menu = binding?.cineTvBar
+        if (menu != null && menu.isShown) {
+            if (menu.hasFocus()) return super.dispatchKeyEvent(event)
+            if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+                // Legacy content rows still target the hidden navigation rail at the left edge.
+                when (currentFocus?.nextFocusLeftId) {
+                    R.id.nav_rail_view, R.id.navigation_home, R.id.navigation_search,
+                    R.id.navigation_settings, R.id.navigation_library, R.id.navigation_downloads,
+                    R.id.cine_tv_home -> if (menu.focusActive()) return true
+                }
+            }
+        }
+        return CommonActivity.dispatchKeyEvent(this, event) ?: super.dispatchKeyEvent(event)
+    }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
         CommonActivity.onKeyDown(this, keyCode, event) ?: super.onKeyDown(keyCode, event)
@@ -1745,8 +1758,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     .setIcon(R.drawable.muhit_extensions)
                 setBackgroundResource(R.drawable.muhit_tabs)
                 itemIconSize = (20 * resources.displayMetrics.density).toInt()
-                itemPaddingTop = (7 * resources.displayMetrics.density).toInt()
-                itemPaddingBottom = (6 * resources.displayMetrics.density).toInt()
+                itemPaddingTop = (12 * resources.displayMetrics.density).toInt()
+                itemPaddingBottom = (5 * resources.displayMetrics.density).toInt()
                 itemTextAppearanceInactive = R.style.MuhitTabLabel
                 itemTextAppearanceActive = R.style.MuhitTabLabel
                 com.lagradost.cloudstream3.ui.attachPhoneIndicator(this, navController)
