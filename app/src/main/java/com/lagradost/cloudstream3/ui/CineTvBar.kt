@@ -49,6 +49,9 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN && event.action == KeyEvent.ACTION_DOWN) {
+            return focusContent()
+        }
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) return true
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER ||
             event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER || event.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
@@ -111,14 +114,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 isFocusable = true
+                isFocusableInTouchMode = true
                 setOnFocusChangeListener { _, has ->
                     compoundDrawables[0]?.setTint(if (has) Color.BLACK else Color.WHITE)
                     paintTab(this, active == dest)
-                }
-                setOnKeyListener { _, code, event ->
-                    if (event.action == KeyEvent.ACTION_DOWN && code == KeyEvent.KEYCODE_DPAD_DOWN) {
-                        focusContent()
-                    } else false
                 }
                 setOnClickListener {
                     if (dest == View.NO_ID) {

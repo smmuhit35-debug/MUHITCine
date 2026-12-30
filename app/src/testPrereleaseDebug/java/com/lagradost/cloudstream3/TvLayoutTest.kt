@@ -61,7 +61,7 @@ class TvLayoutTest {
         assertTrue(shared.navHostFragment.top >= bar.bottom)
         fun open(label: Int, target: Int, key: Int) {
             val button = bar.children.first { it.contentDescription == context.getString(label) }
-            assertTrue(button.requestFocus())
+            assertTrue("Tab $label size ${button.width}x${button.height}, touch=${button.isInTouchMode}", button.requestFocus())
             bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, key))
             bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, key))
             assertEquals(target, nav.currentDestination?.id)
@@ -69,7 +69,7 @@ class TvLayoutTest {
         open(R.string.title_search, R.id.navigation_search, KeyEvent.KEYCODE_DPAD_CENTER)
         open(R.string.title_settings, R.id.navigation_settings, KeyEvent.KEYCODE_ENTER)
         open(R.string.title_home, R.id.navigation_home, KeyEvent.KEYCODE_DPAD_CENTER)
-        shared.navHostFragment.isFocusable = true
+        shared.navHostFragment.isFocusableInTouchMode = true
         assertTrue(bar.focusActive())
         bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
         assertTrue(shared.navHostFragment.hasFocus())
