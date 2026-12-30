@@ -55,6 +55,10 @@
             android:id="@+id/home_padding"
             android:layout_width="match_parent"
             android:layout_height="54dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/muhit_glass_panel"
+            android:paddingHorizontal="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="0dp">
