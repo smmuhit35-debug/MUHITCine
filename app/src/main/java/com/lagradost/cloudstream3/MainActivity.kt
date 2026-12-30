@@ -168,6 +168,7 @@ import com.lagradost.cloudstream3.utils.UIHelper.enableEdgeToEdgeCompat
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
 import com.lagradost.cloudstream3.utils.UIHelper.getResourceColor
 import com.lagradost.cloudstream3.utils.UIHelper.hideKeyboard
+import com.lagradost.cloudstream3.utils.UIHelper.hideSystemUI
 import com.lagradost.cloudstream3.utils.UIHelper.navigate
 import com.lagradost.cloudstream3.utils.UIHelper.requestRW
 import com.lagradost.cloudstream3.utils.UIHelper.setNavigationBarColorCompat
@@ -649,8 +650,20 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
     }
 
+    private fun restorePhoneFullscreen() {
+        if (!isLayout(PHONE) || isFinishing || isDestroyed || !hasWindowFocus()) return
+        if (android.os.Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode) return
+        hideSystemUI()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && binding != null) restorePhoneFullscreen()
+    }
+
     override fun onResume() {
         super.onResume()
+        window.decorView.post { restorePhoneFullscreen() }
         afterPluginsLoadedEvent += ::onAllPluginsLoaded
         setActivityInstance(this)
         try {
@@ -1691,6 +1704,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, bundle: Bundle? ->
             // Intercept search and add a query
             updateNavBar(navDestination)
+            window.decorView.post { restorePhoneFullscreen() }
             if (navDestination.matchDestination(R.id.navigation_search) && !nextSearchQuery.isNullOrBlank()) {
                 bundle?.apply {
                     this.putString(SearchFragment.SEARCH_QUERY, nextSearchQuery)
@@ -1725,6 +1739,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 menu.add(Menu.NONE, R.id.navigation_settings_extensions, Menu.NONE, R.string.extensions)
                     .setIcon(R.drawable.muhit_extensions)
                 setBackgroundResource(R.drawable.muhit_tabs)
+                com.lagradost.cloudstream3.ui.attachPhoneIndicator(this, navController)
                 val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
                 itemIconTintList = ColorStateList(states, intArrayOf(0xff2fbf8f.toInt(), 0xffa4a4b0.toInt()))
                 itemTextColor = ColorStateList(states, intArrayOf(0xfff4f4f6.toInt(), 0xffa4a4b0.toInt()))

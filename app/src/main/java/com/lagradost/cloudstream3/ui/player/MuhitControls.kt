@@ -1,0 +1,102 @@
+package com.lagradost.cloudstream3.ui.player
+
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.text.TextUtils
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.children
+import androidx.core.view.updateLayoutParams
+import com.google.android.material.button.MaterialButton
+import com.lagradost.cloudstream3.R
+import com.lagradost.cloudstream3.databinding.PlayerCustomLayoutBinding
+
+/** Style the existing controls without replacing Media3 listeners or the seek preview. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
+    val density = root.resources.displayMetrics.density
+    fun dp(value: Int) = (value * density + 0.5f).toInt()
+    fun ImageView.circle(size: Int, inset: Int, fill: Int, ink: Int) {
+        updateLayoutParams<ViewGroup.LayoutParams> {
+            width = dp(size)
+            height = width
+        }
+        background = RippleDrawable(
+            ColorStateList.valueOf(0x442FBF8F),
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(fill)
+            }, null
+        )
+        setPadding(dp(inset), dp(inset), dp(inset), dp(inset))
+        imageTintList = ColorStateList.valueOf(ink)
+        setColorFilter(ink)
+    }
+
+    playerPausePlay.circle(76, 19, Color.WHITE, 0xff111111.toInt())
+    playerRew.circle(58, 9, 0x24FFFFFF, Color.WHITE)
+    playerFfwd.circle(58, 9, 0x24FFFFFF, Color.WHITE)
+    playerGoBack.circle(44, 11, 0x24FFFFFF, Color.WHITE)
+    playerGoBack.setImageResource(R.drawable.ic_baseline_close_24)
+    playerGoBackHolder.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+        marginStart = dp(12)
+        topMargin = dp(12)
+    }
+    // The two equal-width seek regions place their icons a quarter-width from center.
+    playerCenterMenu.updateLayoutParams<ConstraintLayout.LayoutParams> {
+        width = 0
+        matchConstraintMaxWidth = dp(444)
+    }
+    playerCenterMenu.translationY = -dp(6).toFloat()
+    playerVideoTitle.apply {
+        textSize = 17f
+        maxLines = 1
+        ellipsize = TextUtils.TruncateAt.END
+        gravity = Gravity.START
+    }
+    playerVideoTitleRez.textSize = 12f
+    playerVideoInfo.textSize = 11f
+    playerEpisodeOverlay.setBackgroundColor(0xf50f0f15.toInt())
+    playerEpisodeList.updateLayoutParams<ViewGroup.LayoutParams> {
+        width = minOf(dp(320), (root.resources.displayMetrics.widthPixels * 0.62f).toInt())
+    }
+    skipChapterButton.apply {
+        backgroundTintList = ColorStateList.valueOf(Color.WHITE)
+        setTextColor(0xff111111.toInt())
+        cornerRadius = dp(10)
+    }
+
+    fun chips(group: ViewGroup) {
+        for (child in group.children) {
+            when (child) {
+                is MaterialButton -> child.apply {
+                    backgroundTintList = ColorStateList.valueOf(0x22FFFFFF)
+                    cornerRadius = dp(24)
+                    iconTint = ColorStateList.valueOf(Color.WHITE)
+                    setTextColor(Color.WHITE)
+                    if (textSize > 0f) textSize = 12f
+                    setAllCaps(false)
+                    updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                        marginEnd = dp(8)
+                    }
+                }
+                is ViewGroup -> chips(child)
+            }
+        }
+    }
+    chips(playerControlsScroll)
+    playerControlsScroll.isHorizontalScrollBarEnabled = false
+    playerControlsScroll.setPadding(dp(16), 0, dp(16), dp(6))
+    playerControlsScroll.clipToPadding = false
+    exoProgress.apply {
+        setPlayedColor(0xff2fbf8f.toInt())
+        setBufferedColor(0x45FFFFFF)
+        setUnplayedColor(0x30FFFFFF)
+        setScrubberColor(Color.WHITE)
+    }
+}

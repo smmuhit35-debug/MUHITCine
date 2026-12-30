@@ -422,7 +422,8 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
 
         val settingsManager = context?.let { PreferenceManager.getDefaultSharedPreferences(it) }
-        val isAdvancedSearch = settingsManager?.getBoolean("advanced_search", true) ?: true
+        val groupByProvider = !isLayout(PHONE)
+        val isAdvancedSearch = settingsManager?.getBoolean("advanced_search", groupByProvider) ?: groupByProvider
         val isSearchSuggestionsEnabled = settingsManager?.getBoolean("search_suggestions_enabled", true) ?: true
 
         selectedSearchTypes = DataStoreHelper.searchPreferenceTags.toMutableList()
@@ -484,11 +485,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 is Resource.Success -> {
                     it.value.let { data ->
                         val list = data.list
-                        if (list.isNotEmpty()) {
-                            (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(
-                                list
-                            )
-                        }
+                        (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(list)
                     }
                     searchExitIcon?.alpha = 1f
                     binding.searchLoadingBar.alpha = 0f

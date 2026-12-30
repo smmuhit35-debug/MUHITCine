@@ -47,3 +47,47 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
         }, LinearLayout.LayoutParams(dp(48), dp(48)))
     }
 }
+
+/** Keep the accent aligned to the actual item bounds, including RTL and rotation. */
+internal fun attachPhoneIndicator(
+    bar: com.google.android.material.bottomnavigation.BottomNavigationView,
+    controller: androidx.navigation.NavController
+) {
+    bar.isItemHorizontalTranslationEnabled = false
+    bar.isItemActiveIndicatorEnabled = false
+    val thickness = (3 * bar.resources.displayMetrics.density).toInt()
+    val line = android.graphics.drawable.GradientDrawable().apply {
+        setColor(0xff2fbf8f.toInt())
+        cornerRadius = thickness.toFloat()
+    }
+    bar.overlay.add(line)
+    var anim: android.animation.ValueAnimator? = null
+    fun align(id: Int, animate: Boolean) {
+        val item = bar.findViewById<android.view.View>(id) ?: return
+        val rect = android.graphics.Rect()
+        item.getDrawingRect(rect)
+        bar.offsetDescendantRectToMyCoords(item, rect)
+        if (rect.width() == 0) return
+        anim?.cancel()
+        val from = line.bounds.left
+        if (!animate || line.bounds.isEmpty || from == rect.left) {
+            line.setBounds(rect.left, 0, rect.right, thickness)
+            return
+        }
+        anim = android.animation.ValueAnimator.ofInt(from, rect.left).apply {
+            duration = 550
+            interpolator = android.view.animation.OvershootInterpolator(1.4f)
+            addUpdateListener {
+                val x = it.animatedValue as Int
+                line.setBounds(x, 0, x + rect.width(), thickness)
+            }
+            start()
+        }
+    }
+    bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+        align(bar.selectedItemId, false)
+    }
+    controller.addOnDestinationChangedListener { _, dest, _ ->
+        bar.post { align(dest.id, true) }
+    }
+}
