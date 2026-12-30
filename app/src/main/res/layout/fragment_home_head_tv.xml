@@ -34,7 +34,7 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/home_preview_info_btt"
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="360dp"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="30dp"
@@ -56,7 +56,7 @@
                 <LinearLayout
                     android:id="@+id/home_preview_viewpager_text"
                     android:layout_width="0dp"
-                    android:layout_weight="6"
+                    android:layout_weight="5"
                     android:layout_height="match_parent"
                     android:background="@drawable/muhit_tv_panel"
                     android:layout_gravity="bottom"
@@ -203,7 +203,7 @@
 
                     <FrameLayout
                         android:layout_width="0dp"
-                        android:layout_weight="4"
+                        android:layout_weight="5"
                         android:layout_height="match_parent"
                         android:layout_marginStart="12dp"
                         android:background="@drawable/muhit_hero"
