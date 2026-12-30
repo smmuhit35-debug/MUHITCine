@@ -5,12 +5,12 @@
     android:id="@+id/repository_item_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/outline_drawable"
+    android:background="@drawable/muhit_glass_item"
     android:nextFocusRight="@id/action_settings"
     android:orientation="horizontal"
     android:clickable="true"
     android:focusable="true"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <ImageView
         android:id="@+id/entry_icon"
