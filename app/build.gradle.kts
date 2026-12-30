@@ -363,6 +363,11 @@ dokka {
     }
 }
 
+// The Android AAR loads device JNI. Robolectric supplies Conscrypt for the host JVM.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    exclude(group = "org.conscrypt", module = "conscrypt-android")
+}
+
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
     testLogging {
         events("passed", "failed", "skipped")
