@@ -8,12 +8,12 @@
     android:id="@+id/background_card"
     android:layout_width="108dp"
     android:layout_height="162dp"
-    android:layout_margin="6dp"
+    android:layout_margin="5dp"
     android:layout_marginBottom="2dp"
-    android:elevation="14dp"
+    android:elevation="10dp"
     android:foreground="@drawable/outline_drawable"
-    app:cardBackgroundColor="#24152F"
-    app:cardCornerRadius="16dp">
+    app:cardBackgroundColor="#16161D"
+    app:cardCornerRadius="10dp">
 
     <ImageView
         android:id="@+id/imageView"
