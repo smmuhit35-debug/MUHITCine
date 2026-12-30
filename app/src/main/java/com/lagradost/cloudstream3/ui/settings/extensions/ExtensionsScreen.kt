@@ -282,8 +282,22 @@ object ExtensionsScreen : Screen {
             onPrimary = Color(0xFF0E1424),
             outline = Color(0xFFA4A4B0)
         ) else scheme
+        var managing by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        val showManager = managing || state.searchPlugins || state.addDialog != null ||
+            state.updateAllPluginsDialog != null || highLight.value != null
+        BackHandler(enabled = phone && managing && !state.searchPlugins && state.addDialog == null) {
+            highLight.value = null
+            managing = false
+        }
         MaterialTheme(colorScheme = colors) {
-            Content(state = state, onAction = viewModel::onAction, highLightState = highLight)
+            if (phone && !showManager) {
+                PhoneExtensions { url ->
+                    managing = true
+                    if (url != null) viewModel.onAction(SetRepositoryDialog(AddRepositoryDialog(url = url)))
+                }
+            } else {
+                Content(state = state, onAction = viewModel::onAction, highLightState = highLight)
+            }
         }
     }
 

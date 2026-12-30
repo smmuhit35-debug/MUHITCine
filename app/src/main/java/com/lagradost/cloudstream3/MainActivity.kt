@@ -563,8 +563,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }*/
 
         binding?.apply {
-            navRailView.isVisible = isNavVisible && isLandscape()
-            navView.isVisible = isNavVisible && !isLandscape()
+            navRailView.isVisible = isNavVisible && isLandscape() && !isLayout(PHONE)
+            navView.isVisible = isNavVisible && (!isLandscape() || isLayout(PHONE))
             navHostFragment.apply {
                 val marginPx = resources.getDimensionPixelSize(R.dimen.nav_rail_view_width)
                 layoutParams =

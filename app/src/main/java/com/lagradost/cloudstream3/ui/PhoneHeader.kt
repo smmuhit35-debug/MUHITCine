@@ -91,3 +91,14 @@ internal fun attachPhoneIndicator(
         bar.post { align(dest.id, true) }
     }
 }
+
+internal fun android.view.View.enterPhoneScreen() {
+    val scale = 0.97f
+    scaleX = scale
+    scaleY = scale
+    alpha = 0f
+    translationY = 18f * resources.displayMetrics.density
+    animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
+        .setInterpolator(android.view.animation.OvershootInterpolator(1.35f))
+        .setDuration(550L).start()
+}

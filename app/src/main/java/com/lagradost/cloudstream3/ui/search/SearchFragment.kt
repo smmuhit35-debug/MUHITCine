@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3.ui.search
 
+import com.lagradost.cloudstream3.ui.enterPhoneScreen
 import android.app.Activity
 import android.content.Intent
 import android.content.DialogInterface
@@ -250,6 +251,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 }
             }
         }
+        if (isLayout(PHONE)) binding.root.enterPhoneScreen()
         reloadRepos()
         binding.apply {
             val adapter =
@@ -261,7 +263,34 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
             searchRoot.findViewById<TextView>(androidx.appcompat.R.id.search_src_text)?.tag =
                 "tv_no_focus_tag"
-            searchAutofitResults.setRecycledViewPool(SearchAdapter.sharedPool)
+            if (isLayout(PHONE)) {
+                // Search uses landscape tiles. Do not recycle their sizing into other grids.
+                val density = binding.root.resources.displayMetrics.density
+                searchAutofitResults.addOnChildAttachStateChangeListener(
+                    object : androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener {
+                        override fun onChildViewAttachedToWindow(view: View) {
+                            val card = view.findViewById<View>(R.id.background_card) ?: return
+                            card.layoutParams = card.layoutParams.apply {
+                                height = (104 * density + 0.5f).toInt()
+                                if (this is android.view.ViewGroup.MarginLayoutParams) {
+                                    val gap = (5 * density + 0.5f).toInt()
+                                    setMargins(gap, gap, gap, gap)
+                                }
+                            }
+                            view.findViewById<TextView>(R.id.imageText)?.apply {
+                                textSize = 11f
+                                setAllCaps(true)
+                                gravity = android.view.Gravity.START
+                                setTextColor(0xfff4f4f6.toInt())
+                            }
+                        }
+
+                        override fun onChildViewDetachedFromWindow(view: View) = Unit
+                    }
+                )
+            } else {
+                searchAutofitResults.setRecycledViewPool(SearchAdapter.sharedPool)
+            }
             searchAutofitResults.adapter = adapter
             searchLoadingBar.alpha = 0f
         }

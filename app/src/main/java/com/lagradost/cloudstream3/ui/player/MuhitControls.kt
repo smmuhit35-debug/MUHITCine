@@ -93,6 +93,20 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls() {
     playerControlsScroll.isHorizontalScrollBarEnabled = false
     playerControlsScroll.setPadding(dp(16), 0, dp(16), dp(6))
     playerControlsScroll.clipToPadding = false
+    // The preview thumbnail remains anchored above the actual seek target.
+    exoProgress.updateLayoutParams<ConstraintLayout.LayoutParams> {
+        startToEnd = -1
+        endToStart = -1
+        startToStart = 0
+        endToEnd = 0
+        marginStart = dp(16)
+        marginEnd = dp(16)
+        bottomToBottom = -1
+        bottomToTop = exoPosition.id
+        height = dp(26)
+    }
+    exoPosition.textSize = 12f
+    exoDuration.textSize = 12f
     exoProgress.apply {
         setPlayedColor(0xff2fbf8f.toInt())
         setBufferedColor(0x45FFFFFF)

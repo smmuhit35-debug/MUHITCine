@@ -25,7 +25,7 @@
     <View
         android:id="@+id/title_shadow"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
+        android:layout_height="142dp"
         android:layout_gravity="bottom"
         android:background="@drawable/background_shadow" />
 
@@ -79,7 +79,7 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:textColor="?attr/white"
-            android:textSize="14sp"
+            android:textSize="12sp"
             tools:text="Hello • World • Tags" />
     </LinearLayout>
 

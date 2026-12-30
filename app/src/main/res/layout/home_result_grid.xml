@@ -13,7 +13,7 @@
     android:elevation="10dp"
     android:foreground="@drawable/outline_drawable"
     app:cardBackgroundColor="#16161D"
-    app:cardCornerRadius="10dp">
+    app:cardCornerRadius="12dp">
 
     <ImageView
         android:id="@+id/imageView"
@@ -54,6 +54,8 @@
             android:ellipsize="end"
             android:gravity="start"
             android:textSize="11sp"
+            android:letterSpacing="0.025"
+            android:textAllCaps="true"
             android:maxLines="2"
             android:paddingStart="9dp"
             android:paddingEnd="9dp"

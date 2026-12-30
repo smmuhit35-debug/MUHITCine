@@ -134,9 +134,46 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_gravity="bottom"
-            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="10dp"
+            android:gravity="start|center_vertical"
             android:orientation="horizontal">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/home_preview_play"
+                style="@style/WhiteButton"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/home_play"
+                android:layout_height="44dp"
+                android:textAllCaps="false"
+                android:textColor="#111111"
+                app:backgroundTint="#F4F4F6"
+                app:iconTint="#111111"
+                android:textSize="12sp"
+                app:cornerRadius="10dp"
+                app:icon="@drawable/ic_baseline_play_arrow_24" />
+
+            <TextView
+                android:id="@+id/home_preview_info"
+                android:layout_width="80dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/muhit_info"
+                android:textSize="12sp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:maxLines="1"
+                android:gravity="center"
+                android:text="@string/home_info"
+                android:textColor="?attr/white"
+                app:drawableTint="?attr/white"
+                app:drawableStartCompat="@drawable/ic_outline_info_24"
+                app:tint="?attr/white" />
+
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
             <TextView
                 android:id="@+id/home_preview_bookmark"
                 android:layout_width="64dp"
@@ -146,35 +183,13 @@
                 android:layout_marginEnd="4dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="10sp"
                 android:text="@string/none"
                 android:textColor="?attr/white"
                 app:drawableTint="?attr/white"
                 app:drawableTopCompat="@drawable/ic_baseline_add_24"
-                app:tint="?attr/white" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_preview_play"
-                style="@style/WhiteButton"
-                android:layout_width="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/home_play"
-                android:textSize="12sp"
-                app:cornerRadius="10dp"
-                app:icon="@drawable/ic_baseline_play_arrow_24" />
-
-            <TextView
-                android:id="@+id/home_preview_info"
-                android:layout_width="64dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:gravity="center"
-                android:text="@string/home_info"
-                android:textColor="?attr/white"
-                app:drawableTint="?attr/white"
-                app:drawableTopCompat="@drawable/ic_outline_info_24"
                 app:tint="?attr/white" />
 
         </LinearLayout>

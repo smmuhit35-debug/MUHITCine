@@ -162,6 +162,11 @@ open class HomeChildItemAdapter(
             parent,
             false
         ) else HomeResultGridBinding.inflate(inflater, parent, false)
+        if (!isLayout(TV or EMULATOR)) {
+            binding.root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(
+                parent.context, R.animator.muhit_card_press
+            )
+        }
         return HomeScrollViewHolderState(binding)
     }
 
