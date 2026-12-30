@@ -60,8 +60,7 @@
             android:background="@drawable/muhit_glass_panel"
             android:paddingHorizontal="8dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="0dp">
+            android:orientation="horizontal">
 
 
             <androidx.appcompat.widget.SearchView
