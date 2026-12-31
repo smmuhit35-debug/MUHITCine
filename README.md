@@ -1,7 +1,20 @@
-# CloudStream
+# MUHITCine
 
-**⚠️ Warning: By default, this app doesn't provide any video sources; you have to install extensions to add functionality to the app.**
-<p align="left"><a href="https://github.com/recloudstream/cloudstream/releases/download/pre-release/app-prerelease-release.apk"><img src=".github/images/download-cloudstream-pre.png" alt="Download Cloudstream Pre-Release" width=430/></a></p>
+**MUHITCine Extensions Repository**
+
+The MUHITCine extension repository provides a CloudStream-compatible repository manifest for the MUHITCine Android streaming app.
+
+- **Repository manifest (repo.json):** https://raw.githubusercontent.com/smmuhit35-debug/MUHITCine/muhitcine-repository/repo.json
+- **GitHub repository:** https://github.com/smmuhit35-debug/MUHITCine
+- **Repository branch:** `muhitcine-repository`
+
+Add the manifest URL above in the app's Extensions / Add Repository screen, if supported by the installed build. The current manifest references the upstream Phisher CloudStream plugin list; it is not yet an independently maintained provider catalogue.
+
+---
+
+## Download MUHITCine
+
+<p align="left"><a href="https://github.com/smmuhit35-debug/MUHITCine/releases/download/v1.0.0/MUHITCine.apk"><img src="https://raw.githubusercontent.com/smmuhit35-debug/MUHITCine/master/.github/images/download-muhitcine.svg" alt="Download MUHITCine" width="430"/></a></p>
 
 [![Discord](https://invidget.switchblade.xyz/5Hus6fM)](https://discord.gg/5Hus6fM)
 
@@ -74,7 +87,7 @@ While we **actively** accept issues and pull requests, we do require you fill ou
 
 - [Bug Report Template: ](https://github.com/recloudstream/cloudstream/issues/new?assignees=&labels=bug&projects=&template=application-bug.yml)
   - For bug reports, we want as much info as possible, including your downloaded version of CloudeStream, device and updated version (if possible, current API),
-    expected behavior of the program, and the actual behavior that the program did, most importantly we require clear, reproducible steps of the bug. If your bug can't be       reproduced, it is unlikely we'll work on your issue.
+    expected behavior of the program, and the actual behavior that the program did, most importantly we require clear, reproducible steps of the bug. If your bug can't be       reproduced, it is unlikely we'll work on it.
     
 <a id="enhancment"></a>
   
