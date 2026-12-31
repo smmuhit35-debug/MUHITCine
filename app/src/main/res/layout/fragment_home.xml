@@ -64,13 +64,18 @@
             </LinearLayout>
         </com.facebook.shimmer.ShimmerFrameLayout>
 
+
+    </FrameLayout>
+
         <LinearLayout
             android:id="@+id/home_api_holder"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_gravity="end"
-            android:layout_margin="10dp"
-            android:background="@color/transparent"
+            android:layout_height="56dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="76dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/cine_pane"
             android:orientation="horizontal"
             android:visibility="gone">
 
@@ -130,9 +135,9 @@
                 android:contentDescription="@string/account"
                 android:nextFocusLeft="@id/home_search"
                 android:padding="10dp"
-                android:src="@drawable/ic_outline_account_circle_24" />
+                android:src="@drawable/ic_outline_account_circle_24"
+                android:visibility="gone" />
         </LinearLayout>
-    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/home_loading_error"
