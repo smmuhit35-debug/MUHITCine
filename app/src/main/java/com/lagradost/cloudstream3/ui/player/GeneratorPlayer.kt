@@ -76,7 +76,6 @@ import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities
 import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities.SubtitleSearch
 import com.lagradost.cloudstream3.syncproviders.AccountManager.Companion.subtitleProviders
-import com.lagradost.cloudstream3.ui.download.DownloadButtonSetup
 import com.lagradost.cloudstream3.ui.player.CS3IPlayer.Companion.preferredAudioTrackLanguage
 import com.lagradost.cloudstream3.ui.player.CustomDecoder.Companion.updateForcedEncoding
 import com.lagradost.cloudstream3.ui.player.PlayerSubtitleHelper.Companion.toSubtitleMimeType
@@ -85,15 +84,11 @@ import com.lagradost.cloudstream3.ui.player.source_priority.ProfileSettings
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getLinkPriority
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
-import com.lagradost.cloudstream3.ui.result.ACTION_CLICK_DEFAULT
-import com.lagradost.cloudstream3.ui.result.EpisodeAdapter
-import com.lagradost.cloudstream3.ui.result.FOCUS_SELF
 import com.lagradost.cloudstream3.ui.result.ResultEpisode
 import com.lagradost.cloudstream3.ui.result.ResultFragment
 import com.lagradost.cloudstream3.ui.result.ResultFragment.bindLogo
 import com.lagradost.cloudstream3.ui.result.ResultViewModel2
 import com.lagradost.cloudstream3.ui.result.SyncViewModel
-import com.lagradost.cloudstream3.ui.result.setLinearListLayout
 import com.lagradost.cloudstream3.ui.setRecycledViewPool
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
@@ -2137,12 +2132,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
     override fun showEpisodesOverlay() {
         val state = viewModel.state.generatorState ?: return
-        val episodes = state.allMeta.orEmpty().map { meta ->
-            val episode = meta as? ResultEpisode ?: return@map null
-            getViewPos(episode.id)?.let { saved ->
-                episode.copy(position = saved.position, duration = saved.duration)
-            } ?: episode
-        }
+        val episodes = state.allMeta.orEmpty().map { it as? ResultEpisode }
         val groups = seasonRows(episodes) { it.seasonIndex }
             .values.toList()
         if (groups.isEmpty()) return
@@ -2154,47 +2144,55 @@ class GeneratorPlayer : FullScreenPlayer() {
                 title to index
             }
             cineSeasonsScroll.isVisible = groups.size > 1
-            playerEpisodeList.setRecycledViewPool(EpisodeAdapter.sharedPool)
-            playerEpisodeList.setLinearListLayout(
-                isHorizontal = false, nextDown = FOCUS_SELF, nextRight = FOCUS_SELF
-            )
-            fun display(group: Int) {
-                val rows = groups[group]
-                val current = rows.indexOfFirst { it.index == state.index }
-                val target = current.coerceAtLeast(0)
-                cineSeasons.showCineSeasons(labels, group) { display(it) }
-                playerEpisodeOverlayTitle.text = labels[group].first +
-                    if (current >= 0) "   •   ▶  " + root.context.getString(R.string.episode) +
-                        " " + rows[current].value.episode else ""
-                val adapter = EpisodeAdapter(false, { click ->
-                    if (click.action == ACTION_CLICK_DEFAULT) {
-                        val entry = rows.firstOrNull { it.value === click.data }
-                            ?: rows.firstOrNull { it.value.id == click.data.id }
-                        if (entry != null && playerEpisodeOverlay.isVisible) {
-                            val changing = entry.index != state.index
-                            dismissEpisodePicker(changing)
-                            if (changing) {
-                                isNextEpisode = false
-                                releasePlayer()
-                                viewModel.loadThisEpisode(entry.index)
-                            }
-                        }
-                    }
-                }, { DownloadButtonSetup.handleDownloadClick(it) })
-                playerEpisodeList.adapter = adapter
-                adapter.submitList(rows.map { it.value })
-                playerEpisodeList.scrollToPosition(target)
-                if (isLayout(TV or EMULATOR)) {
-                    playerEpisodeList.doOnNextLayout {
-                        if (playerEpisodeList.adapter === adapter && playerEpisodeOverlay.isVisible) {
-                            val item = playerEpisodeList.findViewHolderForAdapterPosition(target)?.itemView
-                            item?.isFocusableInTouchMode = true
-                            if (item?.requestFocus() != true) cineCloseEpisodes.requestFocus()
-                        }
+            val remote = isLayout(TV or EMULATOR)
+            val list = playerEpisodeList
+            list.itemAnimator = null
+            val layout = androidx.recyclerview.widget.LinearLayoutManager(root.context)
+            list.layoutManager = layout
+            val positions = IntArray(groups.size) { group ->
+                groups[group].indexOfFirst { it.index == state.index }.coerceAtLeast(0)
+            }
+            var active = -1
+            var picked = false
+            val adapter = CineEpisodeAdapter(state.index, {
+                if (groups.size > 1) cineSeasons.getChildAt(active)?.requestFocus()
+                else cineCloseEpisodes.requestFocus()
+            }) { index ->
+                if (!picked && playerEpisodeOverlay.isVisible) {
+                    picked = true
+                    val changing = index != state.index
+                    dismissEpisodePicker(changing)
+                    if (changing) {
+                        isNextEpisode = false
+                        releasePlayer()
+                        viewModel.loadThisEpisode(index)
                     }
                 }
             }
-            display(groups.indexOfFirst { rows -> rows.any { it.index == state.index } }.coerceAtLeast(0))
+            list.adapter = adapter
+            fun display(group: Int) {
+                if (active >= 0) {
+                    val focused = list.focusedChild?.let { list.getChildAdapterPosition(it) } ?: -1
+                    val previous = if (focused >= 0) focused else layout.findFirstVisibleItemPosition()
+                    if (previous >= 0) positions[active] = previous
+                }
+                active = group
+                val rows = groups[group]
+                val target = positions[group].coerceIn(rows.indices)
+                playerEpisodeOverlayTitle.text = labels[group].first + "   ·   " + rows.size +
+                    " " + root.context.getString(R.string.episodes)
+                adapter.replace(rows)
+                layout.scrollToPositionWithOffset(target, 0)
+                if (remote) list.doOnNextLayout {
+                    if (active == group && list.adapter === adapter && playerEpisodeOverlay.isVisible) {
+                        val row = list.findViewHolderForAdapterPosition(target)?.itemView
+                        if (row?.requestFocus() != true) cineCloseEpisodes.requestFocus()
+                    }
+                }
+            }
+            val initial = groups.indexOfFirst { rows -> rows.any { it.index == state.index } }.coerceAtLeast(0)
+            cineSeasons.showCineSeasons(labels, initial) { display(it) }
+            display(initial)
         }
     }
 

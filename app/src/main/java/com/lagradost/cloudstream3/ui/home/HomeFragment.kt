@@ -697,6 +697,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             val homeMasterAdapter = HomeParentItemAdapterPreview(
                 homeViewModel, accountViewModel
             )
+            // Provider refreshes can update many shelves together.
+            homeMasterRecycler.itemAnimator = null
             homeMasterRecycler.setRecycledViewPool(ParentItemAdapter.sharedPool)
             homeMasterRecycler.adapter = homeMasterAdapter
 

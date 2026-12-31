@@ -17,6 +17,7 @@ import com.lagradost.cloudstream3.databinding.FragmentHomeBinding
 import com.lagradost.cloudstream3.databinding.FragmentSearchBinding
 import org.junit.Assert.*
 import com.lagradost.cloudstream3.ui.player.applyMuhitControls
+import com.lagradost.cloudstream3.ui.showCineSeasons
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,6 +27,23 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "sw720dp-w1280dp-h720dp-land-television-night")
 class TvLayoutTest {
+    @Test fun episodePickerKeepsSeasonButtonsAndDispatchesProviderKeys() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val strip = android.widget.LinearLayout(context)
+        var selected = -1
+        strip.showCineSeasons(listOf("Specials" to 0, "Season 4" to 4), 0) { selected = it }
+        val first = strip.getChildAt(0)
+        val second = strip.getChildAt(1)
+        assertTrue(first.isSelected)
+        second.performClick()
+        assertEquals(4, selected)
+        assertTrue(second.isSelected)
+        assertFalse(first.isSelected)
+        assertSame(first, strip.getChildAt(0))
+        val row = com.lagradost.cloudstream3.databinding.CineEpisodeRowBinding.inflate(LayoutInflater.from(context))
+        assertTrue(row.root.isFocusable)
+    }
+
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     @Test fun bothPlayerLayoutsExposeSeasonControls() {
         val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)

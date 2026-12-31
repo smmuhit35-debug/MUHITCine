@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp" android:minHeight="62dp"
+    android:background="@drawable/cine_episode_surface"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="10dp" android:clickable="true"
+    android:focusable="true">
+    <TextView android:id="@+id/cine_number" android:layout_width="48dp"
+        android:layout_height="wrap_content" android:gravity="center"
+        android:textStyle="bold" android:textSize="16sp" android:textColor="#8FF5D6"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:layout_marginStart="6dp" android:layout_marginEnd="8dp">
+        <TextView android:id="@+id/cine_ep_name" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="#FFFFFF"
+            android:textSize="14sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end"/>
+        <ProgressBar android:id="@+id/cine_ep_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="7dp"
+            android:progressTint="#62E6BB" android:progressBackgroundTint="#475365" android:max="100"/>
+    </LinearLayout>
+    <TextView android:id="@+id/cine_ep_status" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:textColor="#E4F4F4" android:textSize="12sp"/>
+</LinearLayout>

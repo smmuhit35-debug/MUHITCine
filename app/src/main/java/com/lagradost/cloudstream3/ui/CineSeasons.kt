@@ -13,7 +13,7 @@ internal fun LinearLayout.showCineSeasons(
     removeAllViews()
     fun dp(v: Int) = (v * resources.displayMetrics.density + .5f).toInt()
     for ((title, key) in seasons) {
-        val chip = TextView(context).apply applyChip@ {
+        val chip = TextView(context).apply {
             text = title
             tag = key
             gravity = Gravity.CENTER
@@ -21,19 +21,27 @@ internal fun LinearLayout.showCineSeasons(
             isFocusable = true
             isSelected = key == selected
             setPadding(dp(16), 0, dp(16), 0)
-            fun paint() {
-                setTextColor(if (isFocused) Color.BLACK else Color.WHITE)
-                background = GradientDrawable().apply {
+            setTextColor(android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
+                intArrayOf(Color.BLACK, Color.WHITE)
+            ))
+            background = android.graphics.drawable.StateListDrawable().apply {
+                for ((state, color) in listOf(
+                    intArrayOf(android.R.attr.state_focused) to Color.WHITE,
+                    intArrayOf(android.R.attr.state_selected) to 0xff14604a.toInt(),
+                    intArrayOf() to 0xff262b39.toInt()
+                )) addState(state, GradientDrawable().apply {
                     cornerRadius = dp(22).toFloat()
-                    setColor(when {
-                        this@applyChip.isFocused -> Color.WHITE
-                        this@applyChip.isSelected -> 0xff14604a.toInt()
-                        else -> 0xff262b39.toInt()
-                    })
-                }
+                    setColor(color)
+                })
             }
-            setOnFocusChangeListener { _, _ -> paint() }
-            setOnClickListener { onPick(key) }
+            setOnClickListener {
+                for (i in 0 until childCount) {
+                    val other = getChildAt(i)
+                    other.isSelected = other === this
+                }
+                onPick(key)
+            }
             paint()
             if (isSelected) post { requestRectangleOnScreen(android.graphics.Rect(0,0,width,height)) }
         }

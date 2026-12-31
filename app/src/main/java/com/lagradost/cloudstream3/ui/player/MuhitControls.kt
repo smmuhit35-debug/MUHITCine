@@ -140,11 +140,11 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     }
     playerVideoTitleRez.textSize = 12f
     playerVideoInfo.textSize = 11f
-    playerEpisodeOverlay.setBackgroundColor(0xf50f0f15.toInt())
+    playerEpisodeOverlay.setBackgroundColor(0xfc0b1120.toInt())
     playerEpisodeOverlay.updateLayoutParams<ViewGroup.LayoutParams> {
-        width = minOf(dp(320), (root.resources.displayMetrics.widthPixels * 0.62f).toInt())
+        width = minOf(dp(if (tv) 412 else 350), (root.resources.displayMetrics.widthPixels * 0.62f).toInt())
     }
-    playerEpisodeOverlay.setPadding(dp(10), dp(8), dp(10), 0)
+    playerEpisodeOverlay.setPadding(dp(14), dp(8), dp(14), 0)
     playerEpisodeOverlay.isClickable = true
     playerEpisodeOverlayTitle.setTextColor(0xff8ff5d6.toInt())
     playerEpisodeOverlayTitle.textSize = 13f

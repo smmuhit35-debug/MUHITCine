@@ -1231,7 +1231,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             // play/pause. Only when the UI is hidden do we treat it as a play/pause toggle.
             KeyEvent.KEYCODE_DPAD_CENTER,
             KeyEvent.KEYCODE_ENTER -> {
-                if (isShowing || isDialogOpen()) {
+                if (isShowing || isShowingEpisodeOverlay || isDialogOpen()) {
                     return null
                 }
                 // If UI is not shown make click instantly skip to next chapter even if locked
@@ -1652,7 +1652,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             overlay.animate().cancel()
             (overlay.parent as? ViewGroup)?.layoutTransition = null // Disable layout transitions
 
-            val offset = 50 * overlay.resources.displayMetrics.density
+            val offset = 28 * overlay.resources.displayMetrics.density
 
             overlay.translationX = if (show) offset else 0f
             playerBinding?.playerEpisodeOverlay?.isVisible = true
@@ -1660,7 +1660,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             overlay.animate()
                 .translationX(if (show) 0f else offset)
                 .alpha(if (show) 1f else 0f)
-                .setDuration(300)
+                .setDuration(if (show) 200L else 150L)
                 .setInterpolator(AccelerateDecelerateInterpolator()).withEndAction {
                     if (!show) {
                         playerBinding?.playerEpisodeOverlay?.isGone = true

@@ -965,6 +965,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                             )
                         }
                     }
+                    cineBackdrop.loadImage(d.posterBackgroundImage ?: d.posterImage, headers = d.posterHeaders)
                     resultPosterBackground.loadImage(
                         d.posterImage ?: d.posterBackgroundImage,
                         headers = d.posterHeaders
@@ -999,6 +1000,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
                     resultComingSoon.isVisible = d.comingSoon
                     resultDataHolder.isGone = d.comingSoon
+                    cinePrimaryActions.isGone = d.comingSoon
 
                     val prefs =
                         androidx.preference.PreferenceManager.getDefaultSharedPreferences(root.context)
