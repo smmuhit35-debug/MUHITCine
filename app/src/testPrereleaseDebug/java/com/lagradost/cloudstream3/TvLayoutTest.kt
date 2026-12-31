@@ -138,7 +138,9 @@ class TvLayoutTest {
         val nav = TestNavHostController(context)
         nav.setGraph(R.navigation.mobile_navigation)
         val bar = shared.cineTvBar
-        bar.connect(nav) {}
+        var sourceOpened = false
+        bar.connect(nav, {}, { sourceOpened = true })
+        bar.setSourceLabel("Example Provider")
         nav.addOnDestinationChangedListener { _, dest, _ -> bar.selectDestination(dest.id) }
         bar.visibility = View.VISIBLE
         // The overlay has no composition in this detached layout fixture.
@@ -149,9 +151,13 @@ class TvLayoutTest {
         )
         tv.root.layout(0, 0, 1280, 720)
         assertEquals(View.GONE, shared.navRailView.visibility)
-        assertEquals(720 - bar.height, bar.top)
+        assertEquals(0, bar.top)
         assertTrue(bar.height > 0)
-        assertTrue(shared.navHostFragment.bottom <= bar.top)
+        assertTrue(shared.navHostFragment.top >= bar.bottom)
+        val source = bar.children.first { it.contentDescription == "Source" }
+        assertTrue(source.width >= 120)
+        source.performClick()
+        assertTrue(sourceOpened)
         fun open(label: Int, target: Int, key: Int) {
             val button = bar.children.first { it.contentDescription == context.getString(label) }
             assertTrue("Tab $label size ${button.width}x${button.height}, touch=${button.isInTouchMode}", button.requestFocus())
@@ -164,7 +170,7 @@ class TvLayoutTest {
         open(R.string.title_home, R.id.navigation_home, KeyEvent.KEYCODE_DPAD_CENTER)
         shared.navHostFragment.isFocusableInTouchMode = true
         assertTrue(bar.focusActive())
-        bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_UP))
+        bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
         assertTrue(shared.navHostFragment.hasFocus())
         assertTrue(bar.focusActive())
         assertEquals(R.id.cine_tv_home, bar.focusedChild?.id)
