@@ -187,19 +187,15 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
             val settings = ctx.getApiSettings()
 
-            val notFilteredBySelectedTypes = selectedApis.filter { name ->
-                settings.contains(name)
-            }.map { name ->
-                name to getApiFromNameNull(name)?.supportedTypes
-            }.filter { (_, types) ->
-                types?.any { preferredTypes.contains(it.ordinal) } == true
-            }
+            // Search every enabled source, regardless of its media type.
+            // Results remain grouped by provider in the advanced search list.
+            val enabledProviders = selectedApis.filter { name ->
+                settings.contains(name) && getApiFromNameNull(name) != null
+            }.toSet()
 
             searchViewModel.searchAndCancel(
                 query = query,
-                providersActive = notFilteredBySelectedTypes.filter { (_, types) ->
-                    types?.any { selectedSearchTypes.contains(it) } == true
-                }.ifEmpty { notFilteredBySelectedTypes }.map { it.first }.toSet()
+                providersActive = enabledProviders
             )
         }
     }
@@ -329,13 +325,14 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         val searchExitIcon =
             binding.mainSearch.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
 
-        selectedApis = context?.filterProviderByPreferredMedia(hasHomePageIsRequired = false)
-            ?.mapTo(mutableSetOf()) { it.name }
+        // Include all enabled providers (Movies, Series, Anime, Live TV, etc.).
+        // Do not restrict global search to the preferred home-page media types.
+        selectedApis = context?.getApiSettings()?.toMutableSet()
             ?: DataStoreHelper.searchPreferenceProviders.toMutableSet()
 
         binding.searchFilter.setOnClickListener { searchView ->
             searchView?.context?.let { ctx ->
-                val validAPIs = ctx.filterProviderByPreferredMedia(hasHomePageIsRequired = false)
+                val validAPIs = selectedApis.mapNotNull { getApiFromNameNull(it) }
                 var currentValidApis = listOf<MainAPI>()
                 val currentSelectedApis = if (selectedApis.isEmpty()) validAPIs.map { it.name }
                     .toMutableSet() else selectedApis
