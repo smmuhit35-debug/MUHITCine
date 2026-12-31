@@ -137,9 +137,9 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
             }
             tabs[dest] = label
             addView(label, when {
-                dest == View.NO_ID -> LayoutParams(dp(34), dp(34))
-                icon != 0 -> LayoutParams(dp(44), dp(36))
-                else -> LayoutParams(0, dp(36), if (dest == R.id.navigation_settings_extensions) 1.35f else 1f)
+                dest == View.NO_ID -> LayoutParams(dp(28), dp(28))
+                icon != 0 -> LayoutParams(dp(34), dp(28))
+                else -> LayoutParams(0, dp(30), if (dest == R.id.navigation_settings_extensions) 1.35f else 1f)
             })
             paintTab(label, dest == active)
         }
