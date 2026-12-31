@@ -4,7 +4,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingTop="0dp">
     <com.lagradost.cloudstream3.ui.PhoneHeader android:layout_width="match_parent" android:layout_height="64dp"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp" android:gravity="center_vertical"
+    <LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical"
         android:background="@drawable/muhit_field" android:paddingHorizontal="4dp" android:elevation="3dp">
         <FrameLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
             <androidx.appcompat.widget.SearchView android:id="@+id/main_search"
@@ -19,15 +19,15 @@
                 android:indeterminateTint="@color/cine_accent"/>
         </FrameLayout>
         <ImageView android:id="@+id/voice_search" android:src="@drawable/ic_mic"
-            android:layout_width="44dp" android:layout_height="48dp" android:padding="11dp"
+            android:layout_width="38dp" android:layout_height="40dp" android:padding="9dp"
             android:focusable="true" android:background="@drawable/cine_action"
             android:contentDescription="@string/begin_speaking" app:tint="@color/cine_ink"/>
         <ImageView android:id="@+id/search_filter" android:src="@drawable/ic_baseline_tune_24"
-            android:layout_width="44dp" android:layout_height="48dp" android:padding="11dp" android:layout_marginStart="4dp"
+            android:layout_width="38dp" android:layout_height="40dp" android:padding="9dp" android:layout_marginStart="4dp"
             android:focusable="true" android:background="@drawable/cine_action"
             android:contentDescription="@string/home_source" app:tint="@color/cine_ink"/>
     </LinearLayout>
-    <include android:id="@+id/tvtypes_chips_scroll" layout="@layout/tvtypes_chips_scroll"/>
+    <include android:id="@+id/tvtypes_chips_scroll" layout="@layout/tvtypes_chips_scroll" android:visibility="gone"/>
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:visibility="gone" android:layout_marginTop="12dp" android:scrollbars="none">
         <LinearLayout android:id="@+id/cine_keyboard" android:layout_width="match_parent"
