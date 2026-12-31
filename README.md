@@ -12,10 +12,13 @@ Add the manifest URL above in the app's Extensions / Add Repository screen, if s
 
 ---
 
-# CloudStream
+## Download MUHITCine
 
-**⚠️ Warning: By default, this app doesn't provide any video sources; you have to install extensions to add functionality to the app.**
-<p align="left"><a href="https://github.com/recloudstream/cloudstream/releases/download/pre-release/app-prerelease-release.apk"><img src=".github/images/download-cloudstream-pre.png" alt="Download Cloudstream Pre-Release" width=430/></a></p>
+**Install the MUHITCine Android app** (phone and Android TV).
+
+[⬇️ **Download MUHITCine APK**](https://github.com/smmuhit35-debug/MUHITCine/actions/workflows/apk.yml)
+
+Open the latest successful **MUHITCine APK** workflow run, then download the `MUHITCine-Android-debug` artifact. GitHub Actions artifacts are temporary and may expire; this link always opens the workflow page so you can find the latest available build.
 
 [![Discord](https://invidget.switchblade.xyz/5Hus6fM)](https://discord.gg/5Hus6fM)
 
