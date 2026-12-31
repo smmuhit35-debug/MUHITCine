@@ -16,6 +16,7 @@ import com.lagradost.cloudstream3.databinding.ActivityMainTvBinding
 import com.lagradost.cloudstream3.databinding.FragmentHomeBinding
 import com.lagradost.cloudstream3.databinding.FragmentSearchBinding
 import org.junit.Assert.*
+import com.lagradost.cloudstream3.ui.player.applyMuhitControls
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -31,6 +32,7 @@ class TvLayoutTest {
         for (layout in listOf(R.layout.player_custom_layout, R.layout.player_custom_layout_tv)) {
             val root = LayoutInflater.from(context).inflate(layout, null)
             val ui = com.lagradost.cloudstream3.databinding.PlayerCustomLayoutBinding.bind(root)
+            ui.applyMuhitControls(layout == R.layout.player_custom_layout_tv)
             assertSame(ui.cineSeasons, ui.cineSeasonsScroll.getChildAt(0))
             assertSame(ui.playerLockHolder, ui.cineEpisodes.parent)
             assertTrue(ui.cinePlayerSettings.isFocusable)

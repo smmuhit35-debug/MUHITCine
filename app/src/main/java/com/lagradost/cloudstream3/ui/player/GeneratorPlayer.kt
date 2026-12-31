@@ -190,12 +190,7 @@ class GeneratorPlayer : FullScreenPlayer() {
     private var isNextEpisode: Boolean = false // this is used to reset the watch time
 
     private var preferredAutoSelectSubtitles: String? = null // null means do nothing, "" means none
-            ?.map { episode ->
-                // Refresh all the episodes watch duration
-                getViewPos(episode.id)?.let { data ->
-                    episode.copy(position = data.position, duration = data.duration)
-                } ?: episode
-            }
+
 
     private fun setSubtitles(subtitle: SubtitleData?, userInitiated: Boolean): Boolean {
         // If subtitle is changed and user initiated -> Save the language
@@ -2142,7 +2137,13 @@ class GeneratorPlayer : FullScreenPlayer() {
 
     override fun showEpisodesOverlay() {
         val state = viewModel.state.generatorState ?: return
-        val groups = seasonRows(state.allMeta.orEmpty().map { it as? ResultEpisode }) { it.seasonIndex }
+        val episodes = state.allMeta.orEmpty().map { meta ->
+            val episode = meta as? ResultEpisode ?: return@map null
+            getViewPos(episode.id)?.let { saved ->
+                episode.copy(position = saved.position, duration = saved.duration)
+            } ?: episode
+        }
+        val groups = seasonRows(episodes) { it.seasonIndex }
             .values.toList()
         if (groups.isEmpty()) return
         playerBinding?.apply {
