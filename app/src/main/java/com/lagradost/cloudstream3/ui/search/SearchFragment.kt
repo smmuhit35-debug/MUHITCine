@@ -391,10 +391,10 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         DataStoreHelper.searchPreferenceTags = types
 
                         arrayAdapter.clear()
+                        // An empty media-type selection means show every enabled source.
+                        // This keeps the source picker searchable instead of filtering its list to nothing.
                         currentValidApis = validAPIs.filter { api ->
-                            api.supportedTypes.any {
-                                types.contains(it)
-                            }
+                            types.isEmpty() || api.supportedTypes.any { it in types }
                         }.sortedBy { it.name.lowercase() }
                         val query = sourceSearch?.text?.toString()?.trim().orEmpty()
                         displayedApis = currentValidApis.filter { it.name.contains(query, ignoreCase = true) }
@@ -406,11 +406,11 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                                 )?.plus(" ") ?: ""
                             }${it.name}" else it.name
                         }
+                        listView?.clearChoices()
                         for ((index, api) in displayedApis.map { it.name }.withIndex()) {
                             listView?.setItemChecked(index, currentSelectedApis.contains(api))
                         }
 
-                        //arrayAdapter.notifyDataSetChanged()
                         arrayAdapter.addAll(names)
                         arrayAdapter.notifyDataSetChanged()
                     }
