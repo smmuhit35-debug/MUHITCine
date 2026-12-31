@@ -368,13 +368,15 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                     val applyBtt = dialog.findViewById<MaterialButton>(R.id.apply_btt)
 
                     val listView = dialog.findViewById<ListView>(R.id.listview1)
+                    val sourceSearch = dialog.findViewById<android.widget.EditText>(R.id.cine_source_search)
+                    var displayedApis = listOf<MainAPI>()
                     val arrayAdapter = ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
                     listView?.adapter = arrayAdapter
                     listView?.choiceMode = AbsListView.CHOICE_MODE_MULTIPLE
 
                     listView?.setOnItemClickListener { _, _, i, _ ->
                         if (currentValidApis.isNotEmpty()) {
-                            val api = currentValidApis[i].name
+                            val api = displayedApis.getOrNull(i)?.name ?: return@setOnItemClickListener
                             if (currentSelectedApis.contains(api)) {
                                 listView.setItemChecked(i, false)
                                 currentSelectedApis -= api
@@ -394,15 +396,17 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                                 types.contains(it)
                             }
                         }.sortedBy { it.name.lowercase() }
+                        val query = sourceSearch?.text?.toString()?.trim().orEmpty()
+                        displayedApis = currentValidApis.filter { it.name.contains(query, ignoreCase = true) }
 
-                        val names = currentValidApis.map {
+                        val names = displayedApis.map {
                             if (isMultiLang) "${
                                 SubtitleHelper.getFlagFromIso(
                                     it.lang
                                 )?.plus(" ") ?: ""
                             }${it.name}" else it.name
                         }
-                        for ((index, api) in currentValidApis.map { it.name }.withIndex()) {
+                        for ((index, api) in displayedApis.map { it.name }.withIndex()) {
                             listView?.setItemChecked(index, currentSelectedApis.contains(api))
                         }
 
@@ -410,6 +414,14 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         arrayAdapter.addAll(names)
                         arrayAdapter.notifyDataSetChanged()
                     }
+
+                    sourceSearch?.addTextChangedListener(object : android.text.TextWatcher {
+                        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                            updateList(selectedSearchTypes.toList())
+                        }
+                        override fun afterTextChanged(s: android.text.Editable?) = Unit
+                    })
 
                     bindChips(
                         selectMainpageBinding.tvtypesChipsScroll.tvtypesChips,
