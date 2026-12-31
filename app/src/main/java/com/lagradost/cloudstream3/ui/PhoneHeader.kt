@@ -17,20 +17,22 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         setPaddingRelative(dp(18), 0, dp(8), 0)
-        val wordmark = LinearLayout(context).apply {
-            orientation = VERTICAL
-            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        val brandLogo = android.widget.ImageView(context).apply {
+            setImageResource(R.drawable.muhit_mark)
+            contentDescription = context.getString(R.string.app_name)
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES
         }
-        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xffDE9FFF.toInt())) {
-            wordmark.addView(TextView(context).apply {
-                text = label
-                setTextColor(tint)
-                textSize = 18f
-                includeFontPadding = false
-                setTypeface(typeface, android.graphics.Typeface.BOLD)
-            })
-        }
-        addView(wordmark, LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(brandLogo, LinearLayout.LayoutParams(dp(44), dp(44)).apply {
+            marginEnd = dp(8)
+        })
+        addView(android.widget.TextView(context).apply {
+            text = "MUHITCińe"
+            setTextColor(0xfff4f4f6.toInt())
+            textSize = 17f
+            includeFontPadding = false
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+        }, LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         shortcut(R.drawable.netflix_download, R.string.title_downloads, R.id.navigation_downloads)
         shortcut(R.drawable.settings_icon_selector, R.string.title_settings, R.id.navigation_settings)
     }
