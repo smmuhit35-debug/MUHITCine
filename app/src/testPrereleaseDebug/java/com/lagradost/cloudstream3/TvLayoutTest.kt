@@ -18,6 +18,7 @@ import com.lagradost.cloudstream3.databinding.FragmentSearchBinding
 import org.junit.Assert.*
 import com.lagradost.cloudstream3.ui.player.applyMuhitControls
 import com.lagradost.cloudstream3.ui.showCineSeasons
+import com.lagradost.cloudstream3.ui.search.bindCineKeyboard
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,6 +28,56 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "sw720dp-w1280dp-h720dp-land-television-night")
 class TvLayoutTest {
+    private fun size(view: View, width: Int, height: Int) {
+        val density = view.resources.displayMetrics.density
+        val w = (width * density).toInt()
+        val h = (height * density).toInt()
+        view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, w, h)
+    }
+
+    @Test fun tvKeyboardAndResultsAreSeparateAndQueryIsEditable() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val ui = FragmentSearchBinding.bind(LayoutInflater.from(context).inflate(R.layout.fragment_search_tv, null))
+        ui.bindCineKeyboard()
+        size(ui.root, 960, 480)
+        assertEquals(5, ui.cineKeyboard.childCount)
+        val first = ui.root.findViewById<View>(R.id.cine_first_key)
+        assertTrue(first.width > 0)
+        val results = android.graphics.Rect()
+        ui.searchAutofitResults.getDrawingRect(results)
+        ui.root.offsetDescendantRectToMyCoords(ui.searchAutofitResults, results)
+        val bounds = android.graphics.Rect()
+        ui.cineKeyboard.getDrawingRect(bounds)
+        ui.root.offsetDescendantRectToMyCoords(ui.cineKeyboard, bounds)
+        assertTrue(results.left > bounds.right)
+        assertTrue(results.width() > bounds.width())
+        first.performClick()
+        ui.root.findViewById<View>(first.nextFocusRightId).performClick()
+        assertEquals("ab", ui.mainSearch.query.toString())
+        val last = ui.cineKeyboard.getChildAt(4) as android.view.ViewGroup
+        last.getChildAt(5).performClick()
+        assertEquals("a", ui.mainSearch.query.toString())
+        last.getChildAt(6).performClick()
+        assertEquals("", ui.mainSearch.query.toString())
+    }
+
+    @Test @Config(qualifiers = "w390dp-h820dp-port-night")
+    fun phoneSearchAndProviderSheetHaveUsableSpace() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val inflater = LayoutInflater.from(context)
+        val ui = FragmentSearchBinding.inflate(inflater)
+        size(ui.root, 390, 740)
+        assertTrue(ui.mainSearch.width > ui.voiceSearch.width * 3)
+        assertTrue(ui.searchAutofitResults.height > ui.root.height / 2)
+        assertEquals(0, ui.cineKeyboard.childCount)
+        val sheet = com.lagradost.cloudstream3.databinding.HomeSelectMainpageBinding.inflate(inflater)
+        size(sheet.root, 390, 570)
+        assertTrue(sheet.root.findViewById<View>(R.id.listview1).height > sheet.root.height / 2)
+        assertTrue(sheet.root.findViewById<View>(R.id.listview1).top >= sheet.cineSourceHint.bottom)
+    }
+
     @Test fun episodePickerKeepsSeasonButtonsAndDispatchesProviderKeys() {
         val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
         val strip = android.widget.LinearLayout(context)

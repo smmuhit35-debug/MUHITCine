@@ -70,17 +70,17 @@ internal fun PhoneExtensions(openManager: (String?) -> Unit) {
     var json by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Inspection?>(null) }
     val ink = Color(0xFFF4F4F6)
-    val muted = Color(0xFFA4A4B0)
-    val teal = Color(0xFF2FBF8F)
+    val muted = Color(0xFFD1C3DE)
+    val teal = Color(0xFFDE9FFF)
     val field = OutlinedTextFieldDefaults.colors(
         focusedTextColor = ink, unfocusedTextColor = ink,
-        focusedContainerColor = Color(0xFF16161D), unfocusedContainerColor = Color(0xFF16161D),
-        focusedBorderColor = Color.White, unfocusedBorderColor = Color(0xFF2B2B36),
+        focusedContainerColor = Color(0xFF271D35), unfocusedContainerColor = Color(0xFF271D35),
+        focusedBorderColor = Color.White, unfocusedBorderColor = Color(0xFF624A73),
         cursorColor = teal
     )
     Column(
         Modifier.fillMaxSize()
-            .background(Brush.linearGradient(listOf(Color(0xFF174B46), Color(0xFF0E1424), Color(0xFF0E1424))))
+            .background(Brush.linearGradient(listOf(Color(0xFF442158), Color(0xFF100B18), Color(0xFF100B18))))
             .displayCutoutPadding().imePadding().verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {
@@ -91,7 +91,7 @@ internal fun PhoneExtensions(openManager: (String?) -> Unit) {
         Button(
             onClick = { openManager(null) }, modifier = Modifier.padding(vertical = 8.dp),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1F8F6C), contentColor = Color.White)
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF9B2549), contentColor = Color.White)
         ) { Text("Repository manager →") }
         Text("Repository URL or shortcode", color = muted, fontSize = 12.sp)
         OutlinedTextField(

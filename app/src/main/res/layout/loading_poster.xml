@@ -5,5 +5,5 @@
         app:cardCornerRadius="@dimen/loading_radius"
         android:layout_width="100dp"
         android:layout_height="140dp"
-        android:background="@color/grayShimmer"
+        android:background="@drawable/cine_skeleton"
         tools:ignore="ContentDescription" />

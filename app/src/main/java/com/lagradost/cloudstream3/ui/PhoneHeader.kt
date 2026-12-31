@@ -21,7 +21,7 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
             orientation = VERTICAL
             importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         }
-        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xff2fbf8f.toInt())) {
+        for ((label, tint) in listOf("MUHIT" to 0xffffffff.toInt(), "CINE" to 0xffDE9FFF.toInt())) {
             wordmark.addView(TextView(context).apply {
                 text = label
                 setTextColor(tint)
@@ -42,9 +42,9 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
             setColorFilter(0xfff4f4f6.toInt())
             val ripple = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
-            setBackgroundResource(ripple.resourceId)
+            setBackgroundResource(R.drawable.cine_action)
             setOnClickListener { it.findNavController().navigate(destination) }
-        }, LinearLayout.LayoutParams(dp(48), dp(48)))
+        }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginStart = dp(7) })
     }
 }
 
@@ -57,7 +57,7 @@ internal fun attachPhoneIndicator(
     bar.isItemActiveIndicatorEnabled = false
     val thickness = (3 * bar.resources.displayMetrics.density).toInt()
     val line = android.graphics.drawable.GradientDrawable().apply {
-        setColor(0xff2fbf8f.toInt())
+        setColor(0xffDE9FFF.toInt())
         cornerRadius = thickness.toFloat()
     }
     bar.overlay.add(line)

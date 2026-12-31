@@ -5,21 +5,21 @@
     android:id="@+id/download_child_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/primaryGrayBackground"
+    android:background="@drawable/muhit_sky"
     android:orientation="vertical"
     tools:context=".ui.download.DownloadChildFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/primaryGrayBackground">
+        android:background="@drawable/muhit_tabs">
 
         <LinearLayout
             android:id="@+id/download_delete_appbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:background="?attr/primaryGrayBackground"
+            android:background="@drawable/muhit_tabs"
             android:padding="8dp"
             android:visibility="gone">
 
@@ -74,7 +74,7 @@
             android:id="@+id/download_child_toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/primaryGrayBackground"
+            android:background="@drawable/muhit_tabs"
             android:paddingTop="@dimen/navbar_height"
             app:layout_scrollFlags="scroll|enterAlways"
             app:navigationIconTint="?attr/iconColor"

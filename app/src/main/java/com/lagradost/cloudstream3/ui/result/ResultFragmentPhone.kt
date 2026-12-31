@@ -276,37 +276,28 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
 
         // result_trailer_loading?.isVisible = isSuccess
-        val turnVis = !isSuccess && !isFullScreenPlayer
         resultBinding?.apply {
-            // If we load a trailer, then cancel the big logo and only show the small title
-            if (isSuccess) {
-                // This is still a bit of a race condition, but it should work if we have the
-                // trailers observe after the page observe!
-                bindLogo(
-                    url = null,
-                    headers = null,
-                    logoView = backgroundPosterWatermarkBadge,
-                    titleView = resultTitle
-                )
+            val keepOpen = isSuccess && cineTrailerToggle.isSelected
+            cineTrailerToggle.isVisible = isSuccess
+            if (isSuccess) cinePrimaryActions.isVisible = true
+            cineTrailerToggle.isSelected = keepOpen
+            resultPosterBackgroundHolder.isVisible = !keepOpen
+            resultSmallscreenHolder.isVisible = keepOpen && !isFullScreenPlayer
+            resultSmallscreenHolder.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+            binding?.resultFullscreenHolder?.isVisible = isFullScreenPlayer
+            cineTrailerToggle.setOnClickListener { button ->
+                val open = !button.isSelected
+                button.isSelected = open
+                resultPosterBackgroundHolder.isVisible = !open
+                resultSmallscreenHolder.isVisible = open
+                cineTrailerToggle.text = (if (open) "×   " else "▶   ") + root.context.getString(R.string.trailer)
+                if (open) {
+                    resultScroll.smoothScrollTo(0, 0)
+                    val intro = playerBinding?.playerIntroPlay
+                    if (intro?.isVisible == true) intro.performClick()
+                    else player.handleEvent(CSPlayerEvent.Play)
+                } else player.handleEvent(CSPlayerEvent.Pause)
             }
-            resultSmallscreenHolder.isVisible = turnVis
-            resultPosterBackgroundHolder.apply {
-                val fadeIn: Animation = AlphaAnimation(alpha, if (turnVis) 1.0f else 0.0f).apply {
-                    interpolator = DecelerateInterpolator()
-                    duration = 200
-                    fillAfter = true
-                }
-                clearAnimation()
-                startAnimation(fadeIn)
-            }
-
-            // We don't want the trailer to be focusable if it's not visible
-            resultSmallscreenHolder.descendantFocusability = if (isSuccess) {
-                ViewGroup.FOCUS_AFTER_DESCENDANTS
-            } else {
-                ViewGroup.FOCUS_BLOCK_DESCENDANTS
-            }
-            binding?.resultFullscreenHolder?.isVisible = !isSuccess && isFullScreenPlayer
         }
         //player_view?.apply {
         //alpha = 0.0f
@@ -736,7 +727,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
             resultBinding?.apply {
                 if (resume == null) {
                     resultResumeParent.isVisible = false
-                    resultPlayParent.isVisible = true
+                    resultPlayParent.isVisible = resultPlayMovie.isVisible
                     resultResumeProgressHolder.isVisible = false
                     return@observeNullable
                 }
@@ -877,6 +868,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         observeNullable(viewModel.movie) { data ->
             resultBinding?.apply {
                 resultPlayMovie.isVisible = data is Resource.Success
+                resultPlayParent.isVisible = data is Resource.Success && !resultResumeProgressHolder.isVisible
                 muhitMyList.isVisible = data is Resource.Success
                 if (data is Resource.Success) binding.resultBookmarkFab.isVisible = false
                 downloadButton.isVisible =
@@ -1000,7 +992,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
                     resultComingSoon.isVisible = d.comingSoon
                     resultDataHolder.isGone = d.comingSoon
-                    cinePrimaryActions.isGone = d.comingSoon
+                    cinePrimaryActions.isGone = d.comingSoon && currentTrailers.isEmpty()
 
                     val prefs =
                         androidx.preference.PreferenceManager.getDefaultSharedPreferences(root.context)

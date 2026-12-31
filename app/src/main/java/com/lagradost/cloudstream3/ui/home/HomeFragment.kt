@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import com.lagradost.cloudstream3.ui.cineGlass
 import android.view.ViewGroup
 import android.widget.AbsListView
 import android.widget.ArrayAdapter
@@ -401,6 +402,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
             builder.setContentView(binding.root)
             builder.show()
+            builder.cineGlass()
             builder.let { dialog ->
                 val isMultiLang = getApiProviderLangSettings().let { set ->
                     set.size > 1 || set.contains(AllLanguagesName)
@@ -445,6 +447,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         val name = getItem(position)
                         titleText?.text = name
                         val providerApi = currentValidApis[position]
+                        val selected = providerApi.name == currentApiName
+                        view.isActivated = selected
+                        view.findViewById<TextView>(R.id.cine_source_icon).text = providerApi.name.take(1).uppercase()
+                        view.findViewById<TextView>(R.id.cine_current_source).isVisible = selected
                         val isPinned =
                             pinnedphashset.contains(providerApi.name)
                         pinIcon.visibility = if (isPinned) View.VISIBLE else View.GONE
@@ -520,8 +526,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         if (isMultiLang) "${getFlagFromIso(it.lang)?.plus(" ") ?: ""}$displayName" else displayName
                     }
                     val index = currentValidApis.map { it.name }.indexOf(currentApiName)
-                    listView?.setItemChecked(index, true)
                     arrayAdapter.addAll(names)
+                    listView?.clearChoices()
+                    if (index >= 0) listView?.setItemChecked(index, true)
                     arrayAdapter.notifyDataSetChanged()
                 }
                 // pin provider on hold
@@ -755,11 +762,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     if (isLayout(PHONE)) {
                         // Fab is only relevant to Phone
                         if (dy > 0) { //check for scroll down
-                            homeApiFab.shrink() // hide
+
                             homeRandom.shrink()
                         } else if (dy < -5) {
                             if (isLayout(PHONE)) {
-                                homeApiFab.extend() // show
+
                                 homeRandom.extend()
                             }
                         }
@@ -827,8 +834,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             currentApiName = apiName
             val displayApiName = context?.getDisplayName(apiName) ?: apiName
             binding.apply {
-                homeApiFab.text = displayApiName
-                homeChangeApi.text = displayApiName
+                homeApiFab.text = getString(R.string.home_source) + "  ·  " + displayApiName + "   ▾"
+                homeApiFab.contentDescription = homeApiFab.text
+                homeChangeApi.text = "$displayApiName   ▾"
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
                 homePreviewSearchButton.isGone = (apiName == noneApi.name)
             }

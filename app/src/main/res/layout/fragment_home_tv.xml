@@ -156,20 +156,22 @@
     <LinearLayout
         android:id="@+id/home_api_holder"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_height="48dp"
         android:layout_gravity="end"
         android:layout_margin="10dp"
-        android:background="@drawable/player_button_tv_attr"
+        android:background="@drawable/cine_pane"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_change_api"
+            android:maxWidth="336dp" android:ellipsize="end" android:maxLines="1"
+            app:icon="@drawable/ic_baseline_filter_list_24" app:iconTint="@color/cine_accent" app:iconSize="19dp"
             style="@style/RegularButtonTV"
             android:layout_width="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="0dp"
             android:layout_marginEnd="0dp"
-            android:background="@drawable/player_button_tv_attr_no_bg"
+            android:background="@drawable/cine_action"
             android:gravity="center"
             android:nextFocusLeft="@id/cine_tv_home"
             tools:text="Hello!"

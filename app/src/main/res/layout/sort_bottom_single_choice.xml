@@ -17,4 +17,5 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/text1"
     style="@style/CheckLabel"
+    android:background="@drawable/cine_action" android:minHeight="48dp"
     tools:text="hello" />

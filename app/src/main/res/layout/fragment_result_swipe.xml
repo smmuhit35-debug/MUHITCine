@@ -8,7 +8,7 @@
 
     <FrameLayout
             android:id="@+id/result_top_bar"
-            android:background="#0E1424"
+            android:background="@drawable/muhit_sky"
             android:paddingStart="@dimen/result_padding"
             android:paddingEnd="@dimen/result_padding"
             android:layout_width="match_parent"

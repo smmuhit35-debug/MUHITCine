@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/cine_popup" android:paddingHorizontal="16dp" android:paddingTop="14dp"
     android:orientation="vertical">
+    <TextView android:id="@+id/cine_source_heading" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/cine_source_title" android:textColor="@color/cine_ink" android:textSize="21sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/cine_source_hint" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/cine_source_tip" android:textColor="@color/cine_muted" android:textSize="13sp" android:paddingVertical="6dp"/>
 
     <ListView
         android:id="@+id/listview1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_rowWeight="1"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent" android:dividerHeight="7dp"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="60dp"
+        android:layout_marginBottom="6dp"
         android:clipToPadding="false"
         android:minHeight="0dp"
         android:nestedScrollingEnabled="true"
@@ -25,13 +31,13 @@
         android:orientation="vertical"
         android:layout_gravity="bottom"
         android:layout_width="match_parent"
-        android:layout_height="60dp">
+        android:layout_height="wrap_content">
         <include layout="@layout/tvtypes_chips_scroll" android:id="@+id/tvtypes_chips_scroll" />
         <LinearLayout
             android:id="@+id/apply_btt_holder"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:layout_marginTop="-60dp"
+            android:layout_marginTop="0dp"
             android:layout_gravity="bottom"
             android:gravity="bottom|end"
             android:orientation="horizontal"
@@ -53,4 +59,4 @@
         </LinearLayout>
     </LinearLayout>
 
-</FrameLayout>
+</LinearLayout>

@@ -29,7 +29,7 @@
                 android:layout_marginTop="-10dp"
                 android:paddingTop="10dp"
                 android:id="@+id/sort_providers"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@drawable/cine_popup"
                 android:requiresFadingEdge="vertical"
                 tools:listitem="@layout/sort_bottom_single_choice"
                 android:layout_width="match_parent"

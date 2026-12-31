@@ -18,19 +18,19 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0E1424">
+    android:background="@drawable/muhit_sky">
 
     <FrameLayout
         android:id="@+id/background_poster_holder"
         android:layout_width="match_parent"
-        android:layout_height="354dp"
+        android:layout_height="252dp"
         android:visibility="visible">
 
 
         <com.lagradost.cloudstream3.utils.PercentageCropImageView
             android:id="@+id/background_poster"
             android:layout_width="match_parent"
-            android:layout_height="354dp"
+            android:layout_height="252dp"
             android:layout_gravity="center"
             android:alpha="0.94"
             android:scaleType="matrix"
@@ -180,7 +180,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="150dp"
+                android:layout_marginTop="196dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -309,10 +309,11 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
 
             <LinearLayout
                 android:id="@+id/result_play_parent"
+                android:background="@drawable/cine_pane" android:padding="8dp" android:elevation="3dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="5dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="12dp"
                 android:descendantFocusability="afterDescendants"
                 android:orientation="horizontal">
 

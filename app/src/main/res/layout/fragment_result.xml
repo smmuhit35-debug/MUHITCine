@@ -6,7 +6,7 @@
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0E1424"
+    android:background="@drawable/muhit_sky"
     android:clickable="true"
     android:focusable="true">
 
@@ -136,7 +136,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#0E1424"
+                android:background="@android:color/transparent"
                 android:orientation="vertical">
 
                 <!--
@@ -162,7 +162,7 @@
                         <androidx.cardview.widget.CardView
                             android:layout_width="match_parent"
                             android:layout_height="150dp"
-                            android:background="@color/grayShimmer"
+                            android:background="@drawable/cine_skeleton"
                             android:foreground="@drawable/outline_drawable"
                             app:cardCornerRadius="@dimen/loading_radius" />
                     </LinearLayout>
@@ -172,7 +172,7 @@
 
                 <!--
                 <FrameLayout
-                        android:background="?attr/primaryGrayBackground"
+                        android:background="@drawable/muhit_tabs"
                         android:paddingStart="@dimen/result_padding"
                         android:paddingEnd="@dimen/result_padding"
                         android:layout_width="match_parent"
@@ -282,16 +282,19 @@
                         android:scaleType="centerCrop" />
                     <View android:layout_width="match_parent" android:layout_height="match_parent"
                         android:background="@drawable/cine_movie_fade" />
-                    <FrameLayout
-                        android:id="@+id/result_smallscreen_holder"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:descendantFocusability="blocksDescendants">
-
-                        <include
-                            android:id="@+id/fragment_trailer"
-                            layout="@layout/fragment_trailer" />
-                    </FrameLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:paddingHorizontal="16dp">
+                        <FrameLayout android:id="@+id/result_smallscreen_holder"
+                            android:layout_width="0dp" android:layout_height="0dp"
+                            app:layout_constraintDimensionRatio="16:9"
+                            app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+                            android:clipToOutline="true" android:background="@drawable/muhit_hero"
+                            android:visibility="gone" android:descendantFocusability="blocksDescendants">
+                            <include android:id="@+id/fragment_trailer" layout="@layout/fragment_trailer" />
+                        </FrameLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <FrameLayout
                         android:id="@+id/result_poster_background_holder"
@@ -427,10 +430,20 @@
 
                             <LinearLayout
                                 android:id="@+id/cine_primary_actions"
+                                android:background="@drawable/cine_pane"
+                                android:paddingHorizontal="9dp"
+                                android:paddingVertical="4dp"
+                                android:elevation="3dp"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="10dp"
                                 android:orientation="vertical">
+                                <TextView android:id="@+id/cine_trailer_toggle"
+                                    android:layout_width="match_parent" android:layout_height="46dp"
+                                    android:layout_marginVertical="5dp" android:gravity="center"
+                                    android:background="@drawable/cine_action"
+                                    android:text="@string/trailer" android:textSize="14sp" android:textStyle="bold"
+                                    android:textColor="@color/cine_ink" android:focusable="true" android:visibility="gone"/>
                         <FrameLayout
                             android:id="@+id/result_resume_progress_holder"
                             android:layout_width="match_parent"
@@ -542,12 +555,14 @@
 
                             <LinearLayout
                                 android:id="@+id/result_play_parent"
+                                android:visibility="gone"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginVertical="5dp">
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/result_play_movie"
+                                    android:maxLines="1" android:ellipsize="end"
                                     style="@style/WhiteButton"
                                     android:layout_width="0dp"
                                     android:layout_weight="1.5"
@@ -555,7 +570,7 @@
                                     android:textAllCaps="false"
                                     android:textColor="#111111"
                                     app:iconTint="#111111"
-                                    app:backgroundTint="#83F2CC"
+                                    app:backgroundTint="@color/cine_accent"
                                     app:cornerRadius="10dp"
                                     android:layout_gravity="center_vertical"
                                     android:layout_marginStart="0dp"
@@ -582,7 +597,8 @@
                                     android:textAllCaps="false"
                                     android:maxLines="1"
                                     android:ellipsize="end"
-                                    app:backgroundTint="#2A2A34"
+                                    app:backgroundTint="#674E3C69"
+                                    app:strokeWidth="1dp" app:strokeColor="#55FFFFFF"
                                     app:cornerRadius="10dp" />
                             </LinearLayout>
                             </LinearLayout>
@@ -630,7 +646,7 @@
                                                 android:layout_marginTop="0dp"
 
                                                 android:layout_marginBottom="10dp"
-                                                android:backgroundTint="#0E1424"
+                                                android:backgroundTint="#100B18"
 
                                                 android:minWidth="100dp"
                                                 android:nextFocusLeft="@id/result_back"
@@ -993,7 +1009,7 @@
                         android:layout_marginBottom="18dp"
                         android:text="@string/muhit_sources"
                         android:textSize="12sp"
-                        android:textColor="#A4A4B0" />
+                        android:textColor="#D1C3DE" />
                     <TextView
                         android:id="@+id/result_cast_text"
                         android:layout_width="wrap_content"

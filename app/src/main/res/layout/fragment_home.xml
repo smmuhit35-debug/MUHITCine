@@ -11,7 +11,7 @@
 
     <FrameLayout
         android:id="@+id/home_loading"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="122dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:visibility="gone"
@@ -44,7 +44,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="178dp"
                     android:alpha="0.25"
-                    android:background="@color/grayShimmer" />
+                    android:background="@drawable/cine_skeleton" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -136,7 +136,7 @@
 
     <LinearLayout
         android:id="@+id/home_loading_error"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="122dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
@@ -192,7 +192,7 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/home_master_recycler"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="122dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:descendantFocusability="afterDescendants"
@@ -209,8 +209,16 @@
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/home_api_fab"
-        style="@style/ExtendedFloatingActionButton"
-        android:text="@string/home_source"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginStart="18dp" android:layout_marginEnd="18dp" android:layout_marginTop="66dp"
+        android:ellipsize="end" android:maxLines="1" android:gravity="center_vertical|start"
+        app:strokeWidth="1dp" app:strokeColor="#55E7CEFF" app:cornerRadius="16dp"
+        app:backgroundTint="@color/cine_surface" app:iconTint="@color/cine_accent" app:iconSize="20dp"
+        app:elevation="3dp"
+        style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
+        android:textAllCaps="false" android:text="@string/home_source"
+        android:contentDescription="@string/cine_source_title"
         android:textColor="?attr/textColor"
         android:visibility="gone"
         app:icon="@drawable/ic_baseline_filter_list_24"

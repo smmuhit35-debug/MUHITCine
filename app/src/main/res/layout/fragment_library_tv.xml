@@ -4,12 +4,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/library_root"
-    android:background="?attr/primaryGrayBackground"
+    android:background="@drawable/muhit_sky"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <TextView
         android:id="@+id/empty_list_textview"
+        android:background="@drawable/cine_pane" android:padding="20dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
@@ -22,7 +23,7 @@
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/primaryGrayBackground">
+        android:background="@drawable/muhit_tabs">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -134,7 +135,7 @@
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_gravity="top"
-            android:background="?attr/primaryGrayBackground"
+            android:background="@drawable/muhit_tabs"
             android:focusable="true"
             android:nextFocusDown="@id/search_result_root"
             android:paddingHorizontal="5dp"

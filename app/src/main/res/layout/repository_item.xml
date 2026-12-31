@@ -5,7 +5,7 @@
     android:id="@+id/repository_item_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/cine_action"
     android:nextFocusRight="@id/action_button"
     android:orientation="horizontal"
     android:padding="12dp">

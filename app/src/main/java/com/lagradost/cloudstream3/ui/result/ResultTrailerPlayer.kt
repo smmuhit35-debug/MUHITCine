@@ -33,7 +33,6 @@ class ResultTrailerPlayer : ResultFragmentPhone() {
         const val TAG = "ResultTrailerPlayer"
     }
 
-    private var playerWidthHeight: Pair<Int, Int>? = null
     private var introVisible = true
 
     // Single-tap on empty player area: toggle controls.
@@ -97,55 +96,18 @@ class ResultTrailerPlayer : ResultFragmentPhone() {
             }
         }
 
-        playerWidthHeight?.let { (w, h) ->
-            if (w <= 0 || h <= 0) return@let
-
-            val orientation = context?.resources?.configuration?.orientation ?: return
-
-            val sw = if (orientation == Configuration.ORIENTATION_LANDSCAPE) screenWidth else screenHeight
-
-            resultBinding?.resultSmallscreenHolder?.isVisible = !isFullScreenPlayer
-            binding?.resultFullscreenHolder?.isVisible = isFullScreenPlayer
-
-            val to = sw * h / w
-
-            resultBinding?.fragmentTrailer?.playerBackground?.apply {
-                isVisible = true
-                layoutParams = FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    if (isFullScreenPlayer) FrameLayout.LayoutParams.MATCH_PARENT else to
-                )
-            }
-
-            playerBinding?.playerIntroPlay?.apply {
-                layoutParams = FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    resultBinding?.resultTopHolder?.measuredHeight ?: FrameLayout.LayoutParams.MATCH_PARENT
-                )
-            }
-
-            if (playerBinding?.playerIntroPlay?.isGone == true) {
-                resultBinding?.resultTopHolder?.apply {
-                    val anim = ValueAnimator.ofInt(
-                        measuredHeight,
-                        if (isFullScreenPlayer) ViewGroup.LayoutParams.MATCH_PARENT else to
-                    )
-                    anim.addUpdateListener { va ->
-                        val v = va.animatedValue as Int
-                        val lp: ViewGroup.LayoutParams = layoutParams
-                        lp.height = v
-                        layoutParams = lp
-                    }
-                    anim.duration = 200
-                    anim.start()
-                }
+        // The preview slot is a fixed 16:9 rectangle. Only the host changes in fullscreen.
+        resultBinding?.fragmentTrailer?.playerBackground?.let { view ->
+            val params = view.layoutParams
+            if (params.width != ViewGroup.LayoutParams.MATCH_PARENT || params.height != ViewGroup.LayoutParams.MATCH_PARENT) {
+                params.width = ViewGroup.LayoutParams.MATCH_PARENT
+                params.height = ViewGroup.LayoutParams.MATCH_PARENT
+                view.layoutParams = params
             }
         }
     }
 
     override fun playerDimensionsLoaded(width: Int, height: Int) {
-        playerWidthHeight = width to height
-        fixPlayerSize()
         // Apply autorotation when fullscreen (lockRotation = true).
         // PlayerView already set isVerticalOrientation before this callback fires.
         if (lockRotation) {
@@ -176,6 +138,7 @@ class ResultTrailerPlayer : ResultFragmentPhone() {
 
     private fun updateFullscreen(fullscreen: Boolean) {
         isFullScreenPlayer = fullscreen
+        resultBinding?.resultSmallscreenHolder?.isVisible = !fullscreen && resultBinding?.cineTrailerToggle?.isSelected == true
         lockRotation = fullscreen
         playerHostView?.isFullScreen = fullscreen
 

@@ -1,23 +1,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_focused="true">
-        <shape>
-            <solid android:color="#16161D" />
-            <corners android:radius="12dp" />
-            <stroke android:width="2dp" android:color="#FFFFFF" />
-        </shape>
-    </item>
-    <item android:state_selected="true">
-        <shape>
-            <solid android:color="#16161D" />
-            <corners android:radius="12dp" />
-            <stroke android:width="2dp" android:color="#FFFFFF" />
-        </shape>
-    </item>
-    <item>
-        <shape>
-            <solid android:color="#16161D" />
-            <corners android:radius="12dp" />
-            <stroke android:width="2dp" android:color="#2B2B36" />
-        </shape>
-    </item>
+    <item android:state_focused="true" android:drawable="@drawable/cine_focus"/>
+    <item android:state_pressed="true" android:drawable="@drawable/cine_active"/>
+    <item android:state_selected="true" android:drawable="@drawable/cine_active"/>
+    <item android:state_activated="true" android:drawable="@drawable/cine_active"/>
+    <item android:drawable="@drawable/cine_chip"/>
 </selector>

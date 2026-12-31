@@ -269,19 +269,19 @@ object ExtensionsScreen : Screen {
         }
         val scheme = MaterialTheme.colorScheme
         val phone = isLayout(PHONE)
-        val colors = if (phone) scheme.copy(
-            background = Color(0xFF0E1424),
-            surface = Color(0xFF0E1424),
-            surfaceVariant = Color(0xFF141C2E),
-            surfaceContainer = Color(0xFF141C2E),
-            surfaceContainerHigh = Color(0xFF16161D),
+        val colors = scheme.copy(
+            background = Color(0xFF100B18),
+            surface = Color(0xFF100B18),
+            surfaceVariant = Color(0xFF281833),
+            surfaceContainer = Color(0xFF281833),
+            surfaceContainerHigh = Color(0xFF271D35),
             onBackground = Color(0xFFF4F4F6),
             onSurface = Color(0xFFF4F4F6),
-            onSurfaceVariant = Color(0xFFA4A4B0),
-            primary = Color(0xFF2FBF8F),
-            onPrimary = Color(0xFF0E1424),
-            outline = Color(0xFFA4A4B0)
-        ) else scheme
+            onSurfaceVariant = Color(0xFFD1C3DE),
+            primary = Color(0xFFDE9FFF),
+            onPrimary = Color(0xFF100B18),
+            outline = Color(0xFFD1C3DE)
+        )
         var managing by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         val showManager = managing || state.searchPlugins || state.addDialog != null ||
             state.updateAllPluginsDialog != null || highLight.value != null
@@ -1592,7 +1592,7 @@ object ExtensionsScreen : Screen {
         val scope = rememberCoroutineScope()
 
         ExtendedFloatingActionButton(
-            containerColor = if (isLayout(PHONE)) Color(0xFF1F8F6C) else MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (isLayout(PHONE)) Color(0xFF9B2549) else MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onBackground,
             elevation = FloatingActionButtonDefaults.elevation(
                 defaultElevation = 0.dp,

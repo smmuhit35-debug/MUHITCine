@@ -27,7 +27,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
             height = width
         }
         background = RippleDrawable(
-            ColorStateList.valueOf(0x442FBF8F),
+            ColorStateList.valueOf(0x44DE9FFF),
             GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(fill)
@@ -39,7 +39,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                 addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(fill)
-                    setStroke(dp(4), 0xff2fbf8f.toInt())
+                    setStroke(dp(4), 0xffDE9FFF.toInt())
                 })
                 addState(intArrayOf(), normal)
             }
@@ -60,7 +60,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
         val panel = android.widget.LinearLayout(context).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             setPadding(dp(12), dp(12), dp(12), dp(12))
-            setBackgroundColor(0xff0f0f15.toInt())
+            setBackgroundResource(R.drawable.cine_popup)
         }
         val scroll = android.widget.ScrollView(context).apply {
             addView(panel)
@@ -84,7 +84,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                     for (state in listOf(android.R.attr.state_focused, android.R.attr.state_pressed)) {
                         addState(intArrayOf(state), GradientDrawable().apply {
                             cornerRadius = dp(12).toFloat()
-                            setColor(0xff14604a.toInt())
+                            setColor(0xff743785.toInt())
                         })
                     }
                 }
@@ -119,7 +119,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     }
     if (tv) {
         playerVideoTitle.setTextColor(Color.WHITE)
-        playerVideoTitleRez.setTextColor(0xff8ff5d6.toInt())
+        playerVideoTitleRez.setTextColor(0xffF0C8FF.toInt())
     }
     cineQualityBadge.background = GradientDrawable().apply {
         setColor(0x33ffffff)
@@ -140,13 +140,13 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     }
     playerVideoTitleRez.textSize = 12f
     playerVideoInfo.textSize = 11f
-    playerEpisodeOverlay.setBackgroundColor(0xfc0b1120.toInt())
+    playerEpisodeOverlay.setBackgroundResource(R.drawable.cine_popup)
     playerEpisodeOverlay.updateLayoutParams<ViewGroup.LayoutParams> {
         width = minOf(dp(if (tv) 412 else 350), (root.resources.displayMetrics.widthPixels * 0.62f).toInt())
     }
     playerEpisodeOverlay.setPadding(dp(14), dp(8), dp(14), 0)
     playerEpisodeOverlay.isClickable = true
-    playerEpisodeOverlayTitle.setTextColor(0xff8ff5d6.toInt())
+    playerEpisodeOverlayTitle.setTextColor(0xffF0C8FF.toInt())
     playerEpisodeOverlayTitle.textSize = 13f
     skipChapterButton.apply {
         backgroundTintList = ColorStateList.valueOf(Color.WHITE)
@@ -160,8 +160,10 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                 is MaterialButton -> child.apply {
                     backgroundTintList = ColorStateList(
                         arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
-                        intArrayOf(0xff14604a.toInt(), 0x22FFFFFF)
+                        intArrayOf(0xff743785.toInt(), 0x22FFFFFF)
                     )
+                    strokeWidth = dp(1)
+                    strokeColor = ColorStateList.valueOf(0x48F0C8FF)
                     cornerRadius = dp(24)
                     iconTint = ColorStateList.valueOf(Color.WHITE)
                     setTextColor(Color.WHITE)
@@ -206,7 +208,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     exoPosition.textSize = 12f
     exoDuration.textSize = 12f
     exoProgress.apply {
-        setPlayedColor(0xff2fbf8f.toInt())
+        setPlayedColor(0xffDE9FFF.toInt())
         setBufferedColor(0x45FFFFFF)
         setUnplayedColor(0x30FFFFFF)
         setScrubberColor(Color.WHITE)

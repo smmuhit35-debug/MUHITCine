@@ -28,7 +28,7 @@ internal fun LinearLayout.showCineSeasons(
             background = android.graphics.drawable.StateListDrawable().apply {
                 for ((state, color) in listOf(
                     intArrayOf(android.R.attr.state_focused) to Color.WHITE,
-                    intArrayOf(android.R.attr.state_selected) to 0xff14604a.toInt(),
+                    intArrayOf(android.R.attr.state_selected) to 0xff743785.toInt(),
                     intArrayOf() to 0xff262b39.toInt()
                 )) addState(state, GradientDrawable().apply {
                     cornerRadius = dp(22).toFloat()
