@@ -2157,7 +2157,7 @@ class GeneratorPlayer : FullScreenPlayer() {
             val adapter = CineEpisodeAdapter(state.index, {
                 if (groups.size > 1) cineSeasons.getChildAt(active)?.requestFocus()
                 else cineCloseEpisodes.requestFocus()
-            }) { index ->
+            }, { pos -> if (active >= 0) positions[active] = pos }) { index ->
                 if (!picked && playerEpisodeOverlay.isVisible) {
                     picked = true
                     val changing = index != state.index
@@ -2171,9 +2171,8 @@ class GeneratorPlayer : FullScreenPlayer() {
             }
             list.adapter = adapter
             fun display(group: Int) {
-                if (active >= 0) {
-                    val focused = list.focusedChild?.let { list.getChildAdapterPosition(it) } ?: -1
-                    val previous = if (focused >= 0) focused else layout.findFirstVisibleItemPosition()
+                if (active >= 0 && !remote) {
+                    val previous = layout.findFirstVisibleItemPosition()
                     if (previous >= 0) positions[active] = previous
                 }
                 active = group
@@ -2186,6 +2185,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                 if (remote) list.doOnNextLayout {
                     if (active == group && list.adapter === adapter && playerEpisodeOverlay.isVisible) {
                         val row = list.findViewHolderForAdapterPosition(target)?.itemView
+                        row?.isFocusableInTouchMode = true
                         if (row?.requestFocus() != true) cineCloseEpisodes.requestFocus()
                     }
                 }

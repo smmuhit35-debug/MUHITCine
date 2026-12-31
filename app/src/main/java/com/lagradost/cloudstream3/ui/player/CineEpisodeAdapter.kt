@@ -15,6 +15,7 @@ import com.lagradost.cloudstream3.utils.DataStoreHelper.getViewPos
 internal class CineEpisodeAdapter(
     private val playing: Int,
     private val seasons: () -> Unit,
+    private val onFocusRow: (Int) -> Unit,
     private val pick: (Int) -> Unit
 ) : RecyclerView.Adapter<CineEpisodeAdapter.Holder>() {
     private var rows = emptyList<IndexedValue<ResultEpisode>>()
@@ -35,6 +36,10 @@ internal class CineEpisodeAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, type: Int): Holder {
         val ui = CineEpisodeRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         val holder = Holder(ui)
+        ui.root.setOnFocusChangeListener { _, focused ->
+            val index = holder.bindingAdapterPosition
+            if (focused && index >= 0) onFocusRow(index)
+        }
         ui.root.setOnClickListener {
             rows.getOrNull(holder.bindingAdapterPosition)?.let { pick(it.index) }
         }

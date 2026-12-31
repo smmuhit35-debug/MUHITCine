@@ -42,7 +42,6 @@ internal fun LinearLayout.showCineSeasons(
                 }
                 onPick(key)
             }
-            paint()
             if (isSelected) post { requestRectangleOnScreen(android.graphics.Rect(0,0,width,height)) }
         }
         addView(chip, LinearLayout.LayoutParams(-2, dp(42)).apply {
