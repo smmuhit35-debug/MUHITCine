@@ -18,6 +18,8 @@ import com.lagradost.cloudstream3.R
 class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
     private val tabs = linkedMapOf<Int, TextView>()
     private var active = R.id.navigation_home
+    private var sourceAction: (() -> Unit)? = null
+    private var sourceLabel: TextView? = null
     private fun dp(n: Int) = (n * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun paintTab(label: TextView, selected: Boolean) {
@@ -49,10 +51,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP && event.action == KeyEvent.ACTION_DOWN) {
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN && event.action == KeyEvent.ACTION_DOWN) {
             return focusContent()
         }
-        if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) return true
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) return true
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER ||
             event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER || event.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) focusedChild?.performClick()
@@ -79,8 +81,14 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         return host.requestFocus(View.FOCUS_DOWN)
     }
 
-    fun connect(controller: NavController, account: () -> Unit) {
+    fun setSourceLabel(name: String) {
+        sourceLabel?.text = "Source · $name"
+    }
+
+    fun connect(controller: NavController, account: () -> Unit, source: () -> Unit) {
+        sourceAction = source
         removeAllViews()
+        sourceLabel = null
         tabs.clear()
         gravity = Gravity.CENTER_VERTICAL
         orientation = HORIZONTAL
@@ -147,6 +155,30 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         tab(R.id.navigation_search, resources.getString(R.string.title_search))
         tab(R.id.navigation_library, resources.getString(R.string.library))
         tab(R.id.navigation_settings_extensions, resources.getString(R.string.extensions))
+        val sourceButton = TextView(context).apply {
+            id = View.generateViewId()
+            contentDescription = "Source"
+            text = "Source · Select"
+            textSize = 10f
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            gravity = Gravity.CENTER
+            setPadding(dp(10), 0, dp(10), 0)
+            isFocusable = true
+            isFocusableInTouchMode = true
+            setOnFocusChangeListener { _, hasFocus -> paintTab(this, hasFocus) }
+            setOnClickListener { sourceAction?.invoke() }
+            background = GradientDrawable().apply {
+                cornerRadius = dp(18).toFloat()
+                setColor(0x337D4C99)
+                setStroke(dp(1), 0x667D4C99)
+            }
+            setTextColor(0xffE8DDF2.toInt())
+        }
+        sourceLabel = sourceButton
+        addView(sourceButton, LayoutParams(dp(142), dp(30)))
+        tabs[R.id.navigation_settings_extensions]?.nextFocusRightId = sourceButton.id
+        sourceButton.nextFocusLeftId = tabs[R.id.navigation_settings_extensions]?.id ?: View.NO_ID
         addView(View(context), LayoutParams(0, 1, 0.8f))
         tab(R.id.navigation_downloads, resources.getString(R.string.title_downloads), R.drawable.netflix_download)
         tab(R.id.navigation_settings, resources.getString(R.string.title_settings), R.drawable.settings_icon_selector)
@@ -161,8 +193,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         tabs.values.first().nextFocusLeftId = tabs.values.first().id
         tabs.values.last().nextFocusRightId = tabs.values.last().id
         tabs.values.toList().zipWithNext { a, b ->
-            a.nextFocusRightId = b.id
-            b.nextFocusLeftId = a.id
+            if (a !== tabs[R.id.navigation_settings_extensions]) a.nextFocusRightId = b.id
+            if (b !== tabs[R.id.navigation_downloads]) b.nextFocusLeftId = a.id
         }
+        sourceButton.nextFocusRightId = tabs[R.id.navigation_downloads]?.id ?: View.NO_ID
+        tabs[R.id.navigation_downloads]?.nextFocusLeftId = sourceButton.id
     }
 }
