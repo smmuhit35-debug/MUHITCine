@@ -796,7 +796,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                             val rect = IntArray(2)
                             view.getLocationInWindow(rect)
                             scrollParent.isVisible = true
-                            scrollParent.translationY = rect[1].toFloat() - 60.toPx
+                            scrollParent.translationY = rect[1].toFloat() - 120.toPx
 
                             // Move the TV layout real time clock out of the way too
                             // We check if we have the correct layout and if the clock is enabled
