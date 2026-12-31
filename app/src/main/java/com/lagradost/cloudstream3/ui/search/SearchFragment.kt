@@ -393,11 +393,17 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         arrayAdapter.clear()
                         // An empty media-type selection means show every enabled source.
                         // This keeps the source picker searchable instead of filtering its list to nothing.
-                        currentValidApis = validAPIs.filter { api ->
-                            types.isEmpty() || api.supportedTypes.any { it in types }
-                        }.sortedBy { it.name.lowercase() }
                         val query = sourceSearch?.text?.toString()?.trim().orEmpty()
-                        displayedApis = currentValidApis.filter { it.name.contains(query, ignoreCase = true) }
+                        // While the user is searching by provider name, ignore the media-type
+                        // chips. Otherwise a selected Movies/Series chip can hide a matching
+                        // source before the name filter gets a chance to find it.
+                        currentValidApis = validAPIs.filter { api ->
+                            query.isNotEmpty() ||
+                                types.isEmpty() ||
+                                api.supportedTypes.any { it in types }
+                        }.sortedBy { it.name.lowercase() }
+                        displayedApis = if (query.isEmpty()) currentValidApis else
+                            currentValidApis.filter { it.name.contains(query, ignoreCase = true) }
 
                         val names = displayedApis.map {
                             if (isMultiLang) "${
