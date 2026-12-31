@@ -246,7 +246,7 @@ class SearchViewModel : ViewModel() {
                     } catch (e: Exception) {
                         // Providers may time out, return malformed data, or be temporarily offline.
                         // Keep searching the remaining enabled providers.
-                        logError(e)
+                        android.util.Log.w("MUHITCineSearch", "Provider ${a.name} search failed", e)
                     }
 
                     if (currentSearchIndex == currentIndex) {
