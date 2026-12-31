@@ -697,6 +697,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 true
             }
             homeChangeApi.setOnClickListener(apiChangeClickListener)
+            if (isLayout(TV or EMULATOR)) homeApiHolder.isGone = true
             homeSwitchAccount.setOnClickListener {
                 activity?.showAccountSelectLinear()
             }
@@ -837,6 +838,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 homeApiFab.text = getString(R.string.home_source) + "  ·  " + displayApiName + "   ▾"
                 homeApiFab.contentDescription = homeApiFab.text
                 homeChangeApi.text = "$displayApiName   ▾"
+                activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)
+                    ?.setSourceLabel(displayApiName ?: getString(R.string.home_source))
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
                 homePreviewSearchButton.isGone = (apiName == noneApi.name)
             }
@@ -1049,6 +1052,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             }
             // Case 2: Focus is on plugin selector or nearby buttons -> Move to home navigation
             currentFocus.id == R.id.home_change_api ||
+            currentFocus.contentDescription == "Source" ||
             currentFocus.id == R.id.home_preview_reload_provider ||
             currentFocus.id == R.id.home_preview_search_button -> {
                 activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)?.focusHome()
