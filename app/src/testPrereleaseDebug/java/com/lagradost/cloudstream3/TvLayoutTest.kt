@@ -149,9 +149,9 @@ class TvLayoutTest {
         )
         tv.root.layout(0, 0, 1280, 720)
         assertEquals(View.GONE, shared.navRailView.visibility)
-        assertEquals(0, bar.top)
+        assertEquals(720 - bar.height, bar.top)
         assertTrue(bar.height > 0)
-        assertTrue(shared.navHostFragment.top >= bar.bottom)
+        assertTrue(shared.navHostFragment.bottom <= bar.top)
         fun open(label: Int, target: Int, key: Int) {
             val button = bar.children.first { it.contentDescription == context.getString(label) }
             assertTrue("Tab $label size ${button.width}x${button.height}, touch=${button.isInTouchMode}", button.requestFocus())
