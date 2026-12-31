@@ -329,10 +329,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         val searchExitIcon =
             binding.mainSearch.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
 
-        selectedApis = DataStoreHelper.searchPreferenceProviders.toMutableSet().ifEmpty {
-            context?.filterProviderByPreferredMedia(hasHomePageIsRequired = false)
-                ?.mapTo(mutableSetOf()) { it.name } ?: mutableSetOf()
-        }
+        selectedApis = context?.filterProviderByPreferredMedia(hasHomePageIsRequired = false)
+            ?.mapTo(mutableSetOf()) { it.name }
+            ?: DataStoreHelper.searchPreferenceProviders.toMutableSet()
 
         binding.searchFilter.setOnClickListener { searchView ->
             searchView?.context?.let { ctx ->
