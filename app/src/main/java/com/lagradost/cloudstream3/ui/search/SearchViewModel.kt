@@ -238,8 +238,14 @@ class SearchViewModel : ViewModel() {
                         if (currentSearchIndex != currentIndex) return@amap
                         if (search is Resource.Success) {
                             val searchValue = search.value
-                            expandableSearches[a.name] =
-                                ExpandableSearchList(searchValue.items, 1, searchValue.hasNext)
+                            // Do not publish empty provider sections; only show sources
+                            // that actually returned matching titles for this query.
+                            if (searchValue.items.isNotEmpty()) {
+                                expandableSearches[a.name] =
+                                    ExpandableSearchList(searchValue.items, 1, searchValue.hasNext)
+                            } else {
+                                expandableSearches.remove(a.name)
+                            }
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {
                         throw e
