@@ -16,9 +16,7 @@ Add the manifest URL above in the app's Extensions / Add Repository screen, if s
 
 **Install the MUHITCine Android app** (phone and Android TV).
 
-[⬇️ **Download MUHITCine APK**](https://github.com/smmuhit35-debug/MUHITCine/actions/workflows/apk.yml)
-
-Open the latest successful **MUHITCine APK** workflow run, then download the `MUHITCine-Android-debug` artifact. GitHub Actions artifacts are temporary and may expire; this link always opens the workflow page so you can find the latest available build.
+[⬇️ **Download MUHITCine APK**](https://github.com/smmuhit35-debug/MUHITCine/releases/download/v1.0.0/MUHITCine.apk)
 
 [![Discord](https://invidget.switchblade.xyz/5Hus6fM)](https://discord.gg/5Hus6fM)
 
@@ -91,7 +89,7 @@ While we **actively** accept issues and pull requests, we do require you fill ou
 
 - [Bug Report Template: ](https://github.com/recloudstream/cloudstream/issues/new?assignees=&labels=bug&projects=&template=application-bug.yml)
   - For bug reports, we want as much info as possible, including your downloaded version of CloudeStream, device and updated version (if possible, current API),
-    expected behavior of the program, and the actual behavior that the program did, most importantly we require clear, reproducible steps of the bug. If your bug can't be       reproduced, it is unlikely we'll work on your issue.
+    expected behavior of the program, and the actual behavior that the program did, most importantly we require clear, reproducible steps of the bug. If your bug can't be       reproduced, it is unlikely we'll work on it.
     
 <a id="enhancment"></a>
   
