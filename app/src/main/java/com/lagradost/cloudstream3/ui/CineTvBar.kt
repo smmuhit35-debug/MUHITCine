@@ -49,10 +49,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN && event.action == KeyEvent.ACTION_DOWN) {
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP && event.action == KeyEvent.ACTION_DOWN) {
             return focusContent()
         }
-        if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) return true
+        if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) return true
         if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER ||
             event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER || event.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) focusedChild?.performClick()
@@ -84,22 +84,22 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         tabs.clear()
         gravity = Gravity.CENTER_VERTICAL
         orientation = HORIZONTAL
-        setPaddingRelative(dp(36), dp(4), dp(36), 0)
+        setPaddingRelative(dp(24), dp(2), dp(24), dp(2))
         setBackgroundResource(R.drawable.muhit_tabs)
         addView(TextView(context).apply {
             text = android.text.SpannableString("MUHIT\nCINE").apply {
                 setSpan(android.text.style.ForegroundColorSpan(0xffDE9FFF.toInt()), 6, 10, 0)
             }
             setTextColor(Color.WHITE)
-            textSize = 15f
+            textSize = 12f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-        }, LinearLayout.LayoutParams(dp(76), android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
+        }, LinearLayout.LayoutParams(dp(62), android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
         fun tab(dest: Int, title: String, icon: Int = 0) {
             val label = TextView(context).apply {
                 id = if (dest == R.id.navigation_home) R.id.cine_tv_home else View.generateViewId()
                 gravity = Gravity.CENTER
                 contentDescription = title
-                textSize = 14f
+                textSize = 12f
                 if (dest == View.NO_ID) {
                     tag = "profile"
                     text = "M"
@@ -107,9 +107,9 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
                 } else if (icon == 0) text = title else {
                     val image = androidx.core.content.ContextCompat.getDrawable(context, icon)?.mutate()
                     image?.setTint(Color.WHITE)
-                    image?.setBounds(0, 0, dp(20), dp(20))
+                    image?.setBounds(0, 0, dp(16), dp(16))
                     setCompoundDrawables(image, null, null, null)
-                    setPaddingRelative(dp(12), 0, 0, 0)
+                    setPaddingRelative(dp(8), 0, 0, 0)
                 }
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
@@ -152,11 +152,11 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         tab(R.id.navigation_settings, resources.getString(R.string.title_settings), R.drawable.settings_icon_selector)
         addView(android.widget.TextClock(context).apply {
             gravity = Gravity.CENTER
-            textSize = 13f
+            textSize = 11f
             format12Hour = "h:mm"
             format24Hour = "HH:mm"
             setTextColor(0xffD1C3DE.toInt())
-        }, LayoutParams(dp(60), dp(36)))
+        }, LayoutParams(dp(48), dp(30)))
         tab(View.NO_ID, "Profile")
         tabs.values.first().nextFocusLeftId = tabs.values.first().id
         tabs.values.last().nextFocusRightId = tabs.values.last().id
