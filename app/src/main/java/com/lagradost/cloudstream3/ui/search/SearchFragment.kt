@@ -463,8 +463,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
 
         val settingsManager = context?.let { PreferenceManager.getDefaultSharedPreferences(it) }
-        val groupByProvider = false
-        val isAdvancedSearch = settingsManager?.getBoolean("advanced_search", groupByProvider) ?: groupByProvider
+        val isAdvancedSearch = true // Always show search results grouped by their source plugin.
         val isSearchSuggestionsEnabled = settingsManager?.getBoolean("search_suggestions_enabled", true) ?: true
 
         selectedSearchTypes = DataStoreHelper.searchPreferenceTags.toMutableList()
