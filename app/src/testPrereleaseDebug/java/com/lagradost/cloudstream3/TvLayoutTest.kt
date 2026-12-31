@@ -164,7 +164,7 @@ class TvLayoutTest {
         open(R.string.title_home, R.id.navigation_home, KeyEvent.KEYCODE_DPAD_CENTER)
         shared.navHostFragment.isFocusableInTouchMode = true
         assertTrue(bar.focusActive())
-        bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
+        bar.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_UP))
         assertTrue(shared.navHostFragment.hasFocus())
         assertTrue(bar.focusActive())
         assertEquals(R.id.cine_tv_home, bar.focusedChild?.id)
