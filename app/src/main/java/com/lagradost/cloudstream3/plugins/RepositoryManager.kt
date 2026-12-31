@@ -98,7 +98,46 @@ data class PluginWrapper(
 object RepositoryManager {
     const val ONLINE_PLUGINS_FOLDER = "Extensions"
     val PREBUILT_REPOSITORIES: Array<RepositoryData> by lazy {
-        getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES") ?: emptyArray()
+        val existing = getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES") ?: emptyArray()
+        val bundled = arrayOf(
+            RepositoryData(
+                iconUrl = null,
+                name = "Redowan's BDIX repository",
+                url = "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json",
+                description = "Redowan's BDIX repository"
+            ),
+            RepositoryData(
+                iconUrl = null,
+                name = "NetMirror",
+                url = "https://raw.githubusercontent.com/Sushan64/NetMirror-Extension/refs/heads/builds/Netflix.json",
+                description = "Netflix, PrimeVideo, Disney+ Hotstar Contents"
+            ),
+            RepositoryData(
+                iconUrl = "https://raw.githubusercontent.com/Kraptor123/Cs-Karma/refs/heads/master/.github/logo/cskarma.png",
+                name = "cs-karma",
+                url = "https://raw.githubusercontent.com/Kraptor123/cs-Karma/refs/heads/master/repo.json",
+                description = "Plugins Across All Categories and Languages."
+            ),
+            RepositoryData(
+                iconUrl = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/builds/cnc.png",
+                name = "CNC Repo(All Language)",
+                url = "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/refs/heads/builds/CNC.json",
+                description = "All Language Contents"
+            ),
+            RepositoryData(
+                iconUrl = "https://wsrv.nl/?url=https://avatars.githubusercontent.com/u/91174352&mask=circle",
+                name = "Megix Repo(Hindi & English)",
+                url = "https://raw.githubusercontent.com/SaurabhKaperwan/CSX/builds/CS.json",
+                description = "Hindi and English"
+            ),
+            RepositoryData(
+                iconUrl = "https://raw.githubusercontent.com/phisher98/TVVVV/refs/heads/main/Icons/RepoIcon.png",
+                name = "Phisher Repo",
+                url = "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json",
+                description = "Phisher Repository"
+            )
+        )
+        (existing + bundled).distinctBy { it.url }.toTypedArray()
     }
     private val GH_REGEX =
         Regex("^https://raw.githubusercontent.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/(.*)$")
