@@ -14,9 +14,7 @@ Add the manifest URL above in the app's Extensions / Add Repository screen, if s
 
 ## Download MUHITCine
 
-**Install the MUHITCine Android app** (phone and Android TV).
-
-[⬇️ **Download MUHITCine APK**](https://github.com/smmuhit35-debug/MUHITCine/releases/download/v1.0.0/MUHITCine.apk)
+<p align="left"><a href="https://github.com/smmuhit35-debug/MUHITCine/releases/download/v1.0.0/MUHITCine.apk"><img src="https://raw.githubusercontent.com/smmuhit35-debug/MUHITCine/master/.github/images/download-muhitcine.svg" alt="Download MUHITCine" width="430"/></a></p>
 
 [![Discord](https://invidget.switchblade.xyz/5Hus6fM)](https://discord.gg/5Hus6fM)
 
