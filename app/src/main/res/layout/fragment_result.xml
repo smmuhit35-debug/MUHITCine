@@ -768,6 +768,19 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical">
 
+                            <HorizontalScrollView
+                android:id="@+id/cine_detail_seasons_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/cine_detail_seasons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
                             <com.lagradost.cloudstream3.widget.FlowLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"

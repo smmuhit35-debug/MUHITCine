@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import com.lagradost.cloudstream3.ui.showCineSeasons
 import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.ViewModelProvider
@@ -1342,12 +1343,25 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
             }
         }
 
+        fun renderSeasonStrip() {
+            val ui = resultBinding ?: return
+            val names = viewModel.seasonSelections.value.orEmpty().mapNotNull { (label, key) ->
+                label?.asStringNull(ui.root.context)?.let { it to key }
+            }
+            ui.cineDetailSeasonsScroll.isVisible = names.size > 1
+            ui.resultSeasonButton.isVisible = names.size <= 1 && !selectSeason.isNullOrBlank()
+            if (names.size > 1) {
+                val key = names.firstOrNull { it.first == selectSeason }?.second
+                ui.cineDetailSeasons.showCineSeasons(names, key) { viewModel.changeSeason(it) }
+            }
+        }
         observeNullable(viewModel.selectedSeason) { text ->
             resultBinding?.apply {
                 resultSeasonButton.setText(text)
 
                 selectSeason =
                     text?.asStringNull(resultSeasonButton.context)
+                renderSeasonStrip()
                 // If the season button is visible the result season button will be next focus down
                 if (resultSeasonButton.isVisible && resultResumeParent.isVisible) {
                     setFocusUpAndDown(resultResumeSeriesButton, resultSeasonButton)
@@ -1416,6 +1430,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         }
 
         observe(viewModel.seasonSelections) { seasonList ->
+            renderSeasonStrip()
             resultBinding?.resultSeasonButton?.setOnClickListener { view ->
 
                 view?.context?.let { ctx ->

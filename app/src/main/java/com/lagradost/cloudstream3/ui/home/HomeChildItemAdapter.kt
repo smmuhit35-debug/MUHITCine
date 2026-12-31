@@ -129,15 +129,15 @@ open class HomeChildItemAdapter(
 
     private fun updateCachedPosterSize() {
         if (!isLayout(TV or EMULATOR)) {
-            // Retain the user's poster zoom level for landscape tiles.
+            // Keep poster zoom while using portrait artwork.
             val size = minPosterSize.takeIf { it > 0 } ?: 114.toPx
-            setWidth = size * 146 / 114
-            setHeight = size * 100 / 114
+            setWidth = size * 126 / 114
+            setHeight = size * 189 / 114
             return
         }
         val zoom = minPosterSize.takeIf { it > 0 } ?: 114.toPx
-        setWidth = zoom * 156 / 114
-        setHeight = zoom * 92 / 114
+        setWidth = zoom * 138 / 114
+        setHeight = zoom * 207 / 114
     }
 
     protected var setWidth = 0

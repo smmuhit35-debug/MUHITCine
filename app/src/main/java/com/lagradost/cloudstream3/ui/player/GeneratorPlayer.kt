@@ -44,8 +44,9 @@ import androidx.media3.ui.PlayerNotificationManager
 import androidx.media3.ui.PlayerNotificationManager.EXTRA_INSTANCE_ID
 import androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.core.view.doOnNextLayout
+import com.lagradost.cloudstream3.ui.showCineSeasons
+import com.lagradost.cloudstream3.ui.seasonRows
 import com.lagradost.cloudstream3.APIHolder.getApiFromNameNull
 import com.lagradost.cloudstream3.CloudStreamApp
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.setKey
@@ -189,8 +190,6 @@ class GeneratorPlayer : FullScreenPlayer() {
     private var isNextEpisode: Boolean = false // this is used to reset the watch time
 
     private var preferredAutoSelectSubtitles: String? = null // null means do nothing, "" means none
-    private val allMeta: List<ResultEpisode>?
-        get() = viewModel.state.generatorState?.allMeta?.filterIsInstance<ResultEpisode>()
             ?.map { episode ->
                 // Refresh all the episodes watch duration
                 getViewPos(episode.id)?.let { data ->
@@ -1949,9 +1948,13 @@ class GeneratorPlayer : FullScreenPlayer() {
         val result = listOfNotNull(
             title?.takeIf { showTitle && it.isNotBlank() },
             name?.takeIf { showName && it.isNotBlank() },
-            resolution?.takeIf { showResolution && it.isNotBlank() },
+
         ).joinToString(" - ")
 
+        playerBinding?.cineQualityBadge?.apply {
+            text = resolution
+            isVisible = showResolution && widthHeight != null && widthHeight.first > 0 && widthHeight.second > 0
+        }
         playerBinding?.playerVideoTitleRez?.apply {
             text = result
             isVisible = result.isNotBlank()
@@ -2138,74 +2141,59 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun showEpisodesOverlay() {
-        try {
-            playerBinding?.apply {
-                playerEpisodeList.setRecycledViewPool(EpisodeAdapter.sharedPool)
-                playerEpisodeList.adapter = EpisodeAdapter(
-                    false,
-                    { episodeClick ->
-                        if (episodeClick.action == ACTION_CLICK_DEFAULT) {
-                            isNextEpisode = false
-                            releasePlayer()
-                            playerEpisodeOverlay.isGone = true
-                            episodeClick.position?.let { viewModel.loadThisEpisode(it) }
-                        }
-                    },
-                    { downloadClickEvent ->
-                        DownloadButtonSetup.handleDownloadClick(downloadClickEvent)
-                    }
-                )
-                playerEpisodeList.setLinearListLayout(
-                    isHorizontal = false,
-                    nextUp = FOCUS_SELF,
-                    nextDown = FOCUS_SELF,
-                    nextRight = FOCUS_SELF,
-                )
-                val episodes = allMeta ?: emptyList()
-                (playerEpisodeList.adapter as? EpisodeAdapter)?.submitList(episodes)
-
-                // Scroll to current episode
-                viewModel.state.generatorState?.index?.let { index ->
-                    playerEpisodeList.scrollToPosition(index)
-                    // Ensure focus on tv
-                    if (isLayout(TV)) {
-                        playerEpisodeList.post {
-                            val viewHolder =
-                                playerEpisodeList.findViewHolderForAdapterPosition(index)
-                            viewHolder?.itemView?.requestFocus()
-                            viewHolder?.itemView?.let { itemView ->
-                                itemView.isFocusableInTouchMode = true
-                                itemView.requestFocus()
+        val state = viewModel.state.generatorState ?: return
+        val groups = seasonRows(state.allMeta.orEmpty().map { it as? ResultEpisode }) { it.seasonIndex }
+            .values.toList()
+        if (groups.isEmpty()) return
+        playerBinding?.apply {
+            val labels = groups.mapIndexed { index, rows ->
+                val first = rows.first().value
+                val title = ResultViewModel2.seasonToTxt(first.seasonData, first.seasonIndex)
+                    ?.asStringNull(root.context) ?: root.context.getString(R.string.episodes)
+                title to index
+            }
+            cineSeasonsScroll.isVisible = groups.size > 1
+            playerEpisodeList.setRecycledViewPool(EpisodeAdapter.sharedPool)
+            playerEpisodeList.setLinearListLayout(
+                isHorizontal = false, nextDown = FOCUS_SELF, nextRight = FOCUS_SELF
+            )
+            fun display(group: Int) {
+                val rows = groups[group]
+                val current = rows.indexOfFirst { it.index == state.index }
+                val target = current.coerceAtLeast(0)
+                cineSeasons.showCineSeasons(labels, group) { display(it) }
+                playerEpisodeOverlayTitle.text = labels[group].first +
+                    if (current >= 0) "   •   ▶  " + root.context.getString(R.string.episode) +
+                        " " + rows[current].value.episode else ""
+                val adapter = EpisodeAdapter(false, { click ->
+                    if (click.action == ACTION_CLICK_DEFAULT) {
+                        val entry = rows.firstOrNull { it.value === click.data }
+                            ?: rows.firstOrNull { it.value.id == click.data.id }
+                        if (entry != null && playerEpisodeOverlay.isVisible) {
+                            val changing = entry.index != state.index
+                            dismissEpisodePicker(changing)
+                            if (changing) {
+                                isNextEpisode = false
+                                releasePlayer()
+                                viewModel.loadThisEpisode(entry.index)
                             }
+                        }
+                    }
+                }, { DownloadButtonSetup.handleDownloadClick(it) })
+                playerEpisodeList.adapter = adapter
+                adapter.submitList(rows.map { it.value })
+                playerEpisodeList.scrollToPosition(target)
+                if (isLayout(TV or EMULATOR)) {
+                    playerEpisodeList.doOnNextLayout {
+                        if (playerEpisodeList.adapter === adapter && playerEpisodeOverlay.isVisible) {
+                            val item = playerEpisodeList.findViewHolderForAdapterPosition(target)?.itemView
+                            item?.isFocusableInTouchMode = true
+                            if (item?.requestFocus() != true) cineCloseEpisodes.requestFocus()
                         }
                     }
                 }
-
-                // update overlay season title
-                var lastTopIndex = -1
-                playerEpisodeList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                        val layoutManager =
-                            recyclerView.layoutManager as? LinearLayoutManager ?: return
-                        val topIndex = layoutManager.findFirstCompletelyVisibleItemPosition()
-                        if (topIndex != RecyclerView.NO_POSITION && topIndex != lastTopIndex) {
-                            @Suppress("AssignedValueIsNeverRead")
-                            lastTopIndex = topIndex
-                            val topItem = episodes.getOrNull(topIndex)
-                            topItem?.let {
-                                playerEpisodeOverlayTitle.setText(
-                                    ResultViewModel2.seasonToTxt(
-                                        topItem.seasonData,
-                                        topItem.seasonIndex
-                                    )
-                                )
-                            }
-                        }
-                    }
-                })
             }
-        } catch (e: Exception) {
-            logError(e)
+            display(groups.indexOfFirst { rows -> rows.any { it.index == state.index } }.coerceAtLeast(0))
         }
     }
 

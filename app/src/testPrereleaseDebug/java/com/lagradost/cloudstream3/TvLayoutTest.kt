@@ -25,6 +25,28 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "sw720dp-w1280dp-h720dp-land-television-night")
 class TvLayoutTest {
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    @Test fun bothPlayerLayoutsExposeSeasonControls() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        for (layout in listOf(R.layout.player_custom_layout, R.layout.player_custom_layout_tv)) {
+            val root = LayoutInflater.from(context).inflate(layout, null)
+            val ui = com.lagradost.cloudstream3.databinding.PlayerCustomLayoutBinding.bind(root)
+            assertSame(ui.cineSeasons, ui.cineSeasonsScroll.getChildAt(0))
+            assertSame(ui.playerLockHolder, ui.cineEpisodes.parent)
+            assertTrue(ui.cinePlayerSettings.isFocusable)
+        }
+    }
+
+    @Test fun seasonPickerUsesOriginalGeneratorIndices() {
+        val seasons = com.lagradost.cloudstream3.ui.seasonRows(
+            listOf(0, 1, null, 1, 2, 2, 7)
+        ) { it }
+        assertEquals(listOf(0, 1, 2, 7), seasons.keys.toList())
+        assertEquals(4, seasons.getValue(2).first().index)
+        assertEquals(3, seasons.getValue(1).last().index)
+        assertEquals(6, seasons.getValue(7).single().index)
+    }
+
     @Test fun tvLayoutBindsAndRemoteOpensDestinations() {
         val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
         val inflater = LayoutInflater.from(context).cloneInContext(context)

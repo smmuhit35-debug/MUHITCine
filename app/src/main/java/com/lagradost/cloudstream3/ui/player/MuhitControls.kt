@@ -103,9 +103,9 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
         if (tv) panel.getChildAt(1).requestFocus()
     }
 
-    playerPausePlay.circle(76, 19, Color.WHITE, 0xff111111.toInt())
-    playerRew.circle(58, 9, 0x24FFFFFF, Color.WHITE)
-    playerFfwd.circle(58, 9, 0x24FFFFFF, Color.WHITE)
+    playerPausePlay.circle(if (tv) 50 else 76, if (tv) 12 else 19, Color.WHITE, 0xff111111.toInt())
+    playerRew.circle(if (tv) 42 else 58, if (tv) 6 else 9, 0x24FFFFFF, Color.WHITE)
+    playerFfwd.circle(if (tv) 42 else 58, if (tv) 6 else 9, 0x24FFFFFF, Color.WHITE)
     if (!tv) playerGoBack.circle(44, 11, 0x24FFFFFF, Color.WHITE)
     playerGoBack.setImageResource(R.drawable.ic_baseline_close_24)
     playerGoBackHolder.updateLayoutParams<ViewGroup.MarginLayoutParams> {
@@ -121,7 +121,17 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
         playerVideoTitle.setTextColor(Color.WHITE)
         playerVideoTitleRez.setTextColor(0xff8ff5d6.toInt())
     }
-    playerCenterMenu.translationY = -dp(6).toFloat()
+    cineQualityBadge.background = GradientDrawable().apply {
+        setColor(0x33ffffff)
+        setStroke(dp(1), 0x55ffffff)
+        cornerRadius = dp(16).toFloat()
+    }
+    if (tv) {
+        playerPausePlay.nextFocusUpId = cinePlayerSettings.id
+        playerPausePlayHolderHolder.isFocusable = false
+    } else {
+        playerCenterMenu.translationY = -dp(6).toFloat()
+    }
     playerVideoTitle.apply {
         textSize = 17f
         maxLines = 1
@@ -131,9 +141,13 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     playerVideoTitleRez.textSize = 12f
     playerVideoInfo.textSize = 11f
     playerEpisodeOverlay.setBackgroundColor(0xf50f0f15.toInt())
-    playerEpisodeList.updateLayoutParams<ViewGroup.LayoutParams> {
+    playerEpisodeOverlay.updateLayoutParams<ViewGroup.LayoutParams> {
         width = minOf(dp(320), (root.resources.displayMetrics.widthPixels * 0.62f).toInt())
     }
+    playerEpisodeOverlay.setPadding(dp(10), dp(8), dp(10), 0)
+    playerEpisodeOverlay.isClickable = true
+    playerEpisodeOverlayTitle.setTextColor(0xff8ff5d6.toInt())
+    playerEpisodeOverlayTitle.textSize = 13f
     skipChapterButton.apply {
         backgroundTintList = ColorStateList.valueOf(Color.WHITE)
         setTextColor(0xff111111.toInt())
@@ -161,6 +175,18 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
             }
         }
     }
+    // Move the original actions so the native player retains all listeners and visibility rules.
+    val controls = listOf(cineEpisodes, playerSpeedBtt, playerTracksBtt, playerSourcesBtt,
+        playerResizeBtt, playerSkipEpisode, playerSubtitleOffsetBtt, playerRotateBtt,
+        playerCompressorBtt, playerSkipOp)
+    controls.forEachIndexed { index, button ->
+        if (button.parent === playerLockHolder) {
+            playerLockHolder.removeView(button)
+            playerLockHolder.addView(button, index.coerceAtMost(playerLockHolder.childCount))
+        }
+        button.nextFocusLeftId = View.NO_ID
+        button.nextFocusRightId = View.NO_ID
+    }
     chips(playerControlsScroll)
     playerControlsScroll.isHorizontalScrollBarEnabled = false
     playerControlsScroll.setPadding(dp(16), 0, dp(16), dp(6))
@@ -174,7 +200,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
         marginStart = dp(16)
         marginEnd = dp(16)
         bottomToBottom = -1
-        bottomToTop = exoPosition.id
+        bottomToTop = if (tv) playerPausePlay.id else exoPosition.id
         height = dp(26)
     }
     exoPosition.textSize = 12f
