@@ -29,6 +29,7 @@ import androidx.core.view.doOnLayout
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
+import com.lagradost.cloudstream3.APIHolder.apis
 import com.lagradost.cloudstream3.APIHolder.getApiFromNameNull
 import com.lagradost.cloudstream3.AllLanguagesName
 import com.lagradost.cloudstream3.AnimeSearchResponse
@@ -332,7 +333,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
         binding.searchFilter.setOnClickListener { searchView ->
             searchView?.context?.let { ctx ->
-                val validAPIs = selectedApis.mapNotNull { getApiFromNameNull(it) }
+                val validAPIs = apis.filter { ctx.getApiSettings().contains(it.name) }
                 var currentValidApis = listOf<MainAPI>()
                 val currentSelectedApis = if (selectedApis.isEmpty()) validAPIs.map { it.name }
                     .toMutableSet() else selectedApis
