@@ -1718,7 +1718,14 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
         if (isLayout(TV or EMULATOR)) {
-            binding?.cineTvBar?.connect(navController) { showAccountSelectLinear() }
+            binding?.cineTvBar?.connect(
+                navController,
+                { showAccountSelectLinear() },
+                {
+                    navHostFragment.childFragmentManager.primaryNavigationFragment?.view
+                        ?.findViewById<View>(R.id.home_change_api)?.performClick()
+                }
+            )
         }
 
         navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, bundle: Bundle? ->
