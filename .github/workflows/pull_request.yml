@@ -1,4 +1,5 @@
 name: Artifact Build
+# Build validation includes the TV top navigation and source selector changes.
 
 on: [pull_request]
 
