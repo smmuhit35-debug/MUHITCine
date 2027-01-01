@@ -178,6 +178,7 @@
             android:background="@drawable/cine_action"
             android:gravity="center"
             android:nextFocusLeft="@id/cine_tv_home"
+            android:nextFocusUp="@id/home_change_api"
             tools:text="Hello!"
             android:nextFocusRight="@id/home_preview_settings_button"
             android:nextFocusDown="@id/home_preview_info_btt" >
@@ -231,6 +232,7 @@
             android:focusable="true"
             android:nextFocusLeft="@id/home_preview_reload_provider"
             android:nextFocusRight="@id/home_switch_account"
+            android:nextFocusUp="@id/home_preview_search_button"
             android:nextFocusDown="@id/home_preview_info_btt"
             android:padding="10dp"
             android:src="@drawable/search_icon"
@@ -248,6 +250,7 @@
             android:focusable="true"
             android:nextFocusLeft="@id/home_preview_search_button"
             android:nextFocusRight="@id/home_switch_account"
+            android:nextFocusUp="@id/home_random_button_tv"
             android:nextFocusDown="@id/home_preview_info_btt"
             android:padding="10dp"
             android:src="@drawable/ic_baseline_play_arrow_24"
