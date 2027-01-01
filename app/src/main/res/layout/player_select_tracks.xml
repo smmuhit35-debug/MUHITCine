@@ -3,7 +3,8 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@null"
+        android:background="@drawable/muhit_cinematic_backdrop"
+        android:padding="18dp"
         android:orientation="vertical">
 
     <LinearLayout
@@ -18,6 +19,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="50"
+                android:layout_marginEnd="9dp"
+                android:padding="10dp"
+                android:background="@drawable/cine_pane"
                 android:orientation="vertical">
 
             <TextView
@@ -40,7 +44,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_rowWeight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent"
                     android:nextFocusRight="@id/audio_tracks_holder"
 
                     tools:listitem="@layout/sort_bottom_single_choice" />
@@ -51,6 +55,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="50"
+            android:layout_marginStart="9dp"
+            android:padding="10dp"
+            android:background="@drawable/cine_pane"
             android:orientation="vertical">
 
             <!--   android:id="@+id/subs_settings"                 android:foreground="?android:attr/selectableItemBackgroundBorderless"
