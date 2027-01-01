@@ -14,11 +14,11 @@
     <string name="cine_delete">Backspace</string>
     <string name="cine_clear">Clear</string>
     <string name="cine_searching">Searching…</string>
-    <color name="cine_wine">#A62C51</color>
-    <color name="cine_accent">#E9BCFF</color>
-    <color name="cine_ink">#FCF7FF</color>
-    <color name="cine_muted">#D1C3DE</color>
-    <color name="cine_base">#100B18</color>
-    <color name="cine_surface">#DB2D203D</color>
+    <color name="cine_wine">#2FBF8F</color>
+    <color name="cine_accent">#2FBF8F</color>
+    <color name="cine_ink">#F4F4F6</color>
+    <color name="cine_muted">#A4A4B0</color>
+    <color name="cine_base">#0E1424</color>
+    <color name="cine_surface">#16161D</color>
     <item name="cine_first_key" type="id"/>
 </resources>
