@@ -20,26 +20,33 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
     private var active = R.id.navigation_home
     private var sourceAction: (() -> Unit)? = null
     private var sourceLabel: TextView? = null
+    private val paintedStates = mutableMapOf<TextView, Pair<Boolean, Boolean>>()
     private fun dp(n: Int) = (n * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun paintTab(label: TextView, selected: Boolean) {
         val focus = label.isFocused
+        val state = selected to focus
+        if (paintedStates[label] == state) return
+        paintedStates[label] = state
         label.background = GradientDrawable().apply {
             cornerRadius = dp(22).toFloat()
             setColor(when {
-                focus -> 0xffDE9FFF.toInt()
-                label.tag == "profile" -> 0xff743785.toInt()
-                selected -> 0x4dDE9FFF
+                focus -> 0xff2FBF8F.toInt()
+                label.tag == "profile" -> 0xff1F8F6C.toInt()
+                selected -> 0x332FBF8F
                 else -> Color.TRANSPARENT
             })
         }
         label.setTextColor(when {
-            focus -> 0xff180C22.toInt()
+            focus -> 0xff0E1424.toInt()
             selected -> Color.WHITE
-            else -> 0xffD1C3DE.toInt()
+            else -> 0xffA4A4B0.toInt()
         })
         val zoom = if (focus) 1.1f else 1f
-        label.animate().scaleX(zoom).scaleY(zoom).setDuration(180).start()
+        if (label.scaleX != zoom || label.scaleY != zoom) {
+            label.animate().cancel()
+            label.animate().scaleX(zoom).scaleY(zoom).setDuration(140).start()
+        }
     }
 
     fun selectDestination(id: Int) {
@@ -90,13 +97,14 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         removeAllViews()
         sourceLabel = null
         tabs.clear()
+        paintedStates.clear()
         gravity = Gravity.CENTER_VERTICAL
         orientation = HORIZONTAL
         setPaddingRelative(dp(24), dp(2), dp(24), dp(2))
         setBackgroundResource(R.drawable.muhit_tabs)
         addView(TextView(context).apply {
             text = android.text.SpannableString("MUHIT\nCINE").apply {
-                setSpan(android.text.style.ForegroundColorSpan(0xffDE9FFF.toInt()), 6, 10, 0)
+                setSpan(android.text.style.ForegroundColorSpan(0xff2FBF8F.toInt()), 6, 10, 0)
             }
             setTextColor(Color.WHITE)
             textSize = 12f
@@ -170,10 +178,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
             setOnClickListener { sourceAction?.invoke() }
             background = GradientDrawable().apply {
                 cornerRadius = dp(18).toFloat()
-                setColor(0x337D4C99)
-                setStroke(dp(1), 0x667D4C99)
+                setColor(0x1A2FBF8F)
+                setStroke(dp(1), 0x662FBF8F)
             }
-            setTextColor(0xffE8DDF2.toInt())
+            setTextColor(0xffF4F4F6.toInt())
         }
         sourceLabel = sourceButton
         addView(sourceButton, LayoutParams(dp(142), dp(30)))
@@ -187,7 +195,7 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
             textSize = 11f
             format12Hour = "h:mm"
             format24Hour = "HH:mm"
-            setTextColor(0xffD1C3DE.toInt())
+            setTextColor(0xffA4A4B0.toInt())
         }, LayoutParams(dp(48), dp(30)))
         tab(View.NO_ID, "Profile")
         tabs.values.first().nextFocusLeftId = tabs.values.first().id
