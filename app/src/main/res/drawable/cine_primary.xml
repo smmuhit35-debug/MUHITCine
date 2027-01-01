@@ -1,5 +1,5 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_focused="true"><shape><solid android:color="#E5B8FF"/><corners android:radius="12dp"/><stroke android:width="2dp" android:color="#FFFFFF"/></shape></item>
-    <item android:state_pressed="true"><shape><solid android:color="#DE9FFF"/><corners android:radius="12dp"/></shape></item>
-    <item><shape><solid android:color="#F5F7FA"/><corners android:radius="12dp"/></shape></item>
+    <item android:state_focused="true"><shape><solid android:color="#2FBF8F"/><corners android:radius="12dp"/><stroke android:width="2dp" android:color="#0E1424"/></shape></item>
+    <item android:state_pressed="true"><shape><solid android:color="#25A77C"/><corners android:radius="12dp"/></shape></item>
+    <item><shape><solid android:color="#F4F4F6"/><corners android:radius="12dp"/></shape></item>
 </selector>
