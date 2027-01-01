@@ -123,3 +123,7 @@ Even if you can't contribute to the code or documentation, we always look for th
 <a href="https://hosted.weblate.org/engage/cloudstream/">
   <img src="https://hosted.weblate.org/widgets/cloudstream/-/app/multi-auto.svg" alt="Translation status" />
 </a>
+
+
+<!-- MUHITCINE-HOME-REFERENCE -->
+The phone home screen uses the MUHITCine cinematic reference layout: a tall featured hero, centered serif title and genre line, rounded poster cards, and cinematic shelf headings. TV remains on its separate Android TV layout.
