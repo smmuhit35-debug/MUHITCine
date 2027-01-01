@@ -1,7 +1,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><solid android:color="#0D0914"/></shape></item>
-    <item><shape><gradient android:type="radial" android:centerX="0.08" android:centerY="0.02"
-        android:gradientRadius="440dp" android:startColor="#C644205D" android:endColor="#00312041"/></shape></item>
-    <item><shape><gradient android:type="radial" android:centerX="1" android:centerY="0.57"
-        android:gradientRadius="360dp" android:startColor="#804E0E26" android:endColor="#004B1026"/></shape></item>
+    <item><shape><solid android:color="#0A1020"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.08" android:centerY="0.12" android:gradientRadius="520dp" android:startColor="#FF159EAF" android:endColor="#00159EAF"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.96" android:centerY="0.20" android:gradientRadius="480dp" android:startColor="#FFB45A35" android:endColor="#00B45A35"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.34" android:centerY="1.0" android:gradientRadius="520dp" android:startColor="#FF4948D8" android:endColor="#004948D8"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="1.0" android:centerY="0.96" android:gradientRadius="500dp" android:startColor="#FFB52E80" android:endColor="#00B52E80"/></shape></item>
 </layer-list>
