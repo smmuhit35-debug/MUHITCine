@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@null"
+    android:background="@drawable/muhit_cinematic_backdrop"
+    android:padding="18dp"
     android:orientation="vertical">
 
     <LinearLayout
@@ -19,6 +20,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="50"
+            android:layout_marginEnd="9dp"
+            android:padding="10dp"
+            android:background="@drawable/cine_pane"
             android:orientation="vertical">
 
             <LinearLayout
@@ -65,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_rowWeight="1"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@android:color/transparent"
                 android:listSelector="@drawable/outline_drawable_forced"
                 android:nextFocusRight="@id/sort_subtitles"
                 android:nextFocusUp="@id/profiles_click_settings"
@@ -80,6 +84,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="50"
+            android:layout_marginStart="9dp"
+            android:padding="10dp"
+            android:background="@drawable/cine_pane"
             android:orientation="vertical">
 
             <!--   android:id="@+id/subs_settings"                 android:foreground="?android:attr/selectableItemBackgroundBorderless"
