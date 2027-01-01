@@ -412,7 +412,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 var currentApiName = selectedApiName
 
                 var currentValidApis: MutableList<MainAPI> = mutableListOf()
-                val preSelectedTypes = DataStoreHelper.homePreference.toMutableList()
 
                 binding.cancelBtt.setOnClickListener {
                     dialog.dismissSafe()
@@ -486,23 +485,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 }
 
                 fun updateList() {
-                    DataStoreHelper.homePreference = preSelectedTypes
                     val pinnedp = DataStoreHelper.pinnedProviders.toList()
                     pinnedphashset = pinnedp.toHashSet()
                     arrayAdapter.clear()
+                    // Show every main-page source here; category chips are intentionally omitted.
                     val sortedApis = validAPIs
-                        .filter {
-                            val isPinned = pinnedphashset.contains(it.name)
-
-                            // Hide pinned NSFW when NSFW not selected. NSFW is distracting when not chosen.
-                            if (isPinned && !preSelectedTypes.contains(TvType.NSFW)) {
-                                if (it.supportedTypes.all { type -> type == TvType.NSFW }) return@filter false
-                            }
-
-                            it.hasMainPage && (isPinned || it.supportedTypes.any(
-                                preSelectedTypes::contains
-                            ))
-                        }
+                        .filter { it.hasMainPage }
                         .sortedBy { it.name.lowercase() }
 
                     val sortedApiMap = LinkedHashMap<String, MainAPI>().apply {
@@ -547,15 +535,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     true
                 }
 
-                bindChips(
-                    binding.tvtypesChipsScroll.tvtypesChips,
-                    preSelectedTypes,
-                    validAPIs.flatMap { it.supportedTypes }.distinct()
-                ) { list ->
-                    preSelectedTypes.clear()
-                    preSelectedTypes.addAll(list)
-                    updateList()
-                }
                 updateList()
             }
         }
