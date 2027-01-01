@@ -698,10 +698,6 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val menu = binding?.cineTvBar
         if (menu != null && menu.isShown) {
             if (menu.hasFocus()) return super.dispatchKeyEvent(event)
-            if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_UP) {
-                // TV users can always return from poster grids and long lists to the top navigation.
-                if (menu.focusActive()) return true
-            }
             if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
                 // Legacy content rows still target the hidden navigation rail at the left edge.
                 when (currentFocus?.nextFocusLeftId) {
