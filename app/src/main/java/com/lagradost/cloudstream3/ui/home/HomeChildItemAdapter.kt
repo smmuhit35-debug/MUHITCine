@@ -131,8 +131,9 @@ open class HomeChildItemAdapter(
         if (!isLayout(TV or EMULATOR)) {
             // Keep poster zoom while using portrait artwork.
             val size = minPosterSize.takeIf { it > 0 } ?: 114.toPx
-            setWidth = size * 126 / 114
-            setHeight = size * 189 / 114
+            // Compact portrait shelf cards follow the MUHITCine phone reference proportions.
+            setWidth = size * 100 / 114
+            setHeight = size * 162 / 114
             return
         }
         val zoom = minPosterSize.takeIf { it > 0 } ?: 114.toPx
