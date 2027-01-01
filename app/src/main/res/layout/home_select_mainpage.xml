@@ -26,6 +26,8 @@
         android:textColorHint="@color/cine_muted"
         android:textSize="14sp" />
 
+    <include layout="@layout/tvtypes_chips_scroll" android:id="@+id/tvtypes_chips_scroll" />
+
     <ListView
         android:id="@+id/listview1"
         android:layout_width="match_parent"
