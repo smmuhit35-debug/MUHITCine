@@ -399,6 +399,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 null,
                 false
             )
+            // Home source picker shows every provider; category filters are not needed here.
+            binding.tvtypesChipsScroll.root.visibility = View.GONE
 
             builder.setContentView(binding.root)
             builder.show()
