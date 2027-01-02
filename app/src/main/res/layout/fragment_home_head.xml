@@ -32,12 +32,12 @@
 
         <FrameLayout
         android:layout_width="match_parent"
-        android:layout_marginTop="6dp"
-        android:layout_height="406dp"
+        android:layout_marginTop="0dp"
+        android:layout_height="520dp"
 
-        android:layout_marginBottom="6dp"
-        android:background="@drawable/muhit_hero"
-        android:clipToOutline="true"
+        android:layout_marginBottom="0dp"
+        android:background="@android:color/transparent"
+        android:clipToOutline="false"
         android:layout_gravity="center">
 
         <androidx.viewpager2.widget.ViewPager2
