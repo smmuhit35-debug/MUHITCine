@@ -1,0 +1,5 @@
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="48dp" android:padding="12dp" android:textColor="@color/cine_ink"
+    android:textSize="15sp" android:gravity="center_vertical" android:checkMark="@drawable/cine_tick"
+    android:background="@drawable/cine_option"/>

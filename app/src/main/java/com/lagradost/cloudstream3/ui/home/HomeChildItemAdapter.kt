@@ -128,24 +128,24 @@ open class HomeChildItemAdapter(
         }
 
     private fun updateCachedPosterSize() {
-        setWidth = if (!isHorizontal) {
-            minPosterSize
-        } else {
-            maxPosterSize
+        if (!isLayout(TV or EMULATOR)) {
+            // Keep poster zoom while using portrait artwork.
+            val size = minPosterSize.takeIf { it > 0 } ?: 114.toPx
+            setWidth = size * 126 / 114
+            setHeight = size * 189 / 114
+            return
         }
-        setHeight = if (!isHorizontal) {
-            maxPosterSize
-        } else {
-            minPosterSize
-        }
-    }
-
-    init {
-        updateCachedPosterSize()
+        val zoom = minPosterSize.takeIf { it > 0 } ?: 114.toPx
+        setWidth = zoom * 138 / 114
+        setHeight = zoom * 207 / 114
     }
 
     protected var setWidth = 0
     protected var setHeight = 0
+
+    init {
+        updateCachedPosterSize()
+    }
 
     override fun onCreateContent(parent: ViewGroup): ViewHolderState<Boolean> {
         val expanded = parent.context.isBottomLayout()
@@ -155,6 +155,18 @@ open class HomeChildItemAdapter(
             parent,
             false
         ) else HomeResultGridBinding.inflate(inflater, parent, false)
+        if (isLayout(TV or EMULATOR)) {
+            binding.root.foreground = androidx.core.content.ContextCompat.getDrawable(
+                parent.context, R.drawable.muhit_tv_focus
+            )
+            binding.root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(
+                parent.context, R.animator.muhit_tv_scale
+            )
+        } else {
+            binding.root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(
+                parent.context, R.animator.muhit_card_press
+            )
+        }
         return HomeScrollViewHolderState(binding)
     }
 

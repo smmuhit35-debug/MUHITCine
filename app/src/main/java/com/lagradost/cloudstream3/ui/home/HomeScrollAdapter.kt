@@ -10,7 +10,6 @@ import com.lagradost.cloudstream3.databinding.HomeScrollViewTvBinding
 import com.lagradost.cloudstream3.ui.BaseDiffCallback
 import com.lagradost.cloudstream3.ui.NoStateAdapter
 import com.lagradost.cloudstream3.ui.ViewHolderState
-import com.lagradost.cloudstream3.ui.result.ResultFragment.bindLogo
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.TV
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
@@ -62,16 +61,13 @@ class HomeScrollAdapter(
                 binding.homeScrollPreviewTags.apply {
                     text = item.tags?.joinToString(" • ") ?: ""
                     isGone = item.tags.isNullOrEmpty()
-                    maxLines = 2
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
                 }
                 binding.homeScrollPreviewTitle.text = item.name.html()
 
-                bindLogo(
-                    url = item.logoUrl,
-                    headers = item.posterHeaders,
-                    titleView = binding.homeScrollPreviewTitle,
-                    logoView = binding.homePreviewLogo
-                )
+                binding.homePreviewLogo.isGone = true
+                binding.homeScrollPreviewTitle.isGone = false
             }
 
             is HomeScrollViewTvBinding -> {

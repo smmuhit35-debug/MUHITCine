@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import com.lagradost.cloudstream3.ui.showCineSeasons
 import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.ViewModelProvider
@@ -275,37 +276,28 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
 
         // result_trailer_loading?.isVisible = isSuccess
-        val turnVis = !isSuccess && !isFullScreenPlayer
         resultBinding?.apply {
-            // If we load a trailer, then cancel the big logo and only show the small title
-            if (isSuccess) {
-                // This is still a bit of a race condition, but it should work if we have the
-                // trailers observe after the page observe!
-                bindLogo(
-                    url = null,
-                    headers = null,
-                    logoView = backgroundPosterWatermarkBadge,
-                    titleView = resultTitle
-                )
+            val keepOpen = isSuccess && cineTrailerToggle.isSelected
+            cineTrailerToggle.isVisible = isSuccess
+            if (isSuccess) cinePrimaryActions.isVisible = true
+            cineTrailerToggle.isSelected = keepOpen
+            resultPosterBackgroundHolder.isVisible = !keepOpen
+            resultSmallscreenHolder.isVisible = keepOpen && !isFullScreenPlayer
+            resultSmallscreenHolder.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+            binding?.resultFullscreenHolder?.isVisible = isFullScreenPlayer
+            cineTrailerToggle.setOnClickListener { button ->
+                val open = !button.isSelected
+                button.isSelected = open
+                resultPosterBackgroundHolder.isVisible = !open
+                resultSmallscreenHolder.isVisible = open
+                cineTrailerToggle.text = (if (open) "×   " else "▶   ") + root.context.getString(R.string.trailer)
+                if (open) {
+                    resultScroll.smoothScrollTo(0, 0)
+                    val intro = playerBinding?.playerIntroPlay
+                    if (intro?.isVisible == true) intro.performClick()
+                    else player.handleEvent(CSPlayerEvent.Play)
+                } else player.handleEvent(CSPlayerEvent.Pause)
             }
-            resultSmallscreenHolder.isVisible = turnVis
-            resultPosterBackgroundHolder.apply {
-                val fadeIn: Animation = AlphaAnimation(alpha, if (turnVis) 1.0f else 0.0f).apply {
-                    interpolator = DecelerateInterpolator()
-                    duration = 200
-                    fillAfter = true
-                }
-                clearAnimation()
-                startAnimation(fadeIn)
-            }
-
-            // We don't want the trailer to be focusable if it's not visible
-            resultSmallscreenHolder.descendantFocusability = if (isSuccess) {
-                ViewGroup.FOCUS_AFTER_DESCENDANTS
-            } else {
-                ViewGroup.FOCUS_BLOCK_DESCENDANTS
-            }
-            binding?.resultFullscreenHolder?.isVisible = !isSuccess && isFullScreenPlayer
         }
         //player_view?.apply {
         //alpha = 0.0f
@@ -435,6 +427,12 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         updateUIEvent += ::updateUI
 
         resultBinding = binding.fragmentResult
+        binding.fragmentResult.muhitMyList.setOnClickListener { binding.resultBookmarkFab.performClick() }
+        binding.root.apply {
+            translationY = resources.displayMetrics.heightPixels.toFloat()
+            animate().translationY(0f).setDuration(600)
+                .setInterpolator(android.view.animation.OvershootInterpolator(0.85f)).start()
+        }
         recommendationBinding = binding.resultRecommendations
         syncBinding = binding.resultSync
 
@@ -729,7 +727,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
             resultBinding?.apply {
                 if (resume == null) {
                     resultResumeParent.isVisible = false
-                    resultPlayParent.isVisible = true
+                    resultPlayParent.isVisible = resultPlayMovie.isVisible
                     resultResumeProgressHolder.isVisible = false
                     return@observeNullable
                 }
@@ -870,6 +868,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         observeNullable(viewModel.movie) { data ->
             resultBinding?.apply {
                 resultPlayMovie.isVisible = data is Resource.Success
+                resultPlayParent.isVisible = data is Resource.Success && !resultResumeProgressHolder.isVisible
+                muhitMyList.isVisible = data is Resource.Success
+                if (data is Resource.Success) binding.resultBookmarkFab.isVisible = false
                 downloadButton.isVisible =
                     data is Resource.Success && viewModel.currentRepo?.api?.hasDownloadSupport == true
 
@@ -956,8 +957,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                             )
                         }
                     }
+                    cineBackdrop.loadImage(d.posterBackgroundImage ?: d.posterImage, headers = d.posterHeaders)
                     resultPosterBackground.loadImage(
-                        d.posterBackgroundImage,
+                        d.posterImage ?: d.posterBackgroundImage,
                         headers = d.posterHeaders
                     ) {
                         error {
@@ -969,7 +971,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     }
 
                     bindLogo(
-                        url = d.logoUrl,
+                        url = null,
                         headers = d.posterHeaders,
                         titleView = resultTitle,
                         logoView = backgroundPosterWatermarkBadge
@@ -982,7 +984,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                             isExpanded = !isExpanded
                             maxLines = if (isExpanded) {
                                 Integer.MAX_VALUE
-                            } else 10
+                            } else 4
                         }
                     }
 
@@ -990,6 +992,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
                     resultComingSoon.isVisible = d.comingSoon
                     resultDataHolder.isGone = d.comingSoon
+                    cinePrimaryActions.isGone = d.comingSoon && currentTrailers.isEmpty()
 
                     val prefs =
                         androidx.preference.PreferenceManager.getDefaultSharedPreferences(root.context)
@@ -1052,7 +1055,12 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     resultErrorText.text = storedData.url.plus("\n") + data.errorString
                 }
 
-                binding.resultBookmarkFab.isVisible = data is Resource.Success
+                binding.resultBookmarkFab.isVisible = data is Resource.Success && !resultPlayMovie.isShown
+                resultPlayMovie.post {
+                    if (this@ResultFragmentPhone.binding === binding) {
+                        binding.resultBookmarkFab.isVisible = data is Resource.Success && !resultPlayMovie.isShown
+                    }
+                }
                 resultFinishLoading.isVisible = data is Resource.Success
 
                 resultLoading.isVisible = data is Resource.Loading
@@ -1267,6 +1275,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         observe(viewModel.watchStatus) { watchType ->
             binding.resultBookmarkFab.apply {
                 setText(watchType.stringRes)
+                binding.fragmentResult.muhitMyList.setText(
+                    if (watchType == WatchType.NONE) R.string.muhit_my_list else watchType.stringRes
+                )
                 if (watchType == WatchType.NONE) {
                     context?.colorFromAttribute(R.attr.white)
                 } else {
@@ -1326,12 +1337,25 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
             }
         }
 
+        fun renderSeasonStrip() {
+            val ui = resultBinding ?: return
+            val names = viewModel.seasonSelections.value.orEmpty().mapNotNull { (label, key) ->
+                label?.asStringNull(ui.root.context)?.let { it to key }
+            }
+            ui.cineDetailSeasonsScroll.isVisible = names.size > 1
+            ui.resultSeasonButton.isVisible = names.size <= 1 && !selectSeason.isNullOrBlank()
+            if (names.size > 1) {
+                val key = names.firstOrNull { it.first == selectSeason }?.second
+                ui.cineDetailSeasons.showCineSeasons(names, key) { viewModel.changeSeason(it) }
+            }
+        }
         observeNullable(viewModel.selectedSeason) { text ->
             resultBinding?.apply {
                 resultSeasonButton.setText(text)
 
                 selectSeason =
                     text?.asStringNull(resultSeasonButton.context)
+                renderSeasonStrip()
                 // If the season button is visible the result season button will be next focus down
                 if (resultSeasonButton.isVisible && resultResumeParent.isVisible) {
                     setFocusUpAndDown(resultResumeSeriesButton, resultSeasonButton)
@@ -1400,6 +1424,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         }
 
         observe(viewModel.seasonSelections) { seasonList ->
+            renderSeasonStrip()
             resultBinding?.resultSeasonButton?.setOnClickListener { view ->
 
                 view?.context?.let { ctx ->

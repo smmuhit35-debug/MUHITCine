@@ -50,15 +50,15 @@
         <!--<item name="preferenceTheme">@style/PreferencesTheme</item>-->
 
         <!-- DEF STYLE -->
-        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimary">@color/cine_wine</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="textColor">@color/textColor</item>
+        <item name="colorAccent">@color/cine_accent</item>
+        <item name="textColor">@color/cine_ink</item>
         <item name="colorOnPrimary">@color/whiteText</item>
-        <item name="grayTextColor">@color/grayTextColor</item>
-        <item name="primaryGrayBackground">@color/primaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/primaryBlackBackground</item>
-        <item name="iconGrayBackground">@color/iconGrayBackground</item>
+        <item name="grayTextColor">@color/cine_muted</item>
+        <item name="primaryGrayBackground">@color/cine_surface</item>
+        <item name="primaryBlackBackground">@color/cine_base</item>
+        <item name="iconGrayBackground">@color/cine_base</item>
         <item name="boxItemBackground">@color/boxItemBackground</item>
         <item name="iconColor">@color/iconColor</item>
         <item name="white">@color/white</item>
@@ -490,8 +490,8 @@
         <item name="behavior_skipCollapsed">true</item>
         <item name="shapeAppearance">@null</item>
         <item name="shapeAppearanceOverlay">@null</item>
-        <item name="backgroundTint">?attr/primaryBlackBackground</item>
-        <item name="android:background">@drawable/rounded_dialog</item>
+        <item name="backgroundTint">@color/cine_surface</item>
+        <item name="android:background">@drawable/cine_popup</item>
         <item name="behavior_peekHeight">512dp</item>
     </style>
 
@@ -541,6 +541,9 @@
 
     <style name="AppMaterialButtonStyle" parent="Widget.MaterialComponents.Button">
         <item name="android:fontFamily">@font/google_sans</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="Theme.Widget.Tabs" parent="Widget.MaterialComponents.TabLayout.Colored">
@@ -650,12 +653,16 @@
 
     <style name="SettingsItem">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
         <item name="android:selectAllOnFocus">true</item>
-        <item name="android:background">?attr/focusBackground</item>
+        <item name="android:background">@drawable/cine_action</item>
         <item name="android:textColor">?attr/textColor</item>
         <item name="android:textAppearance">?android:attr/textAppearanceListItemSmall</item>
         <item name="drawableEndCompat">@drawable/ic_baseline_keyboard_arrow_right_24</item>
@@ -702,7 +709,7 @@
         <item name="android:textAllCaps">false</item>
         <item name="iconGravity">textStart</item>
         <item name="iconSize">20dp</item>
-        <item name="cornerRadius">@dimen/rounded_button_radius</item>
+        <item name="cornerRadius">14dp</item>
         <item name="android:textSize">15sp</item>
 
         <item name="android:insetTop">0dp</item>
@@ -713,7 +720,7 @@
 
     <style name="WhiteButton" parent="NiceButton">
         <item name="strokeColor">?attr/iconGrayBackground</item>
-        <item name="backgroundTint">?attr/textColor</item>
+        <item name="backgroundTint">@color/cine_accent</item>
         <item name="iconTint">?attr/iconGrayBackground</item>
         <item name="android:textColor">?attr/iconGrayBackground</item>
         <item name="rippleColor">?attr/primaryBlackBackground</item>
@@ -776,8 +783,8 @@
     </style>
 
     <style name="BlackButton" parent="NiceButton">
-        <item name="strokeColor">?attr/textColor</item>
-        <item name="backgroundTint">?attr/iconGrayBackground</item>
+        <item name="strokeColor">#59F2D6FF</item>
+        <item name="backgroundTint">@color/cine_surface</item>
         <item name="iconTint">?attr/textColor</item>
         <item name="android:textColor">?attr/textColor</item>
         <item name="rippleColor">@color/black_button_ripple</item>

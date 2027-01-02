@@ -4,25 +4,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/library_root"
-    android:background="?attr/primaryGrayBackground"
+    android:background="@drawable/muhit_sky"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/empty_list_textview"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_margin="30dp"
-        android:gravity="center"
-        android:visibility="gone"
-        tools:visibility="visible" />
+
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/primaryGrayBackground">
+        android:background="@android:color/transparent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -59,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:layout_margin="10dp"
-                android:background="@drawable/search_background"
+                android:background="@drawable/muhit_field"
                 android:visibility="visible"
                 app:layout_scrollFlags="scroll|enterAlways">
 
@@ -104,13 +96,33 @@
             </FrameLayout>
         </LinearLayout>
 
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/library_tab_layout"
+        style="@style/Theme.Widget.Tabs"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom"
+        android:background="@android:color/transparent"
+        android:focusable="true"
+        android:paddingHorizontal="5dp"
+        app:layout_scrollFlags="noScroll"
+        app:tabGravity="center"
+        app:tabIndicator="@drawable/indicator_background"
+        app:tabIndicatorColor="@color/cine_accent"
+        app:tabIndicatorGravity="center"
+        app:tabIndicatorHeight="36dp"
+        app:tabMode="scrollable"
+        app:tabRippleColor="?attr/textColor"
+        app:tabSelectedTextColor="#100B18"
+        app:tabTextAppearance="@style/TabNoCaps"
+        app:tabTextColor="?attr/textColor" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:animateLayoutChanges="true"
-        android:background="?attr/primaryBlackBackground"
+        android:background="@android:color/transparent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.viewpager2.widget.ViewPager2
@@ -118,14 +130,14 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingBottom="40dp"
+            android:paddingBottom="0dp"
             tools:listitem="@layout/library_viewpager_page" />
 
         <LinearLayout
             android:id="@+id/library_loading_overlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="?attr/primaryBlackBackground"
+            android:background="@android:color/transparent"
             android:visibility="gone"
             tools:visibility="visible">
 
@@ -188,25 +200,21 @@
             tools:ignore="ContentDescription" />
     </FrameLayout>
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/library_tab_layout"
-        style="@style/Theme.Widget.Tabs"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_gravity="bottom"
-        android:background="?attr/primaryGrayBackground"
-        android:focusable="true"
-        android:paddingHorizontal="5dp"
-        app:layout_scrollFlags="noScroll"
-        app:tabGravity="center"
-        app:tabIndicator="@drawable/indicator_background"
-        app:tabIndicatorColor="?attr/white"
-        app:tabIndicatorGravity="center"
-        app:tabIndicatorHeight="30dp"
-        app:tabMode="scrollable"
-        app:tabRippleColor="?attr/textColor"
-        app:tabSelectedTextColor="?attr/primaryBlackBackground"
-        app:tabTextAppearance="@style/TabNoCaps"
-        app:tabTextColor="?attr/textColor" />
-
+    
+    <LinearLayout android:id="@+id/cine_library_notice" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="center"
+        android:layout_marginStart="18dp" android:layout_marginEnd="18dp"
+        android:orientation="vertical" android:gravity="center" android:visibility="gone"
+        android:background="@drawable/cine_pane" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/cine_library_empty" android:textSize="19sp" android:textStyle="bold"
+            android:textColor="@color/cine_ink"/>
+        <TextView android:id="@+id/empty_list_textview" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center"
+            android:textColor="@color/cine_muted"/>
+        <TextView android:id="@+id/cine_browse" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:layout_marginTop="16dp" android:paddingStart="20dp" android:paddingEnd="20dp"
+            android:gravity="center" android:text="@string/cine_browse" android:focusable="true"
+            android:textStyle="bold" android:textColor="@color/cine_base" android:background="@drawable/cine_cta"/>
+    </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

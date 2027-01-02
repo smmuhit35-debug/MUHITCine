@@ -6,7 +6,7 @@
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/primaryBlackBackground"
+    android:background="@drawable/muhit_sky"
     android:clickable="true"
     android:focusable="true">
 
@@ -136,7 +136,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@android:color/transparent"
                 android:orientation="vertical">
 
                 <!--
@@ -162,7 +162,7 @@
                         <androidx.cardview.widget.CardView
                             android:layout_width="match_parent"
                             android:layout_height="150dp"
-                            android:background="@color/grayShimmer"
+                            android:background="@drawable/cine_skeleton"
                             android:foreground="@drawable/outline_drawable"
                             app:cardCornerRadius="@dimen/loading_radius" />
                     </LinearLayout>
@@ -172,7 +172,7 @@
 
                 <!--
                 <FrameLayout
-                        android:background="?attr/primaryGrayBackground"
+                        android:background="@drawable/muhit_tabs"
                         android:paddingStart="@dimen/result_padding"
                         android:paddingEnd="@dimen/result_padding"
                         android:layout_width="match_parent"
@@ -269,22 +269,39 @@
                 <FrameLayout
                     android:id="@+id/result_top_holder"
                     android:layout_width="match_parent"
-                    android:layout_height="200dp">
+                    android:layout_height="300dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="6dp">
 
-                    <FrameLayout
-                        android:id="@+id/result_smallscreen_holder"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:descendantFocusability="blocksDescendants">
-
-                        <include
-                            android:id="@+id/fragment_trailer"
-                            layout="@layout/fragment_trailer" />
-                    </FrameLayout>
+                    <ImageView
+                        android:id="@+id/cine_backdrop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.15"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop" />
+                    <View android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:background="@drawable/cine_movie_fade" />
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:paddingHorizontal="16dp">
+                        <FrameLayout android:id="@+id/result_smallscreen_holder"
+                            android:layout_width="0dp" android:layout_height="0dp"
+                            app:layout_constraintDimensionRatio="16:9"
+                            app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+                            android:clipToOutline="true" android:background="@drawable/muhit_hero"
+                            android:visibility="gone" android:descendantFocusability="blocksDescendants">
+                            <include android:id="@+id/fragment_trailer" layout="@layout/fragment_trailer" />
+                        </FrameLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <FrameLayout
                         android:id="@+id/result_poster_background_holder"
-                        android:layout_width="match_parent"
+                        android:layout_width="200dp"
+                        android:layout_gravity="center"
+                        android:clipToOutline="true"
+                        android:background="@drawable/muhit_hero"
                         android:layout_height="match_parent">
 
                         <ImageView
@@ -364,7 +381,7 @@
                                 android:layout_marginBottom="5dp"
                                 android:maxLines="2"
                                 android:textColor="?attr/textColor"
-                                android:textSize="20sp"
+                                android:textSize="28sp"
                                 android:textStyle="bold"
                                 tools:text="The Perfect Run The Perfect Run" />
 
@@ -411,174 +428,22 @@
                                     tools:text="121min" />
                             </com.lagradost.cloudstream3.widget.FlowLayout>
 
-                            <!--
-                            This has half margin and half padding to make TV focus on description look better.
-                            The focus outline now settles between the poster and text.
-                            -->
-                            <FrameLayout
+                            <LinearLayout
+                                android:id="@+id/cine_primary_actions"
+                                android:background="@android:color/transparent"
+                                android:paddingHorizontal="9dp"
+                                android:paddingVertical="4dp"
+                                android:elevation="3dp"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent">
-
-                                <TextView
-                                    android:id="@+id/result_description"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:ellipsize="end"
-                                    android:foreground="@drawable/outline_drawable"
-                                    android:maxLines="10"
-                                    android:nextFocusUp="@id/result_back"
-                                    android:nextFocusDown="@id/result_bookmark_Button"
-                                    android:paddingTop="5dp"
-                                    android:textColor="?attr/textColor"
-                                    android:textSize="15sp"
-                                    tools:text="Ryan Quicksave Romano is an eccentric adventurer with a strange power: he can create a save-point in time and redo his life whenever he dies. Arriving in New Rome, the glitzy capital of sin of a rebuilding Europe, he finds the city torn between mega-corporations, sponsored heroes, superpowered criminals, and true monsters. It's a time of chaos, where potions can grant the power to rule the world and dangers lurk everywhere. " />
-
-                                <ImageView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="30dp"
-                                    android:layout_gravity="bottom"
-                                    android:src="@drawable/background_shadow"
-                                    android:visibility="gone"
-                                    tools:ignore="ContentDescription" />
-                            </FrameLayout>
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!--
-                                        <com.google.android.material.button.MaterialButton
-                                                android:id="@+id/result_bookmark_button"
-                                                style="@style/BlackButton"
-                                                android:layout_width="wrap_content"
-                                                android:layout_gravity="center_vertical"
-                                                android:layout_marginStart="0dp"
-                                                android:layout_marginTop="0dp"
-
-                                                android:layout_marginBottom="10dp"
-                                                android:backgroundTint="?attr/primaryBlackBackground"
-
-                                                android:minWidth="100dp"
-                                                android:nextFocusLeft="@id/result_back"
-                                                android:nextFocusRight="@id/result_search"
-                                                android:nextFocusUp="@id/result_description"
-
-                                                android:nextFocusDown="@id/result_cast_items"
-                                                android:paddingTop="0dp"
-                                                app:cornerRadius="4dp"
-                                                app:icon="@drawable/ic_baseline_bookmark_24"
-                                                tools:text="Bookmark"
-                                                tools:visibility="visible" />
-                    -->
-
-                    <TextView
-                        android:id="@+id/result_cast_text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="5dp"
-                        android:ellipsize="end"
-                        android:maxLines="2"
-                        android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
-                        tools:text="Cast: Joe Ligma" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/result_cast_items"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-
-                        android:descendantFocusability="afterDescendants"
-                        android:fadingEdge="horizontal"
-                        android:focusable="false"
-                        android:focusableInTouchMode="false"
-                        android:nextFocusUp="@id/result_bookmark_Button"
-                        android:nextFocusDown="@id/result_play_movie"
-                        android:orientation="horizontal"
-                        android:paddingTop="5dp"
-                        android:requiresFadingEdge="horizontal"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                        tools:itemCount="2"
-                        tools:listitem="@layout/cast_item"
-                        tools:visibility="visible" />
-
-                    <TextView
-                        android:id="@+id/result_vpn"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
-                        tools:text="@string/vpn_torrent" />
-
-                    <TextView
-                        android:id="@+id/result_info"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="5dp"
-                        android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
-                        tools:text="@string/provider_info_meta" />
-
-                    <TextView
-                        android:id="@+id/result_no_episodes"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="5dp"
-                        android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
-                        tools:text="@string/no_episodes_found" />
-
-                    <TextView
-                        android:id="@+id/result_tag_holder"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:layout_marginBottom="10dp"
-                        android:text="@string/result_tags"
-                        android:textColor="?attr/textColor"
-                        android:textSize="17sp"
-                        android:textStyle="normal"
-                        android:visibility="gone" />
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/result_tag"
-                        style="@style/ChipParent"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                    <!--<com.lagradost.cloudstream3.widget.FlowLayout
-                            android:id="@+id/result_tag"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />-->
-
-                    <TextView
-                        android:id="@+id/result_coming_soon"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:paddingTop="20dp"
-                        android:paddingBottom="20dp"
-                        android:text="@string/coming_soon"
-                        android:textColor="?attr/textColor"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:visibility="gone" />
-
-                    <LinearLayout
-                        android:id="@+id/result_data_holder"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/result_add_sync"
-                            style="@style/WhiteButton"
-                            android:layout_width="match_parent"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginStart="0dp"
-
-                            android:layout_marginBottom="10dp"
-                            android:text="@string/add_sync"
-                            android:visibility="gone"
-                            app:icon="@drawable/ic_baseline_add_24" />
-
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="vertical">
+                                <TextView android:id="@+id/cine_trailer_toggle"
+                                    android:layout_width="match_parent" android:layout_height="46dp"
+                                    android:layout_marginTop="5dp" android:layout_marginBottom="5dp" android:gravity="center"
+                                    android:background="@drawable/cine_action"
+                                    android:text="@string/trailer" android:textSize="14sp" android:textStyle="bold"
+                                    android:textColor="@color/cine_ink" android:focusable="true" android:visibility="gone"/>
                         <FrameLayout
                             android:id="@+id/result_resume_progress_holder"
                             android:layout_width="match_parent"
@@ -675,7 +540,7 @@
                                 style="@style/WhiteButton"
                                 android:layout_width="match_parent"
                                 android:layout_gravity="center_vertical"
-                                android:layout_marginVertical="5dp"
+                                android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
                                 android:layout_marginStart="0dp"
                                 android:layout_marginEnd="0dp"
                                 android:ellipsize="end"
@@ -688,23 +553,25 @@
                                 tools:visibility="visible" />
                         </LinearLayout>
 
-                        <LinearLayout
-                            android:id="@+id/result_movie_parent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            tools:visibility="visible">
-
                             <LinearLayout
                                 android:id="@+id/result_play_parent"
+                                android:visibility="gone"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginVertical="5dp">
+                                android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/result_play_movie"
+                                    android:maxLines="1" android:ellipsize="end"
                                     style="@style/WhiteButton"
-                                    android:layout_width="match_parent"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.5"
+                                    android:layout_height="56dp"
+                                    android:textAllCaps="false"
+                                    android:textColor="#111111"
+                                    app:iconTint="#111111"
+                                    app:backgroundTint="@color/cine_accent"
+                                    app:cornerRadius="25dp"
                                     android:layout_gravity="center_vertical"
                                     android:layout_marginStart="0dp"
                                     android:layout_marginEnd="0dp"
@@ -717,7 +584,171 @@
                                     <requestFocus />
 
                                 </com.google.android.material.button.MaterialButton>
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/muhit_my_list"
+                                    style="@style/WhiteButton"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:layout_height="56dp"
+                                    android:layout_marginStart="8dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:text="@string/muhit_my_list"
+                                    android:textColor="#F4F4F6"
+                                    android:textAllCaps="false"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    app:backgroundTint="#83101E38"
+                                    app:strokeWidth="1dp" app:strokeColor="#55FFFFFF"
+                                    app:cornerRadius="25dp" />
                             </LinearLayout>
+                            </LinearLayout>
+                            <!--
+                            This has half margin and half padding to make TV focus on description look better.
+                            The focus outline now settles between the poster and text.
+                            -->
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:id="@+id/result_description"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:foreground="@drawable/outline_drawable"
+                                    android:maxLines="4"
+                                    android:nextFocusUp="@id/result_back"
+                                    android:nextFocusDown="@id/result_bookmark_Button"
+                                    android:paddingTop="5dp"
+                                    android:textColor="#D6D6DE"
+                                    android:textSize="14sp"
+                                    android:lineSpacingMultiplier="1.22"
+                                    tools:text="Ryan Quicksave Romano is an eccentric adventurer with a strange power: he can create a save-point in time and redo his life whenever he dies. Arriving in New Rome, the glitzy capital of sin of a rebuilding Europe, he finds the city torn between mega-corporations, sponsored heroes, superpowered criminals, and true monsters. It's a time of chaos, where potions can grant the power to rule the world and dangers lurk everywhere. " />
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="bottom"
+                                    android:src="@drawable/background_shadow"
+                                    android:visibility="gone"
+                                    tools:ignore="ContentDescription" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!--
+                                        <com.google.android.material.button.MaterialButton
+                                                android:id="@+id/result_bookmark_button"
+                                                style="@style/BlackButton"
+                                                android:layout_width="wrap_content"
+                                                android:layout_gravity="center_vertical"
+                                                android:layout_marginStart="0dp"
+                                                android:layout_marginTop="0dp"
+
+                                                android:layout_marginBottom="10dp"
+                                                android:backgroundTint="#900C1733"
+
+                                                android:minWidth="100dp"
+                                                android:nextFocusLeft="@id/result_back"
+                                                android:nextFocusRight="@id/result_search"
+                                                android:nextFocusUp="@id/result_description"
+
+                                                android:nextFocusDown="@id/result_cast_items"
+                                                android:paddingTop="0dp"
+                                                app:cornerRadius="4dp"
+                                                app:icon="@drawable/ic_baseline_bookmark_24"
+                                                tools:text="Bookmark"
+                                                tools:visibility="visible" />
+                    -->
+
+                    <TextView
+                        android:id="@+id/result_vpn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="?attr/grayTextColor"
+                        android:textSize="15sp"
+                        tools:text="@string/vpn_torrent" />
+
+                    <TextView
+                        android:id="@+id/result_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:textColor="?attr/grayTextColor"
+                        android:textSize="15sp"
+                        tools:text="@string/provider_info_meta" />
+
+                    <TextView
+                        android:id="@+id/result_no_episodes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:textColor="?attr/grayTextColor"
+                        android:textSize="15sp"
+                        tools:text="@string/no_episodes_found" />
+
+                    <TextView
+                        android:id="@+id/result_tag_holder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/result_tags"
+                        android:textColor="?attr/textColor"
+                        android:textSize="17sp"
+                        android:textStyle="normal"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/result_tag"
+                        style="@style/ChipParent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                    <!--<com.lagradost.cloudstream3.widget.FlowLayout
+                            android:id="@+id/result_tag"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />-->
+
+                    <TextView
+                        android:id="@+id/result_coming_soon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="20dp"
+                        android:text="@string/coming_soon"
+                        android:textColor="?attr/textColor"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/result_data_holder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/result_add_sync"
+                            style="@style/WhiteButton"
+                            android:layout_width="match_parent"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="0dp"
+
+                            android:layout_marginBottom="10dp"
+                            android:text="@string/add_sync"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_baseline_add_24" />
+
+                        <LinearLayout
+                            android:id="@+id/result_movie_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            tools:visibility="visible">
+
+
                             <!--<com.google.android.material.button.MaterialButton
                                     android:nextFocusUp="@id/result_play_movie"
                                     android:nextFocusDown="@id/result_season_button"
@@ -771,6 +802,19 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical">
+
+                            <HorizontalScrollView
+                android:id="@+id/cine_detail_seasons_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/cine_detail_seasons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
 
                             <com.lagradost.cloudstream3.widget.FlowLayout
                                 android:layout_width="match_parent"
@@ -957,6 +1001,45 @@
                                 tools:listitem="@layout/result_episode" />
                         </LinearLayout>
                     </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="18dp"
+                        android:text="@string/muhit_sources"
+                        android:textSize="12sp"
+                        android:textColor="#D1C3DE" />
+                    <TextView
+                        android:id="@+id/result_cast_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textColor="?attr/grayTextColor"
+                        android:textSize="15sp"
+                        tools:text="Cast: Joe Ligma" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/result_cast_items"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:descendantFocusability="afterDescendants"
+                        android:fadingEdge="horizontal"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:nextFocusUp="@id/result_bookmark_Button"
+                        android:nextFocusDown="@id/result_play_movie"
+                        android:orientation="horizontal"
+                        android:paddingTop="5dp"
+                        android:requiresFadingEdge="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="2"
+                        tools:listitem="@layout/cast_item"
+                        tools:visibility="visible" />
+
 
                 </LinearLayout>
             </LinearLayout>

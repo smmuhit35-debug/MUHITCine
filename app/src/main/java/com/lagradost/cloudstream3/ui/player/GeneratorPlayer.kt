@@ -44,8 +44,9 @@ import androidx.media3.ui.PlayerNotificationManager
 import androidx.media3.ui.PlayerNotificationManager.EXTRA_INSTANCE_ID
 import androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.core.view.doOnNextLayout
+import com.lagradost.cloudstream3.ui.showCineSeasons
+import com.lagradost.cloudstream3.ui.seasonRows
 import com.lagradost.cloudstream3.APIHolder.getApiFromNameNull
 import com.lagradost.cloudstream3.CloudStreamApp
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.setKey
@@ -75,7 +76,6 @@ import com.lagradost.cloudstream3.mvvm.safe
 import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities
 import com.lagradost.cloudstream3.subtitles.AbstractSubtitleEntities.SubtitleSearch
 import com.lagradost.cloudstream3.syncproviders.AccountManager.Companion.subtitleProviders
-import com.lagradost.cloudstream3.ui.download.DownloadButtonSetup
 import com.lagradost.cloudstream3.ui.player.CS3IPlayer.Companion.preferredAudioTrackLanguage
 import com.lagradost.cloudstream3.ui.player.CustomDecoder.Companion.updateForcedEncoding
 import com.lagradost.cloudstream3.ui.player.PlayerSubtitleHelper.Companion.toSubtitleMimeType
@@ -84,15 +84,11 @@ import com.lagradost.cloudstream3.ui.player.source_priority.ProfileSettings
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getLinkPriority
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityProfileDialog
-import com.lagradost.cloudstream3.ui.result.ACTION_CLICK_DEFAULT
-import com.lagradost.cloudstream3.ui.result.EpisodeAdapter
-import com.lagradost.cloudstream3.ui.result.FOCUS_SELF
 import com.lagradost.cloudstream3.ui.result.ResultEpisode
 import com.lagradost.cloudstream3.ui.result.ResultFragment
 import com.lagradost.cloudstream3.ui.result.ResultFragment.bindLogo
 import com.lagradost.cloudstream3.ui.result.ResultViewModel2
 import com.lagradost.cloudstream3.ui.result.SyncViewModel
-import com.lagradost.cloudstream3.ui.result.setLinearListLayout
 import com.lagradost.cloudstream3.ui.setRecycledViewPool
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
@@ -189,14 +185,7 @@ class GeneratorPlayer : FullScreenPlayer() {
     private var isNextEpisode: Boolean = false // this is used to reset the watch time
 
     private var preferredAutoSelectSubtitles: String? = null // null means do nothing, "" means none
-    private val allMeta: List<ResultEpisode>?
-        get() = viewModel.state.generatorState?.allMeta?.filterIsInstance<ResultEpisode>()
-            ?.map { episode ->
-                // Refresh all the episodes watch duration
-                getViewPos(episode.id)?.let { data ->
-                    episode.copy(position = data.position, duration = data.duration)
-                } ?: episode
-            }
+
 
     private fun setSubtitles(subtitle: SubtitleData?, userInitiated: Boolean): Boolean {
         // If subtitle is changed and user initiated -> Save the language
@@ -1027,6 +1016,38 @@ class GeneratorPlayer : FullScreenPlayer() {
                 selectSourceDialog = sourceDialog
 
                 sourceDialog.show()
+                val tracksAtOpen = player.getVideoTracks()
+                val audioOptions = tracksAtOpen.allAudioTracks
+                var pendingAudio: Int? = null
+                if (audioOptions.size > 1) {
+                    val row = binding.cineAudioChoices
+                    val density = ctx.resources.displayMetrics.density
+                    audioOptions.forEachIndexed { index, track ->
+                        val chip = android.widget.CheckedTextView(ctx).apply {
+                            text = track.language?.let { fromTagToLanguageName(it) ?: it }
+                                ?: track.label ?: (index + 1).toString()
+                            isChecked = track.id == tracksAtOpen.currentAudioTrack?.id &&
+                                track.formatIndex == tracksAtOpen.currentAudioTrack?.formatIndex
+                            isFocusable = true
+                            setBackgroundResource(R.drawable.cine_option)
+                            checkMarkDrawable = androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.cine_tick)
+                            setTextColor(android.graphics.Color.WHITE)
+                            val pad = (10 * density).toInt()
+                            setPadding(pad, 0, pad, 0)
+                            gravity = android.view.Gravity.CENTER_VERTICAL
+                            setOnClickListener {
+                                pendingAudio = index
+                                for (i in 0 until row.childCount) {
+                                    (row.getChildAt(i) as android.widget.CheckedTextView).isChecked = i == index
+                                }
+                            }
+                        }
+                        row.addView(chip, android.widget.LinearLayout.LayoutParams(-2, (48 * density).toInt()).apply {
+                            marginEnd = (6 * density).toInt()
+                            bottomMargin = marginEnd
+                        })
+                    }
+                }
                 val providerList = binding.sortProviders
                 val subtitleList = binding.sortSubtitles
                 val subtitleOptionList = binding.sortSubtitlesOptions
@@ -1133,7 +1154,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                         sourceIndex = startSource
 
                         val sourcesArrayAdapter =
-                            ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                            ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                         sourcesArrayAdapter.addAll(filteredLinks.map { displayLink ->
                             val (link, uri) = displayLink.link
@@ -1148,6 +1169,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
                         providerList.setOnItemClickListener { _, _, which, _ ->
                             sourceIndex = which
+                            binding.cineAudioChoices.isVisible = which == startSource
                             providerList.setItemChecked(which, true)
                         }
 
@@ -1191,7 +1213,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
 
                 val subsArrayAdapter =
-                    ArrayAdapter<Spanned>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<Spanned>(ctx, R.layout.cine_player_option)
                 subsArrayAdapter.add(ctx.getString(R.string.no_subtitles).html())
 
                 val subtitlesGrouped =
@@ -1220,7 +1242,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                 subtitleList.setItemChecked(subtitleGroupIndex, true)
 
                 val subsOptionsArrayAdapter =
-                    ArrayAdapter<Spanned>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<Spanned>(ctx, R.layout.cine_player_option)
 
                 subtitleOptionList.adapter = subsOptionsArrayAdapter
                 subtitleOptionList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -1379,6 +1401,11 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
 
                 binding.applyBtt.setOnClickListener {
+                    if (sourceIndex == startSource) {
+                        pendingAudio?.let { audioOptions.getOrNull(it) }?.let { track ->
+                            player.setPreferredAudioTrack(track.language, track.id, track.formatIndex)
+                        }
+                    }
                     var init = sourceIndex != startSource
                     if (subtitleGroupIndex != subtitleGroupIndexStart || subtitleOptionIndex != subtitleOptionIndexStart) {
                         init = init or if (subtitleGroupIndex <= 0) {
@@ -1443,11 +1470,12 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
 
                 val videosArrayAdapter =
-                    ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                 videosArrayAdapter.addAll(currentVideoTracks.mapIndexed { index, format ->
-                    format.label
-                        ?: (if (format.height == NO_VALUE || format.width == NO_VALUE) index else "${format.width}x${format.height}").toString()
+                    if ((format.height ?: 0) > 0 && (format.width ?: 0) > 0) {
+                        (format.label ?: "${format.height}p") + "\n${format.width} × ${format.height}"
+                    } else format.label ?: index.toString()
                 })
 
                 videosList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -1479,7 +1507,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }.coerceAtLeast(0)
 
                 val audioArrayAdapter =
-                    ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                 audioArrayAdapter.addAll(
                     currentAudioTracks.mapIndexed { _, track ->
@@ -1949,9 +1977,13 @@ class GeneratorPlayer : FullScreenPlayer() {
         val result = listOfNotNull(
             title?.takeIf { showTitle && it.isNotBlank() },
             name?.takeIf { showName && it.isNotBlank() },
-            resolution?.takeIf { showResolution && it.isNotBlank() },
+
         ).joinToString(" - ")
 
+        playerBinding?.cineQualityBadge?.apply {
+            text = resolution
+            isVisible = showResolution && widthHeight != null && widthHeight.first > 0 && widthHeight.second > 0
+        }
         playerBinding?.playerVideoTitleRez?.apply {
             text = result
             isVisible = result.isNotBlank()
@@ -2138,74 +2170,68 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     override fun showEpisodesOverlay() {
-        try {
-            playerBinding?.apply {
-                playerEpisodeList.setRecycledViewPool(EpisodeAdapter.sharedPool)
-                playerEpisodeList.adapter = EpisodeAdapter(
-                    false,
-                    { episodeClick ->
-                        if (episodeClick.action == ACTION_CLICK_DEFAULT) {
-                            isNextEpisode = false
-                            releasePlayer()
-                            playerEpisodeOverlay.isGone = true
-                            episodeClick.position?.let { viewModel.loadThisEpisode(it) }
-                        }
-                    },
-                    { downloadClickEvent ->
-                        DownloadButtonSetup.handleDownloadClick(downloadClickEvent)
-                    }
-                )
-                playerEpisodeList.setLinearListLayout(
-                    isHorizontal = false,
-                    nextUp = FOCUS_SELF,
-                    nextDown = FOCUS_SELF,
-                    nextRight = FOCUS_SELF,
-                )
-                val episodes = allMeta ?: emptyList()
-                (playerEpisodeList.adapter as? EpisodeAdapter)?.submitList(episodes)
-
-                // Scroll to current episode
-                viewModel.state.generatorState?.index?.let { index ->
-                    playerEpisodeList.scrollToPosition(index)
-                    // Ensure focus on tv
-                    if (isLayout(TV)) {
-                        playerEpisodeList.post {
-                            val viewHolder =
-                                playerEpisodeList.findViewHolderForAdapterPosition(index)
-                            viewHolder?.itemView?.requestFocus()
-                            viewHolder?.itemView?.let { itemView ->
-                                itemView.isFocusableInTouchMode = true
-                                itemView.requestFocus()
-                            }
-                        }
+        val state = viewModel.state.generatorState ?: return
+        val episodes = state.allMeta.orEmpty().map { it as? ResultEpisode }
+        val groups = seasonRows(episodes) { it.seasonIndex }
+            .values.toList()
+        if (groups.isEmpty()) return
+        playerBinding?.apply {
+            val labels = groups.mapIndexed { index, rows ->
+                val first = rows.first().value
+                val title = ResultViewModel2.seasonToTxt(first.seasonData, first.seasonIndex)
+                    ?.asStringNull(root.context) ?: root.context.getString(R.string.episodes)
+                title to index
+            }
+            cineSeasonsScroll.isVisible = groups.size > 1
+            val remote = isLayout(TV or EMULATOR)
+            val list = playerEpisodeList
+            list.itemAnimator = null
+            val layout = androidx.recyclerview.widget.LinearLayoutManager(root.context)
+            list.layoutManager = layout
+            val positions = IntArray(groups.size) { group ->
+                groups[group].indexOfFirst { it.index == state.index }.coerceAtLeast(0)
+            }
+            var active = -1
+            var picked = false
+            val adapter = CineEpisodeAdapter(state.index, {
+                if (groups.size > 1) cineSeasons.getChildAt(active)?.requestFocus()
+                else cineCloseEpisodes.requestFocus()
+            }, { pos -> if (active >= 0) positions[active] = pos }) { index ->
+                if (!picked && playerEpisodeOverlay.isVisible) {
+                    picked = true
+                    val changing = index != state.index
+                    dismissEpisodePicker(changing)
+                    if (changing) {
+                        isNextEpisode = false
+                        releasePlayer()
+                        viewModel.loadThisEpisode(index)
                     }
                 }
-
-                // update overlay season title
-                var lastTopIndex = -1
-                playerEpisodeList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                        val layoutManager =
-                            recyclerView.layoutManager as? LinearLayoutManager ?: return
-                        val topIndex = layoutManager.findFirstCompletelyVisibleItemPosition()
-                        if (topIndex != RecyclerView.NO_POSITION && topIndex != lastTopIndex) {
-                            @Suppress("AssignedValueIsNeverRead")
-                            lastTopIndex = topIndex
-                            val topItem = episodes.getOrNull(topIndex)
-                            topItem?.let {
-                                playerEpisodeOverlayTitle.setText(
-                                    ResultViewModel2.seasonToTxt(
-                                        topItem.seasonData,
-                                        topItem.seasonIndex
-                                    )
-                                )
-                            }
-                        }
-                    }
-                })
             }
-        } catch (e: Exception) {
-            logError(e)
+            list.adapter = adapter
+            fun display(group: Int) {
+                if (active >= 0 && !remote) {
+                    val previous = layout.findFirstVisibleItemPosition()
+                    if (previous >= 0) positions[active] = previous
+                }
+                active = group
+                val rows = groups[group]
+                val target = positions[group].coerceIn(rows.indices)
+                playerEpisodeOverlayTitle.text = labels[group].first + "   ·   " + rows.size +
+                    " " + root.context.getString(R.string.episodes)
+                adapter.replace(rows)
+                layout.scrollToPositionWithOffset(target, 0)
+                if (remote) list.doOnNextLayout {
+                    if (active == group && list.adapter === adapter && playerEpisodeOverlay.isVisible) {
+                        val row = list.findViewHolderForAdapterPosition(target)?.itemView
+                        row?.isFocusableInTouchMode = true
+                        if (row?.requestFocus() != true) cineCloseEpisodes.requestFocus()
+                    }
+                }
+            }
+            val initial = groups.indexOfFirst { rows -> rows.any { it.index == state.index } }.coerceAtLeast(0)
+            cineSeasons.showCineSeasons(labels, initial) { display(it) }
+            display(initial)
         }
     }
 

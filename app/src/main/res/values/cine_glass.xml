@@ -1,0 +1,32 @@
+<resources>
+    <string name="cine_all_titles">All titles</string>
+    <string name="cine_results">Results</string>
+    <string name="cine_history">History</string>
+    <string name="cine_no_matches">No matches in your installed extensions.</string>
+    <string name="cine_start_search">Search for a movie or series across your installed extensions.</string>
+    <string name="cine_more_letters">Enter at least two characters to search.</string>
+    <string name="cine_source_title">Home source</string>
+    <string name="cine_source_tip">Select a source. Hold to pin it to the top.</string>
+    <string name="cine_filter_tip">Choose the providers to include in your search.</string>
+    <string name="cine_no_history">Your recent searches will appear here.</string>
+    <string name="cine_retry">Search unavailable. Check your sources and try again.</string>
+    <string name="cine_space">Space</string>
+    <string name="cine_delete">Backspace</string>
+    <string name="cine_clear">Clear</string>
+    <string name="cine_searching">Searching…</string>
+    <color name="cine_wine">#196782</color>
+    <color name="cine_accent">#87E7FF</color>
+    <color name="cine_ink">#FCF7FF</color>
+    <color name="cine_muted">#CAD7EF</color>
+    <color name="cine_base">#080F21</color>
+    <color name="cine_surface">#AC12203D</color>
+    <item name="cine_first_key" type="id"/>
+    <string name="cine_video_quality">Video quality</string>
+    <string name="cine_sources">Sources</string>
+    <string name="cine_format">Format</string>
+    <string name="cine_audio">Audio</string>
+    <item name="cine_header_source" type="id"/>
+    <string name="cine_browse">Browse titles</string>
+    <string name="cine_library_empty">Your library is empty</string>
+    <string name="cine_import">Import</string>
+</resources>

@@ -1,0 +1,18 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <set>
+            <objectAnimator android:propertyName="scaleX" android:valueType="floatType"
+                android:valueTo="1.08" android:duration="180" />
+            <objectAnimator android:propertyName="scaleY" android:valueType="floatType"
+                android:valueTo="1.08" android:duration="180" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator android:propertyName="scaleX" android:valueType="floatType"
+                android:valueTo="1" android:duration="300" />
+            <objectAnimator android:propertyName="scaleY" android:valueType="floatType"
+                android:valueTo="1" android:duration="300" />
+        </set>
+    </item>
+</selector>

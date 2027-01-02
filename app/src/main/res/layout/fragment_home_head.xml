@@ -5,7 +5,7 @@
     android:id="@+id/home_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/primaryBlackBackground"
+    android:background="@android:color/transparent"
     android:orientation="vertical">
 
     <View
@@ -16,7 +16,29 @@
     <FrameLayout
         android:id="@+id/home_preview_viewpager_text"
         android:layout_width="match_parent"
-        android:layout_height="500dp">
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/muhit_featured"
+            android:textColor="#F4F4F6"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_marginTop="0dp"
+        android:layout_height="520dp"
+
+        android:layout_marginBottom="0dp"
+        android:background="@android:color/transparent"
+        android:clipToOutline="false"
+        android:layout_gravity="center">
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/home_preview_viewpager"
@@ -110,50 +132,68 @@
         <LinearLayout
             android:id="@+id/home_preview_title_holder"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="56dp"
             android:layout_gravity="bottom"
-            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="10dp"
+            android:gravity="start|center_vertical"
             android:orientation="horizontal">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/home_preview_play" android:layout_weight="1"
+                style="@style/WhiteButton"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/home_play"
+                android:layout_height="50dp"
+                android:textAllCaps="false"
+                android:textColor="#111111"
+                app:backgroundTint="@color/cine_accent"
+                app:iconTint="#111111"
+                android:textSize="12sp"
+                app:cornerRadius="25dp"
+                app:icon="@drawable/ic_baseline_play_arrow_24" />
+
+            <TextView
+                android:id="@+id/home_preview_info"
+                android:layout_width="86dp"
+                android:layout_height="46dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/cine_action"
+                android:textSize="12sp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:maxLines="1"
+                android:gravity="center"
+                android:text="@string/home_info"
+                android:textColor="?attr/white"
+                app:drawableTint="?attr/white"
+                app:drawableStartCompat="@drawable/ic_outline_info_24"
+                app:tint="?attr/white" />
+
+            
             <TextView
                 android:id="@+id/home_preview_bookmark"
-                android:layout_width="70dp"
-                android:layout_height="wrap_content"
+                android:layout_width="64dp"
+                android:layout_height="46dp"
                 android:layout_gravity="center"
-                android:layout_marginStart="25dp"
-                android:layout_marginEnd="25dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/cine_action"
                 android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="10sp"
                 android:text="@string/none"
                 android:textColor="?attr/white"
                 app:drawableTint="?attr/white"
                 app:drawableTopCompat="@drawable/ic_baseline_add_24"
                 app:tint="?attr/white" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_preview_play"
-                style="@style/WhiteButton"
-                android:layout_width="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/home_play"
-                app:icon="@drawable/ic_baseline_play_arrow_24" />
-
-            <TextView
-                android:id="@+id/home_preview_info"
-                android:layout_width="70dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="25dp"
-                android:layout_marginEnd="25dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:gravity="center"
-                android:text="@string/home_info"
-                android:textColor="?attr/white"
-                app:drawableTint="?attr/white"
-                app:drawableTopCompat="@drawable/ic_outline_info_24"
-                app:tint="?attr/white" />
-
         </LinearLayout>
+        </FrameLayout>
 
     </FrameLayout>
 
@@ -226,7 +266,7 @@
             android:clipToPadding="false"
             android:descendantFocusability="afterDescendants"
             android:orientation="horizontal"
-            android:paddingHorizontal="5dp"
+            android:paddingHorizontal="13dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/home_result_grid" />
 
@@ -337,7 +377,7 @@
             android:clipToPadding="false"
             android:descendantFocusability="afterDescendants"
             android:orientation="horizontal"
-            android:paddingHorizontal="5dp"
+            android:paddingHorizontal="13dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/home_result_grid" />
     </LinearLayout>

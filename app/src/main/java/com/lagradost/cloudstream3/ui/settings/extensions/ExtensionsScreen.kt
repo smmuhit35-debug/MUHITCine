@@ -9,6 +9,8 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -267,7 +269,38 @@ object ExtensionsScreen : Screen {
                 }
             }
         }
-        Content(state = state, onAction = viewModel::onAction, highLightState = highLight)
+        val scheme = MaterialTheme.colorScheme
+        val phone = isLayout(PHONE)
+        val colors = scheme.copy(
+            background = Color(0xFF080E20),
+            surface = Color(0xFF080E20),
+            surfaceVariant = Color(0xFF172944),
+            surfaceContainer = Color(0xFF172944),
+            surfaceContainerHigh = Color(0xFF213453),
+            onBackground = Color(0xFFF4F4F6),
+            onSurface = Color(0xFFF4F4F6),
+            onSurfaceVariant = Color(0xFFDEEDFF),
+            primary = Color(0xFF86E9FF),
+            onPrimary = Color(0xFF080E20),
+            outline = Color(0xFFDEEDFF)
+        )
+        var managing by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        val showManager = !managing || state.searchPlugins || state.addDialog != null ||
+            state.updateAllPluginsDialog != null || highLight.value != null
+        BackHandler(enabled = phone && managing && !state.searchPlugins && state.addDialog == null) {
+            highLight.value = null
+            managing = false
+        }
+        MaterialTheme(colorScheme = colors) {
+            if (phone && !showManager) {
+                PhoneExtensions { url ->
+                    managing = false
+                    if (url != null) viewModel.onAction(SetRepositoryDialog(AddRepositoryDialog(url = url)))
+                }
+            } else {
+                Content(state = state, onAction = viewModel::onAction, highLightState = highLight, openImport = { managing = true })
+            }
+        }
     }
 
     @Composable
@@ -275,6 +308,7 @@ object ExtensionsScreen : Screen {
         state: ExtensionsState,
         onAction: (ExtensionsAction) -> Unit,
         highLightState: MutableState<Uuid?> = remember { mutableStateOf(null) },
+        openImport: (() -> Unit)? = null,
     ) {
         val (topFocusRequester, bottomFocusRequester) = remember { FocusRequester.createRefs() }
         val fabExpanded = remember { mutableStateOf(true) }
@@ -300,6 +334,11 @@ object ExtensionsScreen : Screen {
                     },
                     navigateUp = LocalBackPress.current,
                     actions = {
+                        if (isLayout(PHONE) && !state.searchPlugins && openImport != null) {
+                            androidx.compose.material3.TextButton(onClick = openImport) {
+                                Text(stringResource(R.string.cine_import))
+                            }
+                        }
                         TopActionRow(state = state, onAction = onAction)
                     },
                     scrollBehavior = it,
@@ -608,6 +647,19 @@ object ExtensionsScreen : Screen {
             contentPadding = contentPadding,
             modifier = Modifier
                 .fillMaxSize()
+                .drawBehind {
+                    fun glow(x: Float, y: Float, radius: Float, color: Color) {
+                        drawRect(androidx.compose.ui.graphics.Brush.radialGradient(
+                            listOf(color, color.copy(alpha = 0f)),
+                            center = androidx.compose.ui.geometry.Offset(size.width * x, size.height * y),
+                            radius = (size.minDimension * radius).coerceAtLeast(1f)
+                        ))
+                    }
+                    glow(.04f, 0f, .78f, Color(0xDA11BCD1))
+                    glow(1f, .36f, .6f, Color(0xDBFF803D))
+                    glow(0f, .83f, .83f, Color(0xDC645AFF))
+                    glow(1f, 1f, .69f, Color(0xDDF53685))
+                }
                 .focusGroup()
                 .focusRequester(focusRequester)
                 .focusProperties {
@@ -649,6 +701,9 @@ object ExtensionsScreen : Screen {
                             onAction = onAction,
                             modifier = Modifier
                                 .animateItem()
+                                .padding(horizontal = 14.dp, vertical = 5.dp)
+                                .background(Color(0x94101D36), RoundedCornerShape(18.dp))
+                                .border(1.dp, Color(0x48FFFFFF), RoundedCornerShape(18.dp))
                                 .graphicsLayer { alpha = itemAlpha.value },
                             onClick = if (state.pluginFilter.repository != null) {
                                 null
@@ -775,6 +830,9 @@ object ExtensionsScreen : Screen {
                             derivedState = derivedState,
                             modifier = Modifier
                                 .animateItem()
+                                .padding(horizontal = 14.dp, vertical = 5.dp)
+                                .background(Color(0x94101D36), RoundedCornerShape(18.dp))
+                                .border(1.dp, Color(0x48FFFFFF), RoundedCornerShape(18.dp))
                                 .graphicsLayer { alpha = itemAlpha.value }
                         )
                     }
@@ -1072,6 +1130,13 @@ object ExtensionsScreen : Screen {
 
         BasePreferenceWidget(
             modifier = modifier
+                .then(
+                    if (isLayout(PHONE)) Modifier
+                        .padding(horizontal = 18.dp, vertical = 5.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                    else Modifier
+                )
                 .focusRequester(backgroundFocusRequester)
                 .focusProperties {
                     end = buttonsFocusRequester
@@ -1554,7 +1619,7 @@ object ExtensionsScreen : Screen {
         val scope = rememberCoroutineScope()
 
         ExtendedFloatingActionButton(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (isLayout(PHONE)) Color(0xFF9B2549) else MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onBackground,
             elevation = FloatingActionButtonDefaults.elevation(
                 defaultElevation = 0.dp,

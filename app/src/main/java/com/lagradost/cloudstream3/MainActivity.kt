@@ -168,6 +168,7 @@ import com.lagradost.cloudstream3.utils.UIHelper.enableEdgeToEdgeCompat
 import com.lagradost.cloudstream3.utils.UIHelper.fixSystemBarsPadding
 import com.lagradost.cloudstream3.utils.UIHelper.getResourceColor
 import com.lagradost.cloudstream3.utils.UIHelper.hideKeyboard
+import com.lagradost.cloudstream3.utils.UIHelper.hideSystemUI
 import com.lagradost.cloudstream3.utils.UIHelper.navigate
 import com.lagradost.cloudstream3.utils.UIHelper.requestRW
 import com.lagradost.cloudstream3.utils.UIHelper.setNavigationBarColorCompat
@@ -562,14 +563,16 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }*/
 
         binding?.apply {
-            navRailView.isVisible = isNavVisible && isLandscape()
-            navView.isVisible = isNavVisible && !isLandscape()
+            navRailView.isVisible = false
+            cineTvBar.isVisible = isNavVisible && isLayout(TV or EMULATOR)
+            cineTvBar.selectDestination(destination.id)
+            navView.isVisible = isNavVisible && !isLayout(TV or EMULATOR) && (!isLandscape() || isLayout(PHONE))
             navHostFragment.apply {
                 val marginPx = resources.getDimensionPixelSize(R.dimen.nav_rail_view_width)
                 layoutParams =
                     (navHostFragment.layoutParams as ViewGroup.MarginLayoutParams).apply {
                         marginStart =
-                            if (isNavVisible && isLandscape() && isLayout(TV or EMULATOR)) marginPx else 0
+                            if (navRailView.isVisible) marginPx else 0
                     }
             }
 
@@ -585,7 +588,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_download_queue
                 ) -> {
                     navRailView.menu.findItem(R.id.navigation_downloads).isChecked = true
-                    navView.menu.findItem(R.id.navigation_downloads).isChecked = true
+                    navView.menu.findItem(R.id.navigation_downloads)?.isChecked = true
                 }
 
                 in listOf(
@@ -603,7 +606,12 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_test_providers
                 ) -> {
                     navRailView.menu.findItem(R.id.navigation_settings).isChecked = true
-                    navView.menu.findItem(R.id.navigation_settings).isChecked = true
+                    val tab = when (destination.id) {
+                        R.id.navigation_settings_extensions, R.id.navigation_settings_plugins ->
+                            navView.menu.findItem(R.id.navigation_settings_extensions)
+                        else -> null
+                    }
+                    (tab ?: navView.menu.findItem(R.id.navigation_settings))?.isChecked = true
                 }
             }
         }
@@ -644,8 +652,20 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
     }
 
+    private fun restorePhoneFullscreen() {
+        if (!isLayout(PHONE) || isFinishing || isDestroyed || !hasWindowFocus()) return
+        if (android.os.Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode) return
+        hideSystemUI()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && binding != null) restorePhoneFullscreen()
+    }
+
     override fun onResume() {
         super.onResume()
+        window.decorView.post { restorePhoneFullscreen() }
         afterPluginsLoadedEvent += ::onAllPluginsLoaded
         setActivityInstance(this)
         try {
@@ -674,8 +694,21 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         }
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
-        CommonActivity.dispatchKeyEvent(this, event) ?: super.dispatchKeyEvent(event)
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val menu = binding?.cineTvBar
+        if (menu != null && menu.isShown) {
+            if (menu.hasFocus()) return super.dispatchKeyEvent(event)
+            if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+                // Legacy content rows still target the hidden navigation rail at the left edge.
+                when (currentFocus?.nextFocusLeftId) {
+                    R.id.nav_rail_view, R.id.navigation_home, R.id.navigation_search,
+                    R.id.navigation_settings, R.id.navigation_library, R.id.navigation_downloads,
+                    R.id.cine_tv_home -> if (menu.focusActive()) return true
+                }
+            }
+        }
+        return CommonActivity.dispatchKeyEvent(this, event) ?: super.dispatchKeyEvent(event)
+    }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
         CommonActivity.onKeyDown(this, keyCode, event) ?: super.onKeyDown(keyCode, event)
@@ -1259,6 +1292,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     // Put here any button you don't want focusing it to center the view
                     val exceptionButtons = listOf(
                         //R.id.home_preview_play_btt,
+                        R.id.cine_feature_play,
+                        R.id.cine_feature_info,
                         R.id.home_preview_info_btt,
                         R.id.home_preview_hidden_next_focus,
                         R.id.home_preview_hidden_prev_focus,
@@ -1279,7 +1314,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     }
                 }
 
-                ActivityMainBinding.bind(newLocalBinding.root) // this may crash
+                ActivityMainBinding.bind(newLocalBinding.root)
             } else {
                 val newLocalBinding = ActivityMainBinding.inflate(layoutInflater, null, false)
                 setContentView(newLocalBinding.root)
@@ -1682,10 +1717,21 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
+        if (isLayout(TV or EMULATOR)) {
+            binding?.cineTvBar?.connect(
+                navController,
+                { showAccountSelectLinear() },
+                {
+                    navHostFragment.childFragmentManager.primaryNavigationFragment?.view
+                        ?.findViewById<View>(R.id.home_change_api)?.performClick()
+                }
+            )
+        }
 
         navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, bundle: Bundle? ->
             // Intercept search and add a query
             updateNavBar(navDestination)
+            window.decorView.post { restorePhoneFullscreen() }
             if (navDestination.matchDestination(R.id.navigation_search) && !nextSearchQuery.isNullOrBlank()) {
                 bundle?.apply {
                     this.putString(SearchFragment.SEARCH_QUERY, nextSearchQuery)
@@ -1713,8 +1759,26 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val rippleColor = ColorStateList.valueOf(getResourceColor(R.attr.colorPrimary, 0.1f))
 
         binding?.navView?.apply {
+            if (isLayout(PHONE)) {
+                // Keep the rail and its TV focus targets intact.
+                menu.removeItem(R.id.navigation_downloads)
+                menu.removeItem(R.id.navigation_settings)
+                menu.add(Menu.NONE, R.id.navigation_settings_extensions, Menu.NONE, R.string.extensions)
+                    .setIcon(R.drawable.muhit_extensions)
+                setBackgroundResource(R.drawable.muhit_tabs)
+                itemIconSize = (20 * resources.displayMetrics.density).toInt()
+                itemPaddingTop = (12 * resources.displayMetrics.density).toInt()
+                itemPaddingBottom = (5 * resources.displayMetrics.density).toInt()
+                itemTextAppearanceInactive = R.style.MuhitTabLabel
+                itemTextAppearanceActive = R.style.MuhitTabLabel
+                com.lagradost.cloudstream3.ui.attachPhoneIndicator(this, navController)
+                val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+                itemIconTintList = ColorStateList(states, intArrayOf(0xffFFFFFF.toInt(), 0xffE1EEFF.toInt()))
+                itemTextColor = ColorStateList(states, intArrayOf(0xfff4f4f6.toInt(), 0xffE1EEFF.toInt()))
+                labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_LABELED
+            }
             itemRippleColor = rippleColor
-            itemActiveIndicatorColor = rippleColor
+            itemActiveIndicatorColor = ColorStateList.valueOf(0x00000000)
             setupWithNavController(navController)
             setOnItemSelectedListener { item ->
                 onNavDestinationSelected(

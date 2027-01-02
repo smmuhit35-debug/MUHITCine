@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@null"
+        android:background="@drawable/muhit_sky"
         android:orientation="vertical">
 
     <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginBottom="60dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="6dp" android:layout_weight="1"
             android:baselineAligned="false"
             android:orientation="horizontal">
 
         <LinearLayout
                 android:id="@+id/video_tracks_holder"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent" android:background="@drawable/cine_pane"
+            android:layout_margin="6dp" android:padding="10dp"
                 android:layout_weight="50"
                 android:orientation="vertical">
 
@@ -25,13 +26,13 @@
                     android:layout_height="wrap_content"
                     android:layout_rowWeight="1"
                     android:layout_marginTop="10dp"
-                    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+                    android:paddingStart="6dp"
                     android:paddingTop="10dp"
-                    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+                    android:paddingEnd="6dp"
                     android:paddingBottom="10dp"
-                    android:text="@string/video_tracks"
+                    android:text="@string/cine_video_quality"
                     android:textColor="?attr/textColor"
-                    android:textSize="20sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
             <ListView
@@ -40,7 +41,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_rowWeight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent" android:divider="@android:color/transparent"
+                android:dividerHeight="5dp"
                     android:nextFocusRight="@id/audio_tracks_holder"
 
                     tools:listitem="@layout/sort_bottom_single_choice" />
@@ -49,7 +51,8 @@
         <LinearLayout
             android:id="@+id/audio_tracks_holder"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent" android:background="@drawable/cine_pane"
+            android:layout_margin="6dp" android:padding="10dp"
             android:layout_weight="50"
             android:orientation="vertical">
 
@@ -75,11 +78,11 @@
                     <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-                            android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="6dp"
                             android:text="@string/audio_tracks"
                             android:textColor="?attr/textColor"
-                            android:textSize="20sp"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
 
 <!--                    <TextView-->
@@ -111,7 +114,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_rowWeight="1"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@android:color/transparent" android:divider="@android:color/transparent"
+                android:dividerHeight="5dp"
                 android:nextFocusRight="@id/apply_btt"
                 android:nextFocusLeft="@id/video_tracks_list"
                 tools:listfooter="@layout/sort_bottom_footer_add_choice"
@@ -124,24 +128,25 @@
             android:orientation="horizontal"
             android:layout_gravity="bottom"
             android:gravity="bottom|end"
-            android:layout_marginTop="-60dp"
+            android:paddingEnd="18dp"
             android:layout_width="match_parent"
             android:layout_height="60dp">
 
 
         <com.google.android.material.button.MaterialButton
-            style="@style/WhiteButton"
+                style="@style/BlackButton" android:textColor="@color/cine_ink"
+            app:cornerRadius="26dp" app:strokeWidth="1dp" app:strokeColor="#55FFFFFF" app:backgroundTint="#731C2943"
+                android:layout_gravity="center_vertical|end"
+                android:text="@string/sort_cancel"
+                android:id="@+id/cancel_btt"
+                android:layout_width="wrap_content" />
+        <com.google.android.material.button.MaterialButton
+            style="@style/WhiteButton" android:textColor="@color/cine_base"
+            app:cornerRadius="26dp" android:layout_marginStart="10dp" app:backgroundTint="@color/cine_accent"
             android:layout_gravity="center_vertical|end"
             android:text="@string/sort_apply"
             android:id="@+id/apply_btt"
             android:nextFocusLeft="@id/auto_tracks_list"
             android:layout_width="wrap_content" />
-
-        <com.google.android.material.button.MaterialButton
-                style="@style/BlackButton"
-                android:layout_gravity="center_vertical|end"
-                android:text="@string/sort_cancel"
-                android:id="@+id/cancel_btt"
-                android:layout_width="wrap_content" />
     </LinearLayout>
 </LinearLayout>

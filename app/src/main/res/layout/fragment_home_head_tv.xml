@@ -6,7 +6,7 @@
     android:id="@+id/home_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="60dp"
+    android:layout_marginTop="76dp"
     android:orientation="vertical">
 
     <View
@@ -34,21 +34,28 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/home_preview_info_btt"
                 android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_marginStart="10dp"
+                android:layout_height="300dp"
+                android:layout_marginStart="30dp"
                 android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
+                android:layout_marginEnd="30dp"
 
                 android:backgroundTint="@color/transparent"
                 android:focusable="true"
-                android:foreground="@drawable/outline_drawable"
+                android:foreground="@drawable/muhit_tv_focus"
                 android:nextFocusLeft="@id/home_preview_hidden_prev_focus"
                 android:nextFocusRight="@id/home_preview_hidden_next_focus"
                 android:nextFocusUp="@id/home_change_api"
-                android:nextFocusDown="@id/home_watch_child_recyclerview"
+                android:nextFocusDown="@id/cine_feature_play"
 
-                app:cardCornerRadius="@dimen/rounded_image_radius">
+                app:cardCornerRadius="16dp">
 
+                <FrameLayout
+                        android:layout_width="match_parent"
+                        
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="115dp"
+                        android:background="@drawable/muhit_hero"
+                        android:clipToOutline="true">
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/home_preview_viewpager"
                     android:layout_width="match_parent"
@@ -60,37 +67,44 @@
 
                 <include layout="@layout/loading_hero_banner" />
 
+
+                    </FrameLayout>
                 <LinearLayout
                     android:id="@+id/home_preview_viewpager_text"
                     android:layout_width="match_parent"
+                    android:layout_marginEnd="0dp"
                     android:layout_height="match_parent"
-                    android:background="@drawable/player_gradient_tv"
+                    android:background="@drawable/cine_banner_fade"
                     android:layout_gravity="bottom"
                     android:layout_marginStart="@dimen/navbar_width"
-                    android:gravity="bottom"
+                    android:gravity="center_vertical"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:paddingStart="26dp"
+                    android:paddingEnd="18dp"
+                    android:paddingVertical="12dp">
 
                     <ImageView
                         android:id="@+id/home_background_poster_watermark_badge_holder"
                         android:layout_width="wrap_content"
-                        android:layout_height="72dp"
+                        android:layout_height="52dp"
                         android:contentDescription="LogoURL"
-                        android:minHeight="72dp"
+                        android:minHeight="52dp"
                         android:maxWidth="220dp"
                         android:scaleType="fitStart"
                         android:adjustViewBounds="true" />
 
 
                     <TextView
-                        android:textColor="@color/textColor"
+                        android:textColor="#F4F4F6"
                         android:id="@+id/home_preview_text"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
+                        android:maxWidth="388dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:textSize="25sp"
+                        android:textSize="32sp"
+                        android:textAllCaps="true"
                         android:textStyle="bold"
                         android:shadowColor="#B0000000"
                         android:shadowDx="0"
@@ -102,7 +116,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="4dp"
                         android:layout_marginBottom="4dp"
                         android:gravity="center_vertical">
 
@@ -139,13 +153,14 @@
 
                     <TextView
                         android:id="@+id/home_preview_description"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:maxWidth="388dp"
                         android:ellipsize="end"
-                        android:maxLines="3"
+                        android:maxLines="2"
                         android:paddingBottom="5dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/textColor"
+                        android:textSize="13sp"
+                        android:textColor="#F4F4F6"
                         android:shadowColor="#B0000000"
                         android:shadowDx="0"
                         android:shadowDy="2"
@@ -154,8 +169,9 @@
 
                     <TextView
                         android:id="@+id/home_preview_cast"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:maxWidth="388dp"
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textSize="13sp"
@@ -163,13 +179,47 @@
                         android:paddingBottom="5dp"
                         tools:text="Cast: Actor One, Actor Two" />
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/cine_feature_play"
+                            android:layout_width="114dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:text="@string/home_play"
+                            android:textStyle="bold"
+                            android:textColor="#0A172B"
+                            android:background="@drawable/cine_primary"
+                            android:nextFocusUp="@id/home_preview_info_btt"
+                            android:nextFocusLeft="@id/cine_tv_home"
+                            android:nextFocusRight="@id/cine_feature_info" />
+                        <TextView
+                            android:id="@+id/cine_feature_info"
+                            android:layout_width="100dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="10dp"
+                            android:gravity="center"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:text="@string/home_info"
+                            android:textColor="#FFFFFF"
+                            android:background="@drawable/cine_action"
+                            android:nextFocusUp="@id/home_preview_info_btt"
+                            android:nextFocusLeft="@id/cine_feature_play"
+                            android:nextFocusRight="@id/home_preview_hidden_next_focus" />
+                    </LinearLayout>
+
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/home_preview_tags"
                         style="@style/ChipParent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
-
             </androidx.cardview.widget.CardView>
 
             <View
@@ -273,7 +323,7 @@
                 android:layout_gravity="top|start"
                 android:layout_marginStart="@dimen/navbar_width"
                 android:minWidth="150dp"
-                android:nextFocusLeft="@id/nav_rail_view"
+                android:nextFocusLeft="@id/cine_tv_home"
                 android:nextFocusDown="@id/home_preview_play_btt" />
 
             <ImageView
@@ -308,7 +358,7 @@
              android:backgroundTint="@color/white_attr_20"
              android:minWidth="150dp"
              android:nextFocusUp="@id/home_preview_play_btt"
-             android:nextFocusLeft="@id/nav_rail_view"
+             android:nextFocusLeft="@id/cine_tv_home"
              android:nextFocusDown="@id/home_watch_child_recyclerview" />
      </FrameLayout>-->
 

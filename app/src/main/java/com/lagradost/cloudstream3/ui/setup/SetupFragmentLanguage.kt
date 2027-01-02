@@ -3,8 +3,8 @@ package com.lagradost.cloudstream3.ui.setup
 import android.view.View
 import android.widget.AbsListView
 import android.widget.ArrayAdapter
-import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.BuildConfig

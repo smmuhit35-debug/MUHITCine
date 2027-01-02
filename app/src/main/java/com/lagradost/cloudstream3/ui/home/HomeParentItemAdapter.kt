@@ -96,6 +96,12 @@ open class ParentItemAdapter(
         if (binding !is HomepageParentBinding) return
         val info = item.list
         binding.apply {
+            val rail = homeChildRecyclerview
+            val ranks = (0 until rail.itemDecorationCount)
+                .map { rail.getItemDecorationAt(it) }.filterIsInstance<TrendingRanks>().firstOrNull()
+            val ranked = info.name.contains("trending", true) || info.name.contains("top 10", true)
+            if (ranked && ranks == null) rail.addItemDecoration(TrendingRanks(rail.resources.displayMetrics.density))
+            if (!ranked && ranks != null) rail.removeItemDecoration(ranks)
             val currentAdapter = homeChildRecyclerview.adapter as? HomeChildItemAdapter
             if (currentAdapter == null) {
                 homeChildRecyclerview.setRecycledViewPool(HomeChildItemAdapter.sharedPool)
@@ -191,3 +197,28 @@ open class ParentItemAdapter(
 inline fun <reified T> Bundle.getSafeParcelable(key: String): T? =
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) getParcelable(key)
     else getParcelable(key, T::class.java)
+
+private class TrendingRanks(private val density: Float) : RecyclerView.ItemDecoration() {
+    private val numbers = (1..10).map { it.toString() }
+    private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD)
+        textSize = 56f * density
+        shader = android.graphics.LinearGradient(0f, -44f * density, 0f, 0f,
+            0xff9cf5ff.toInt(), 0xff9489ff.toInt(), android.graphics.Shader.TileMode.CLAMP)
+    }
+
+    override fun getItemOffsets(outRect: android.graphics.Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+        outRect.left = (21 * density).toInt()
+    }
+
+    override fun onDrawOver(c: android.graphics.Canvas, parent: RecyclerView, state: RecyclerView.State) {
+        for (i in 0 until parent.childCount) {
+            val child = parent.getChildAt(i)
+            val rank = numbers.getOrNull(parent.getChildAdapterPosition(child)) ?: continue
+            c.save()
+            c.translate(child.x - 22 * density, child.y + child.height - 8 * density)
+            c.drawText(rank, 0f, 0f, paint)
+            c.restore()
+        }
+    }
+}

@@ -4,20 +4,21 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@null"
+    android:background="@drawable/muhit_sky"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="60dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="6dp" android:layout_weight="1"
         android:baselineAligned="false"
         android:orientation="horizontal">
 
         <LinearLayout
             android:id="@+id/sort_sources_holder"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent" android:background="@drawable/cine_pane"
+            android:layout_margin="6dp" android:padding="10dp"
             android:layout_weight="50"
             android:orientation="vertical">
 
@@ -36,13 +37,13 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+                    android:paddingStart="6dp"
                     android:paddingTop="10dp"
-                    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+                    android:paddingEnd="6dp"
                     android:paddingBottom="10dp"
-                    android:text="@string/pick_source"
+                    android:text="@string/cine_sources"
                     android:textColor="?attr/textColor"
-                    android:textSize="20sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -52,7 +53,7 @@
                     android:layout_gravity="center"
                     android:drawablePadding="10dp"
                     android:gravity="center"
-                    android:minWidth="140dp"
+                    android:minWidth="74dp"
                     android:paddingHorizontal="10dp"
                     android:textColor="?attr/textColor"
                     android:textSize="15sp"
@@ -60,15 +61,20 @@
                     tools:text="@string/profile_number" />
             </LinearLayout>
 
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:id="@+id/cine_audio_choices" android:contentDescription="@string/cine_audio" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="horizontal"/>
+            </HorizontalScrollView>
             <ListView
                 android:id="@+id/sort_providers"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_rowWeight="1"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@android:color/transparent" android:divider="@android:color/transparent"
+                android:dividerHeight="5dp"
                 android:listSelector="@drawable/outline_drawable_forced"
                 android:nextFocusRight="@id/sort_subtitles"
-                android:nextFocusUp="@id/profiles_click_settings"
+                
                 android:nextFocusDown="@id/apply_btt"
                 android:requiresFadingEdge="vertical"
                 tools:layout_height="100dp"
@@ -78,7 +84,8 @@
         <LinearLayout
             android:id="@+id/sort_subtitles_holder"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent" android:background="@drawable/cine_pane"
+            android:layout_margin="6dp" android:padding="10dp"
             android:layout_weight="50"
             android:orientation="vertical">
 
@@ -102,11 +109,11 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:paddingVertical="10dp"
-                        android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-                        android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
                         android:text="@string/pick_subtitle"
                         android:textColor="?attr/textColor"
-                        android:textSize="20sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -164,7 +171,8 @@
                     android:layout_height="match_parent"
                     android:layout_rowWeight="1"
                     android:layout_weight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent" android:divider="@android:color/transparent"
+                android:dividerHeight="5dp"
                     android:listSelector="@drawable/outline_drawable_forced"
                     android:nextFocusLeft="@id/sort_providers"
                     android:nextFocusRight="@id/sort_subtitles_options"
@@ -181,7 +189,8 @@
                     android:layout_height="match_parent"
                     android:layout_rowWeight="1"
                     android:layout_weight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent" android:divider="@android:color/transparent"
+                android:dividerHeight="5dp"
                     android:listSelector="@drawable/outline_drawable_forced"
                     android:nextFocusLeft="@id/sort_subtitles"
                     android:nextFocusRight="@id/apply_btt"
@@ -202,23 +211,24 @@
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_gravity="bottom"
-        android:layout_marginTop="-60dp"
+        android:paddingEnd="18dp"
         android:gravity="bottom|end"
         android:orientation="horizontal">
 
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/apply_btt"
-            style="@style/WhiteButton"
-            android:layout_width="wrap_content"
-            android:layout_gravity="center_vertical|end"
-            android:text="@string/sort_apply" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/cancel_btt"
-            style="@style/BlackButton"
+            style="@style/BlackButton" android:textColor="@color/cine_ink"
+            app:cornerRadius="26dp" app:strokeWidth="1dp" app:strokeColor="#55FFFFFF" app:backgroundTint="#731C2943"
             android:layout_width="wrap_content"
             android:layout_gravity="center_vertical|end"
             android:text="@string/sort_cancel" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/apply_btt"
+            style="@style/WhiteButton" android:textColor="@color/cine_base"
+            app:cornerRadius="26dp" android:layout_marginStart="10dp" app:backgroundTint="@color/cine_accent"
+            android:layout_width="wrap_content"
+            android:layout_gravity="center_vertical|end"
+            android:text="@string/sort_apply" />
     </LinearLayout>
 </LinearLayout>

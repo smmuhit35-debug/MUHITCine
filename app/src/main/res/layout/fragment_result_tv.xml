@@ -18,31 +18,33 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
     style="@style/DarkFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/primaryBlackBackground">
+    android:background="@drawable/muhit_sky">
 
     <FrameLayout
         android:id="@+id/background_poster_holder"
         android:layout_width="match_parent"
-        android:layout_height="275dp"
+        android:layout_height="252dp"
         android:visibility="visible">
 
 
         <com.lagradost.cloudstream3.utils.PercentageCropImageView
             android:id="@+id/background_poster"
             android:layout_width="match_parent"
-            android:layout_height="275dp"
+            android:layout_height="252dp"
             android:layout_gravity="center"
-            android:alpha="0.8"
+            android:alpha="0.94"
             android:scaleType="matrix"
             app:cropYCenterOffsetPct="0.20"
             tools:src="@drawable/profile_bg_dark_blue" />
 
+        <View android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/cine_banner_fade" />
         <ImageView
             android:layout_marginBottom="-1dp"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:layout_gravity="bottom"
-            android:src="@drawable/background_shadow" />
+            android:src="@drawable/cine_movie_fade" />
 
         <ImageView
             android:id="@+id/background_poster_watermark_badge_holder"
@@ -178,7 +180,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="225dp"
+                android:layout_marginTop="196dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -189,7 +191,8 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     android:gravity="center_vertical"
                     android:singleLine="true"
                     android:textColor="?attr/textColor"
-                    android:textSize="25sp"
+                    android:textSize="34sp"
+                    android:textAllCaps="true"
                     android:textStyle="bold"
                     tools:text="The Perfect Run The Perfect Run" />
 
@@ -306,10 +309,11 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
 
             <LinearLayout
                 android:id="@+id/result_play_parent"
+                android:background="@drawable/cine_pane" android:padding="8dp" android:elevation="3dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="5dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="12dp"
                 android:descendantFocusability="afterDescendants"
                 android:orientation="horizontal">
 
@@ -325,6 +329,19 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_movie_button"
                         style="@style/ResultSmallButtonTV"
+                        android:layout_width="132dp"
+                        android:layout_height="52dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/home_play"
+                        android:textSize="15sp"
+                        android:maxLines="1"
+                        android:textAllCaps="false"
+                        android:textColor="#0B1724"
+                        app:iconTint="#0B1724"
+                        app:cornerRadius="15dp"
+                        app:backgroundTint="@color/cine_tv_play_tint"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_movie_button"
                         android:nextFocusDown="@id/result_description"
@@ -334,6 +351,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
 
                     <TextView
                         android:id="@+id/result_play_movie_text"
+                        android:visibility="gone"
                         style="@style/ResultMarqueeButtonText"
                         android:text="@string/movies_singular" />
 
@@ -351,6 +369,19 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_series_button"
                         style="@style/ResultSmallButtonTV"
+                        android:layout_width="132dp"
+                        android:layout_height="52dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/home_play"
+                        android:textSize="15sp"
+                        android:maxLines="1"
+                        android:textAllCaps="false"
+                        android:textColor="#0B1724"
+                        app:iconTint="#0B1724"
+                        app:cornerRadius="15dp"
+                        app:backgroundTint="@color/cine_tv_play_tint"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_series_button"
                         android:nextFocusDown="@id/result_description"
@@ -360,6 +391,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
 
                     <TextView
                         android:id="@+id/result_play_series_text"
+                        android:visibility="gone"
                         style="@style/ResultMarqueeButtonText"
                         android:text="@string/episode" />
 
@@ -377,6 +409,19 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_resume_series_button"
                         style="@style/ResultSmallButtonTV"
+                        android:layout_width="132dp"
+                        android:layout_height="52dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/resume"
+                        android:textSize="15sp"
+                        android:maxLines="1"
+                        android:textAllCaps="false"
+                        android:textColor="#0B1724"
+                        app:iconTint="#0B1724"
+                        app:cornerRadius="15dp"
+                        app:backgroundTint="@color/cine_tv_play_tint"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_resume_series_button"
                         android:nextFocusDown="@id/result_description"
@@ -386,6 +431,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
 
                     <TextView
                         android:id="@+id/result_resume_series_text"
+                        android:visibility="gone"
                         style="@style/ResultMarqueeButtonText"
                         android:text="@string/resume" />
 
@@ -403,6 +449,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_play_trailer_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_play_trailer_button"
                         android:nextFocusDown="@id/result_description"
@@ -427,6 +474,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_bookmark_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_bookmark_Button"
                         android:nextFocusDown="@id/result_description"
@@ -451,6 +499,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_favorite_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_favorite_Button"
                         android:nextFocusDown="@id/result_description"
@@ -475,6 +524,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_subscribe_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_subscribe_Button"
                         android:nextFocusDown="@id/result_description"
@@ -499,6 +549,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_search_Button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusUp="@id/result_search_Button"
                         android:nextFocusDown="@id/result_description"
@@ -525,6 +576,7 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/result_episodes_show_button"
                         style="@style/ResultSmallButtonTV"
+                        android:foreground="@drawable/muhit_tv_focus"
                         android:focusable="true"
                         android:nextFocusRight="@id/redirect_to_episodes"
                         android:nextFocusUp="@id/result_episodes_show_button"

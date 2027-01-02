@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3.ui.search
 
+import com.lagradost.cloudstream3.ui.enterPhoneScreen
 import android.app.Activity
 import android.content.Intent
 import android.content.DialogInterface
@@ -8,6 +9,7 @@ import android.speech.SpeechRecognizer
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import com.lagradost.cloudstream3.ui.cineGlass
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AbsListView
@@ -110,6 +112,8 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
     }
 
+    private val catalog: HomeViewModel by activityViewModels()
+    private var prepareResults: ((String) -> Unit)? = null
     private val searchViewModel: SearchViewModel by activityViewModels()
     private var bottomSheetDialog: BottomSheetDialog? = null
 
@@ -134,13 +138,14 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         savedInstanceState: Bundle?,
     ): View? {
         activity?.window?.setSoftInputMode(
-            WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE
+            if (isLayout(PHONE)) WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE else WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
         )
         bottomSheetDialog?.ownShow()
         return super.onCreateView(inflater, container, savedInstanceState)
     }
 
     override fun onDestroyView() {
+        prepareResults = null
         hideKeyboard()
         bottomSheetDialog?.ownHide()
         activity?.detachBackPressedCallback("SearchFragment")
@@ -168,6 +173,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
      **/
     fun search(query: String?) {
         if (query == null) return
+        prepareResults?.invoke(query)
         searchViewModel.clearSuggestions()
         // don't resume state from prev search
         (binding?.searchMasterRecycler?.adapter as? BaseAdapter<*, *>)?.clearState()
@@ -228,7 +234,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
         // Fix grid
         currentSpan = view.context.getSpanCount()
-        binding?.searchAutofitResults?.spanCount = currentSpan
+        binding?.searchAutofitResults?.spanCount = if (isLayout(PHONE)) 3 else 5
         HomeFragment.configEvent.invoke()
     }
 
@@ -236,6 +242,22 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         binding: FragmentSearchBinding,
         savedInstanceState: Bundle?
     ) {
+        if (!isLayout(PHONE)) binding.bindCineKeyboard()
+        run {
+            binding.mainSearch.findViewById<android.widget.EditText>(androidx.appcompat.R.id.search_src_text)?.apply {
+                setTextColor(0xfff4f4f6.toInt())
+                setHintTextColor(0xffa4a4b0.toInt())
+                textSize = if (isLayout(PHONE)) 14f else 17f
+                val field = (binding.mainSearch.parent as? View)?.parent as? View
+                field?.isSelected = hasFocus()
+                val previous = onFocusChangeListener
+                setOnFocusChangeListener { input, focused ->
+                    field?.isSelected = focused
+                    previous?.onFocusChange(input, focused)
+                }
+            }
+        }
+        if (isLayout(PHONE)) binding.root.enterPhoneScreen()
         reloadRepos()
         binding.apply {
             val adapter =
@@ -247,7 +269,33 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
             searchRoot.findViewById<TextView>(androidx.appcompat.R.id.search_src_text)?.tag =
                 "tv_no_focus_tag"
-            searchAutofitResults.setRecycledViewPool(SearchAdapter.sharedPool)
+            run {
+                searchAutofitResults.itemAnimator = null
+                searchAutofitResults.spanCount = if (isLayout(PHONE)) 3 else 5
+                val density = binding.root.resources.displayMetrics.density
+                searchAutofitResults.addOnChildAttachStateChangeListener(
+                    object : androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener {
+                        override fun onChildViewAttachedToWindow(view: View) {
+                            val card = view.findViewById<View>(R.id.background_card) ?: return
+                            card.layoutParams = card.layoutParams.apply {
+                                height = ((if (isLayout(PHONE)) 150 else 164) * density + 0.5f).toInt()
+                                if (this is android.view.ViewGroup.MarginLayoutParams) {
+                                    val gap = (5 * density + 0.5f).toInt()
+                                    setMargins(gap, gap, gap, gap)
+                                }
+                            }
+                            view.findViewById<TextView>(R.id.imageText)?.apply {
+                                textSize = 11f
+                                setAllCaps(true)
+                                gravity = android.view.Gravity.START
+                                setTextColor(0xfff4f4f6.toInt())
+                            }
+                        }
+
+                        override fun onChildViewDetachedFromWindow(view: View) = Unit
+                    }
+                )
+            }
             searchAutofitResults.adapter = adapter
             searchLoadingBar.alpha = 0f
         }
@@ -301,8 +349,13 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         null,
                         false
                     )
+                selectMainpageBinding.cineSourceHeading.setText(R.string.extensions)
+                selectMainpageBinding.cineSourceHint.setText(R.string.cine_filter_tip)
+                selectMainpageBinding.applyBttHolder.isVisible = true
+                selectMainpageBinding.cancelBtt.isVisible = false
                 builder.setContentView(selectMainpageBinding.root)
                 builder.show()
+                builder.cineGlass()
                 builder.let { dialog ->
                     val previousSelectedApis = selectedApis.toSet()
                     val previousSelectedSearchTypes = selectedSearchTypes.toSet()
@@ -408,7 +461,8 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
 
         val settingsManager = context?.let { PreferenceManager.getDefaultSharedPreferences(it) }
-        val isAdvancedSearch = settingsManager?.getBoolean("advanced_search", true) ?: true
+        val groupByProvider = false
+        val isAdvancedSearch = settingsManager?.getBoolean("advanced_search", groupByProvider) ?: groupByProvider
         val isSearchSuggestionsEnabled = settingsManager?.getBoolean("search_suggestions_enabled", true) ?: true
 
         selectedSearchTypes = DataStoreHelper.searchPreferenceTags.toMutableList()
@@ -428,6 +482,59 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
 
 
+        var historyMode = false
+        var submitted: String? = null
+        var titles: List<SearchResponse> = emptyList()
+        fun empty(message: Int?) {
+            binding.cineSearchEmpty.isVisible = message != null
+            if (message != null) binding.cineSearchEmpty.setText(message)
+        }
+        fun display(query: String) = with(binding) {
+            val q = query.trim()
+            val remote = submitted == q && q.length >= 2
+            searchHistoryRecycler.isVisible = historyMode
+            searchAutofitResults.isVisible = !historyMode && !(remote && isAdvancedSearch)
+            searchMasterRecycler.isVisible = !historyMode && remote && isAdvancedSearch
+            cineHistory.isSelected = historyMode
+            cineHistory.setText(if (historyMode) R.string.cine_all_titles else R.string.cine_history)
+            cineSearchTitle.setText(when {
+                historyMode -> R.string.cine_history
+                q.isEmpty() -> R.string.cine_all_titles
+                else -> R.string.cine_results
+            })
+            if (historyMode) {
+                empty(if (searchHistoryRecycler.adapter?.itemCount == 0) R.string.cine_no_history else null)
+            } else if (!remote) {
+                val matches = if (q.isEmpty()) titles else titles.filter { it.name.contains(q, true) }
+                (searchAutofitResults.adapter as? SearchAdapter)?.submitList(matches)
+                empty(when {
+                    matches.isNotEmpty() -> null
+                    q.length == 1 -> R.string.cine_more_letters
+                    else -> R.string.cine_start_search
+                })
+            } else empty(null)
+        }
+        prepareResults = { query ->
+            historyMode = false
+            submitted = query.trim()
+            display(query)
+        }
+        binding.cineHistory.setOnClickListener {
+            historyMode = !historyMode
+            searchViewModel.clearSuggestions()
+            if (historyMode) searchViewModel.updateHistory()
+            else {
+                submitted = null
+                binding.mainSearch.setQuery("", false)
+            }
+            display(binding.mainSearch.query.toString())
+        }
+        observe(catalog.page) { page ->
+            titles = if (page is Resource.Success) page.value.values.flatMap { it.list.list }
+                .distinctBy { it.apiName to it.url }.filterSearchResponse() else emptyList()
+            if (submitted == null) display(binding.mainSearch.query.toString())
+        }
+        display(binding.mainSearch.query.toString())
         binding.mainSearch.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String): Boolean {
                 search(query)
@@ -453,13 +560,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         searchViewModel.fetchSuggestions(newText)
                     }
                 }
-                binding.apply {
-                    searchHistoryRecycler.isVisible = showHistory
-                    searchMasterRecycler.isVisible = !showHistory && isAdvancedSearch
-                    searchAutofitResults.isVisible = !showHistory && !isAdvancedSearch
-                    // Hide suggestions when showing history or showing search results
-                    searchSuggestionsRecycler.isVisible = !showHistory && isSearchSuggestionsEnabled
-                }
+                historyMode = false
+                submitted = null
+                display(newText)
 
                 return true
             }
@@ -470,10 +573,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 is Resource.Success -> {
                     it.value.let { data ->
                         val list = data.list
-                        if (list.isNotEmpty()) {
-                            (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(
-                                list
-                            )
+                        if (submitted != null && submitted == binding.mainSearch.query.toString().trim() && !historyMode && submitted.orEmpty().length >= 2) {
+                            (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(list)
+                            empty(if (list.isEmpty()) R.string.cine_no_matches else null)
                         }
                     }
                     searchExitIcon?.alpha = 1f
@@ -481,12 +583,13 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 }
 
                 is Resource.Failure -> {
-                    // Toast.makeText(activity, "Server error", Toast.LENGTH_LONG).show()
+                    if (submitted != null && !historyMode) empty(R.string.cine_retry)
                     searchExitIcon?.alpha = 1f
                     binding.searchLoadingBar.alpha = 0f
                 }
 
                 is Resource.Loading -> {
+                    if (submitted != null && !historyMode) empty(null)
                     searchExitIcon?.alpha = 0f
                     binding.searchLoadingBar.alpha = 1f
                 }
@@ -669,6 +772,7 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
         }
 
         observe(searchViewModel.currentHistory) { list ->
+            if (historyMode) empty(if (list.isEmpty()) R.string.cine_no_history else null)
             (binding.searchHistoryRecycler.adapter as? SearchHistoryAdaptor?)?.submitList(list)
              // Scroll to top to show newest items (list is sorted by newest first)
             if (list.isNotEmpty()) {
@@ -678,7 +782,8 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
 
         // Observe search suggestions
         observe(searchViewModel.searchSuggestions) { suggestions ->
-            val hasSuggestions = suggestions.isNotEmpty()
+            val hasSuggestions = suggestions.isNotEmpty() && !historyMode && submitted == null && binding.mainSearch.query.isNotBlank()
+            if (hasSuggestions) empty(null)
             binding.searchSuggestionsRecycler.isVisible = hasSuggestions
             (binding.searchSuggestionsRecycler.adapter as? SearchSuggestionAdapter?)?.submitList(suggestions)
 

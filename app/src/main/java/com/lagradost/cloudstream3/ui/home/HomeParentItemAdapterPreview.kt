@@ -388,14 +388,14 @@ class HomeParentItemAdapterPreview(
                 homePreviewText.text = item.name.html()
                 populateChips(
                     homePreviewTags,
-                    item.tags?.take(6) ?: emptyList(),
+                    item.tags?.take(3) ?: emptyList(),
                     R.style.ChipFilledSemiTransparent,
                     null
                 )
 
 
                 bindLogo(
-                    url = item.logoUrl,
+                    url = null,
                     headers = item.posterHeaders,
                     titleView = homePreviewText,
                     logoView = homeBackgroundPosterWatermarkBadgeHolder
@@ -404,6 +404,10 @@ class HomeParentItemAdapterPreview(
                 homePreviewTags.isGone =
                     item.tags.isNullOrEmpty()
 
+                cineFeaturePlay.setOnClickListener { view ->
+                    viewModel.click(LoadClickCallback(START_ACTION_RESUME_LATEST, view, position, item))
+                }
+                cineFeatureInfo.setOnClickListener { homePreviewInfoBtt.performClick() }
                 homePreviewInfoBtt.setOnClickListener { view ->
                     viewModel.click(
                         LoadClickCallback(0, view, position, item)
@@ -527,7 +531,7 @@ class HomeParentItemAdapterPreview(
                 nextRight = FOCUS_SELF
             )
 
-            fixPaddingStatusbarMargin(topPadding)
+            if (isLayout(TV or EMULATOR)) fixPaddingStatusbarMargin(topPadding)
 
             for ((chip, watch) in toggleList) {
                 chip.isChecked = false
@@ -661,7 +665,7 @@ class HomeParentItemAdapterPreview(
                     params.height = 0
                     layoutParams = params
                 }
-            } else fixPaddingStatusbarView(homeNonePadding)
+            } else if (isLayout(TV or EMULATOR)) fixPaddingStatusbarView(homeNonePadding)
 
             when (preview) {
                 is Resource.Success -> {

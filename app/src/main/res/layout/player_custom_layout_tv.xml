@@ -348,8 +348,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="32dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="32dp"
+                    android:layout_marginTop="86dp"
+                    android:layout_marginEnd="175dp"
                     android:orientation="vertical">
 
                     <TextClock
@@ -372,17 +372,17 @@
                         android:id="@+id/player_video_title_holder"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="end">
+                        android:layout_gravity="start">
 
                         <TextView
                             android:id="@+id/player_video_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="end"
-                            android:gravity="end"
+                            android:layout_gravity="start"
+                            android:gravity="start"
                             android:maxWidth="600dp"
                             android:maxLines="2"
-                            android:textAlignment="viewEnd"
+                            android:textAlignment="viewStart"
                             android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -403,10 +403,10 @@
                         android:id="@+id/player_video_title_rez"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:gravity="end"
+                        android:layout_gravity="start"
+                        android:gravity="start"
                         android:maxWidth="600dp"
-                        android:textAlignment="viewEnd"
+                        android:textAlignment="viewStart"
                         android:textColor="@color/white"
                         android:textSize="16sp"
                         tools:text="1920x1080" />
@@ -415,7 +415,7 @@
                         android:id="@+id/player_video_info"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="end"
+                        android:layout_gravity="start"
                         android:layout_marginStart="6dp"
                         android:layout_marginBottom="2.5dp"
                         android:textColor="#B3FFFFFF"
@@ -428,7 +428,7 @@
                         android:id="@+id/player_episode_filler_holder"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="end"
+                        android:layout_gravity="start"
                         android:layout_marginTop="2dp">
 
                         <com.google.android.material.button.MaterialButton
@@ -438,6 +438,31 @@
                     </FrameLayout>
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/cine_quality_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_gravity="end|top"
+                    android:layout_marginEnd="76dp"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+                <ImageButton
+                    android:id="@+id/cine_player_settings"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="18dp"
+                    android:layout_gravity="top|end"
+                    android:contentDescription="@string/title_settings"
+                    android:src="@drawable/settings_icon_selector"
+                    android:nextFocusLeft="@id/player_go_back"
+                    android:nextFocusDown="@id/player_pause_play"
+                    android:focusable="true" />
                 <!-- Removed as it has no use anymore-->
                 <!--<androidx.mediarouter.app.MediaRouteButton
                         android:id="@+id/player_media_route_button"
@@ -580,7 +605,7 @@
                             android:contentDescription="@string/torrent_singular"
                             android:focusable="true"
                             android:nextFocusLeft="@id/player_go_forward"
-                            android:nextFocusRight="@id/player_episodes_button"
+                            android:nextFocusRight="@id/cine_player_settings"
                             android:nextFocusUp="@id/download_header_toggle"
                             android:nextFocusDown="@id/player_pause_play"
                             android:src="@drawable/baseline_downloading_24"
@@ -890,8 +915,8 @@
                         android:background="@drawable/video_tap_button"
                         android:focusable="true"
                         android:focusableInTouchMode="true"
-                        android:nextFocusUp="@id/skip_chapter_button"
                         android:nextFocusDown="@id/player_lock_holder"
+                        android:nextFocusUp="@id/cine_player_settings"
                         android:src="@drawable/netflix_pause"
 
                         android:tag="@string/tv_no_focus_tag"
@@ -954,7 +979,7 @@
 
                         app:scrubber_color="?attr/colorPrimary"
                         app:scrubber_dragged_size="26dp"
-                        app:scrubber_enabled_size="24dp"
+                        app:scrubber_enabled_size="14dp"
                         app:unplayed_color="@color/videoProgress" />
 
                     <TextView
@@ -1043,6 +1068,14 @@
                                 app:icon="@drawable/video_locked" />
                         </FrameLayout>
 
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/cine_episodes"
+                                style="@style/VideoButtonTV"
+                                android:text="@string/episodes"
+                                android:visibility="gone"
+                                android:nextFocusLeft="@id/player_lock"
+                                android:nextFocusUp="@id/player_pause_play"
+                                android:nextFocusRight="@id/player_speed_btt" />
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/player_rotate_btt"
                             style="@style/VideoButton"
@@ -1169,36 +1202,91 @@
 
     <LinearLayout
         android:id="@+id/player_episode_overlay"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_gravity="end"
+        android:visibility="gone"
+        android:padding="5dp"
         android:background="?attr/primaryBlackBackground"
         android:orientation="vertical"
-        android:padding="5dp"
-        android:visibility="gone">
+        android:layout_gravity="end"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/episodes"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="6dp" />
+            <TextView
+                android:id="@+id/cine_close_episodes"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text="×"
+                android:textSize="24sp"
+                android:background="@drawable/cine_action"
+                android:textColor="#FFFFFF"
+                android:contentDescription="@android:string/cancel"
+                android:focusable="true"
+                android:gravity="center" />
+        </LinearLayout>
+        <HorizontalScrollView
+                android:id="@+id/cine_seasons_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/cine_seasons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
         <TextView
             android:id="@+id/player_episode_overlay_title"
-            style="@style/WatchHeaderText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="0dp"
             android:padding="10dp"
+            style="@style/WatchHeaderText"
+            android:textSize="15sp"
+            android:layout_marginEnd="0dp"
             android:text="@string/episodes"
-            android:textSize="15sp" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/player_episode_list"
-            android:layout_width="400dp"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:descendantFocusability="afterDescendants"
-            android:nextFocusLeft="@id/player_episodes_button"
             android:requiresFadingEdge="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/player_episodes">
+            android:id="@+id/player_episode_list"
+            tools:listitem="@layout/player_episodes"
+            android:nextFocusLeft="@id/cine_close_episodes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:descendantFocusability="afterDescendants">
 
         </androidx.recyclerview.widget.RecyclerView>
     </LinearLayout>
+    <ImageButton
+        android:id="@+id/player_rew"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        android:focusable="false"
+        android:clickable="false"
+        tools:ignore="ContentDescription" />
+
+    <ImageButton
+        android:id="@+id/player_ffwd"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        android:focusable="false"
+        android:clickable="false"
+        tools:ignore="ContentDescription" />
 
 </FrameLayout>

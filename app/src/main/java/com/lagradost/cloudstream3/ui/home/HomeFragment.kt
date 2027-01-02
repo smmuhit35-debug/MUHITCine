@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3.ui.home
 
+import com.lagradost.cloudstream3.ui.enterPhoneScreen
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -8,6 +9,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import com.lagradost.cloudstream3.ui.cineGlass
 import android.view.ViewGroup
 import android.widget.AbsListView
 import android.widget.ArrayAdapter
@@ -400,6 +402,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
             builder.setContentView(binding.root)
             builder.show()
+            builder.cineGlass()
             builder.let { dialog ->
                 val isMultiLang = getApiProviderLangSettings().let { set ->
                     set.size > 1 || set.contains(AllLanguagesName)
@@ -444,6 +447,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         val name = getItem(position)
                         titleText?.text = name
                         val providerApi = currentValidApis[position]
+                        val selected = providerApi.name == currentApiName
+                        view.isActivated = selected
+                        view.findViewById<TextView>(R.id.cine_source_icon).text = providerApi.name.take(1).uppercase()
+                        view.findViewById<TextView>(R.id.cine_current_source).isVisible = selected
                         val isPinned =
                             pinnedphashset.contains(providerApi.name)
                         pinIcon.visibility = if (isPinned) View.VISIBLE else View.GONE
@@ -519,8 +526,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         if (isMultiLang) "${getFlagFromIso(it.lang)?.plus(" ") ?: ""}$displayName" else displayName
                     }
                     val index = currentValidApis.map { it.name }.indexOf(currentApiName)
-                    listView?.setItemChecked(index, true)
                     arrayAdapter.addAll(names)
+                    listView?.clearChoices()
+                    if (index >= 0) listView?.setItemChecked(index, true)
                     arrayAdapter.notifyDataSetChanged()
                 }
                 // pin provider on hold
@@ -662,7 +670,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
     override fun fixLayout(view: View) {
         fixSystemBarsPadding(
             view,
-            padTop = false,
+            padTop = isLayout(PHONE),
             padBottom = isLandscape(),
             padLeft = isLayout(TV or EMULATOR)
         )
@@ -673,6 +681,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     @SuppressLint("SetTextI18n")
     override fun onBindingCreated(binding: FragmentHomeBinding) {
+        if (isLayout(PHONE)) binding.root.enterPhoneScreen()
         context?.let { HomeChildItemAdapter.updatePosterSize(it) }
         (activity as? ComponentActivity)?.attachBackPressedCallback("HomeFragment_BackPress") {
             handleTvBackPress(this)
@@ -688,6 +697,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 true
             }
             homeChangeApi.setOnClickListener(apiChangeClickListener)
+            if (isLayout(TV or EMULATOR)) homeApiHolder.isGone = true
             homeSwitchAccount.setOnClickListener {
                 activity?.showAccountSelectLinear()
             }
@@ -695,10 +705,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             val homeMasterAdapter = HomeParentItemAdapterPreview(
                 homeViewModel, accountViewModel
             )
+            // Provider refreshes can update many shelves together.
+            homeMasterRecycler.itemAnimator = null
             homeMasterRecycler.setRecycledViewPool(ParentItemAdapter.sharedPool)
             homeMasterRecycler.adapter = homeMasterAdapter
 
-            homeApiFab.isVisible = isLayout(PHONE)
+            val headerSource = root.findViewById<TextView>(R.id.cine_header_source)
+            headerSource?.apply {
+                isVisible = isLayout(PHONE)
+                text = getString(R.string.home_source)
+                setOnClickListener { homeApiFab.performClick() }
+                setOnLongClickListener { homeApiFab.performLongClick() }
+            }
+            homeApiFab.isVisible = headerSource == null && isLayout(PHONE)
 
             homePreviewReloadProvider.setOnClickListener {
                 homeViewModel.loadAndCancel(
@@ -751,11 +770,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     if (isLayout(PHONE)) {
                         // Fab is only relevant to Phone
                         if (dy > 0) { //check for scroll down
-                            homeApiFab.shrink() // hide
+
                             homeRandom.shrink()
                         } else if (dy < -5) {
                             if (isLayout(PHONE)) {
-                                homeApiFab.extend() // show
+
                                 homeRandom.extend()
                             }
                         }
@@ -784,7 +803,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                             val rect = IntArray(2)
                             view.getLocationInWindow(rect)
                             scrollParent.isVisible = true
-                            scrollParent.translationY = rect[1].toFloat() - 60.toPx
+                            scrollParent.translationY = rect[1].toFloat() - 120.toPx
 
                             // Move the TV layout real time clock out of the way too
                             // We check if we have the correct layout and if the clock is enabled
@@ -823,8 +842,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             currentApiName = apiName
             val displayApiName = context?.getDisplayName(apiName) ?: apiName
             binding.apply {
-                homeApiFab.text = displayApiName
-                homeChangeApi.text = displayApiName
+                homeApiFab.text = getString(R.string.home_source) + "  ·  " + displayApiName + "   ▾"
+                homeApiFab.contentDescription = homeApiFab.text
+                root.findViewById<TextView>(R.id.cine_header_source)?.text =
+                    (displayApiName ?: getString(R.string.home_source)) + "  ▾"
+                homeChangeApi.text = "$displayApiName   ▾"
+                activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)
+                    ?.setSourceLabel(displayApiName ?: getString(R.string.home_source))
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
                 homePreviewSearchButton.isGone = (apiName == noneApi.name)
             }
@@ -988,6 +1012,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         val target =
             if (holder != null && holder.isVisible && holder.y >= 0f) R.id.home_change_api
             else View.NO_ID
+        val header = activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)
+        if (header?.isShown == true) {
+            binding?.homeChangeApi?.nextFocusUpId = header.getChildAt(1)?.id ?: View.NO_ID
+            return
+        }
         val rail = activity?.findViewById<View>(R.id.nav_rail_view) ?: return
         rail.nextFocusRightId = target
         for (focusView in arrayOf(
@@ -1032,9 +1061,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             }
             // Case 2: Focus is on plugin selector or nearby buttons -> Move to home navigation
             currentFocus.id == R.id.home_change_api ||
+            currentFocus.contentDescription == "Source" ||
             currentFocus.id == R.id.home_preview_reload_provider ||
             currentFocus.id == R.id.home_preview_search_button -> {
-                activity?.findViewById<View>(R.id.navigation_home)?.requestFocus()
+                activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)?.focusHome()
             }
             // Case 3: Any other location -> Use default back behavior
             else -> helper.runDefault()
