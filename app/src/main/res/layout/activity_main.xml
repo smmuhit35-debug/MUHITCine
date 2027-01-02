@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/homeRoot"
+    android:id="@+id/homeRoot" android:background="@drawable/muhit_sky"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation"
@@ -35,7 +35,8 @@
 
                   -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/nav_view"
+            android:id="@+id/nav_view" android:layout_marginStart="22dp" android:layout_marginEnd="22dp"
+            android:layout_marginBottom="9dp" android:elevation="5dp"
             android:layout_height="@dimen/nav_view_height"
             android:layout_width="0dp"
             app:labelVisibilityMode="unlabeled"

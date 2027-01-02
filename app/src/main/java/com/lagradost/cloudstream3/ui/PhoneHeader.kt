@@ -17,22 +17,30 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         setPaddingRelative(dp(18), 0, dp(8), 0)
-        val brandLogo = android.widget.ImageView(context).apply {
-            setImageResource(R.drawable.muhit_mark)
-            contentDescription = context.getString(R.string.app_name)
-            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
-            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES
-        }
-        addView(brandLogo, LinearLayout.LayoutParams(dp(44), dp(44)).apply {
-            marginEnd = dp(8)
-        })
         addView(android.widget.TextView(context).apply {
-            text = "MUHITCińe"
+            text = android.text.SpannableString("MUHITCińe").apply {
+                setSpan(android.text.style.ForegroundColorSpan(0xff8BE9FF.toInt()), 5, length, 0)
+            }
+            typeface = android.graphics.Typeface.SERIF
+            maxLines = 1
             setTextColor(0xfff4f4f6.toInt())
-            textSize = 17f
+            textSize = 19f
             includeFontPadding = false
             setTypeface(typeface, android.graphics.Typeface.BOLD)
         }, LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        val source = android.widget.TextView(context).apply {
+            id = R.id.cine_header_source
+            visibility = android.view.View.GONE
+            gravity = Gravity.CENTER
+            setPadding(dp(12), 0, dp(12), 0)
+            setBackgroundResource(R.drawable.cine_disc)
+            maxWidth = dp(116)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 12f
+        }
+        addView(source, LinearLayout.LayoutParams(-2, dp(42)))
         shortcut(R.drawable.netflix_download, R.string.title_downloads, R.id.navigation_downloads)
         shortcut(R.drawable.settings_icon_selector, R.string.title_settings, R.id.navigation_settings)
     }
@@ -42,11 +50,9 @@ class PhoneHeader(context: Context, attrs: AttributeSet?) : LinearLayout(context
             contentDescription = context.getString(label)
             setImageResource(icon)
             setColorFilter(0xfff4f4f6.toInt())
-            val ripple = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
             setBackgroundResource(R.drawable.cine_action)
             setOnClickListener { it.findNavController().navigate(destination) }
-        }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginStart = dp(7) })
+        }, LinearLayout.LayoutParams(dp(43), dp(43)).apply { marginStart = dp(7) })
     }
 }
 
@@ -57,41 +63,19 @@ internal fun attachPhoneIndicator(
 ) {
     bar.isItemHorizontalTranslationEnabled = false
     bar.isItemActiveIndicatorEnabled = false
-    val thickness = (3 * bar.resources.displayMetrics.density).toInt()
-    val line = android.graphics.drawable.GradientDrawable().apply {
-        setColor(0xffDE9FFF.toInt())
-        cornerRadius = thickness.toFloat()
-    }
-    bar.overlay.add(line)
-    var anim: android.animation.ValueAnimator? = null
-    fun align(id: Int, animate: Boolean) {
-        val item = bar.findViewById<android.view.View>(id) ?: return
-        val rect = android.graphics.Rect()
-        item.getDrawingRect(rect)
-        bar.offsetDescendantRectToMyCoords(item, rect)
-        if (rect.width() == 0) return
-        anim?.cancel()
-        val from = line.bounds.left
-        if (!animate || line.bounds.isEmpty || from == rect.left) {
-            line.setBounds(rect.left, 0, rect.right, thickness)
-            return
-        }
-        anim = android.animation.ValueAnimator.ofInt(from, rect.left).apply {
-            duration = 550
-            interpolator = android.view.animation.OvershootInterpolator(1.4f)
-            addUpdateListener {
-                val x = it.animatedValue as Int
-                line.setBounds(x, 0, x + rect.width(), thickness)
+    val density = bar.resources.displayMetrics.density
+    fun highlight(id: Int) {
+        for (index in 0 until bar.menu.size()) {
+            val item = bar.menu.getItem(index)
+            bar.findViewById<android.view.View>(item.itemId)?.apply {
+                if (item.itemId == id) setBackgroundResource(R.drawable.cine_active)
+                else background = null
             }
-            start()
         }
     }
-    bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-        align(bar.selectedItemId, false)
-    }
-    controller.addOnDestinationChangedListener { _, dest, _ ->
-        bar.post { align(dest.id, true) }
-    }
+    bar.setPadding((6*density).toInt(), (4*density).toInt(), (6*density).toInt(), (4*density).toInt())
+    controller.addOnDestinationChangedListener { _, _, _ -> bar.post { highlight(bar.selectedItemId) } }
+    bar.post { highlight(bar.selectedItemId) }
 }
 
 internal fun android.view.View.enterPhoneScreen() {
@@ -102,5 +86,5 @@ internal fun android.view.View.enterPhoneScreen() {
     translationY = 18f * resources.displayMetrics.density
     animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
         .setInterpolator(android.view.animation.OvershootInterpolator(1.35f))
-        .setDuration(550L).start()
+        .setDuration(240L).start()
 }

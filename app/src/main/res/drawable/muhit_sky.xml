@@ -1,7 +1,11 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><solid android:color="#0D0914"/></shape></item>
-    <item><shape><gradient android:type="radial" android:centerX="0.08" android:centerY="0.02"
-        android:gradientRadius="440dp" android:startColor="#C644205D" android:endColor="#00312041"/></shape></item>
-    <item><shape><gradient android:type="radial" android:centerX="1" android:centerY="0.57"
-        android:gradientRadius="360dp" android:startColor="#804E0E26" android:endColor="#004B1026"/></shape></item>
+    <item><shape><solid android:color="#080E20" /></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.05" android:centerY="0.01"
+        android:gradientRadius="78%" android:startColor="#E011BCD1" android:centerColor="#6511BCD1" android:endColor="#0011BCD1"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="1" android:centerY="0.36"
+        android:gradientRadius="60%" android:startColor="#E0FF803D" android:centerColor="#65FF803D" android:endColor="#00FF803D"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0" android:centerY="0.83"
+        android:gradientRadius="83%" android:startColor="#E0645AFF" android:centerColor="#65645AFF" android:endColor="#00645AFF"/></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="1" android:centerY="0.98"
+        android:gradientRadius="69%" android:startColor="#E0F53685" android:centerColor="#65F53685" android:endColor="#00F53685"/></shape></item>
 </layer-list>

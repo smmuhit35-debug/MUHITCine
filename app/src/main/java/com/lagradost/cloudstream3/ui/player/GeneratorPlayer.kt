@@ -1016,6 +1016,38 @@ class GeneratorPlayer : FullScreenPlayer() {
                 selectSourceDialog = sourceDialog
 
                 sourceDialog.show()
+                val tracksAtOpen = player.getVideoTracks()
+                val audioOptions = tracksAtOpen.allAudioTracks
+                var pendingAudio: Int? = null
+                if (audioOptions.size > 1) {
+                    val row = binding.cineAudioChoices
+                    val density = ctx.resources.displayMetrics.density
+                    audioOptions.forEachIndexed { index, track ->
+                        val chip = android.widget.CheckedTextView(ctx).apply {
+                            text = track.language?.let { fromTagToLanguageName(it) ?: it }
+                                ?: track.label ?: (index + 1).toString()
+                            isChecked = track.id == tracksAtOpen.currentAudioTrack?.id &&
+                                track.formatIndex == tracksAtOpen.currentAudioTrack?.formatIndex
+                            isFocusable = true
+                            setBackgroundResource(R.drawable.cine_option)
+                            checkMarkDrawable = androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.cine_tick)
+                            setTextColor(android.graphics.Color.WHITE)
+                            val pad = (10 * density).toInt()
+                            setPadding(pad, 0, pad, 0)
+                            gravity = android.view.Gravity.CENTER_VERTICAL
+                            setOnClickListener {
+                                pendingAudio = index
+                                for (i in 0 until row.childCount) {
+                                    (row.getChildAt(i) as android.widget.CheckedTextView).isChecked = i == index
+                                }
+                            }
+                        }
+                        row.addView(chip, android.widget.LinearLayout.LayoutParams(-2, (48 * density).toInt()).apply {
+                            marginEnd = (6 * density).toInt()
+                            bottomMargin = marginEnd
+                        })
+                    }
+                }
                 val providerList = binding.sortProviders
                 val subtitleList = binding.sortSubtitles
                 val subtitleOptionList = binding.sortSubtitlesOptions
@@ -1122,7 +1154,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                         sourceIndex = startSource
 
                         val sourcesArrayAdapter =
-                            ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                            ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                         sourcesArrayAdapter.addAll(filteredLinks.map { displayLink ->
                             val (link, uri) = displayLink.link
@@ -1180,7 +1212,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
 
                 val subsArrayAdapter =
-                    ArrayAdapter<Spanned>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<Spanned>(ctx, R.layout.cine_player_option)
                 subsArrayAdapter.add(ctx.getString(R.string.no_subtitles).html())
 
                 val subtitlesGrouped =
@@ -1209,7 +1241,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                 subtitleList.setItemChecked(subtitleGroupIndex, true)
 
                 val subsOptionsArrayAdapter =
-                    ArrayAdapter<Spanned>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<Spanned>(ctx, R.layout.cine_player_option)
 
                 subtitleOptionList.adapter = subsOptionsArrayAdapter
                 subtitleOptionList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -1368,6 +1400,11 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
 
                 binding.applyBtt.setOnClickListener {
+                    if (sourceIndex == startSource) {
+                        pendingAudio?.let { audioOptions.getOrNull(it) }?.let { track ->
+                            player.setPreferredAudioTrack(track.language, track.id, track.formatIndex)
+                        }
+                    }
                     var init = sourceIndex != startSource
                     if (subtitleGroupIndex != subtitleGroupIndexStart || subtitleOptionIndex != subtitleOptionIndexStart) {
                         init = init or if (subtitleGroupIndex <= 0) {
@@ -1432,11 +1469,12 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }
 
                 val videosArrayAdapter =
-                    ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                 videosArrayAdapter.addAll(currentVideoTracks.mapIndexed { index, format ->
-                    format.label
-                        ?: (if (format.height == NO_VALUE || format.width == NO_VALUE) index else "${format.width}x${format.height}").toString()
+                    if (format.height > 0 && format.width > 0) {
+                        (format.label ?: "${format.height}p") + "\n${format.width} × ${format.height}"
+                    } else format.label ?: index.toString()
                 })
 
                 videosList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -1468,7 +1506,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                 }.coerceAtLeast(0)
 
                 val audioArrayAdapter =
-                    ArrayAdapter<String>(ctx, R.layout.sort_bottom_single_choice)
+                    ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                 audioArrayAdapter.addAll(
                     currentAudioTracks.mapIndexed { _, track ->

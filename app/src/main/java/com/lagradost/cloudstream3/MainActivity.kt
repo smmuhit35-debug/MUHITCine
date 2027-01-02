@@ -1773,8 +1773,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 itemTextAppearanceActive = R.style.MuhitTabLabel
                 com.lagradost.cloudstream3.ui.attachPhoneIndicator(this, navController)
                 val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-                itemIconTintList = ColorStateList(states, intArrayOf(0xffDE9FFF.toInt(), 0xffD1C3DE.toInt()))
-                itemTextColor = ColorStateList(states, intArrayOf(0xfff4f4f6.toInt(), 0xffD1C3DE.toInt()))
+                itemIconTintList = ColorStateList(states, intArrayOf(0xffFFFFFF.toInt(), 0xffE1EEFF.toInt()))
+                itemTextColor = ColorStateList(states, intArrayOf(0xfff4f4f6.toInt(), 0xffE1EEFF.toInt()))
                 labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_LABELED
             }
             itemRippleColor = rippleColor

@@ -8,16 +8,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/empty_list_textview"
-        android:background="@drawable/cine_pane" android:padding="20dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_margin="30dp"
-        android:gravity="center"
-        android:visibility="gone"
-        tools:visibility="visible" />
+
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/search_bar"
@@ -233,5 +224,20 @@
             tools:ignore="ContentDescription"
             tools:visibility="visible" />
     </FrameLayout>
-
+    <LinearLayout android:id="@+id/cine_library_notice" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="center"
+        android:layout_marginStart="18dp" android:layout_marginEnd="18dp"
+        android:orientation="vertical" android:gravity="center" android:visibility="gone"
+        android:background="@drawable/cine_pane" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/cine_library_empty" android:textSize="19sp" android:textStyle="bold"
+            android:textColor="@color/cine_ink"/>
+        <TextView android:id="@+id/empty_list_textview" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center"
+            android:textColor="@color/cine_muted"/>
+        <TextView android:id="@+id/cine_browse" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:layout_marginTop="16dp" android:paddingStart="20dp" android:paddingEnd="20dp"
+            android:gravity="center" android:text="@string/cine_browse" android:focusable="true"
+            android:textStyle="bold" android:textColor="@color/cine_base" android:background="@drawable/cine_cta"/>
+    </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

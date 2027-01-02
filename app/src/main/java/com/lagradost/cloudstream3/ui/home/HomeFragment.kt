@@ -710,7 +710,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             homeMasterRecycler.setRecycledViewPool(ParentItemAdapter.sharedPool)
             homeMasterRecycler.adapter = homeMasterAdapter
 
-            homeApiFab.isVisible = isLayout(PHONE)
+            val headerSource = root.findViewById<TextView>(R.id.cine_header_source)
+            headerSource?.apply {
+                isVisible = isLayout(PHONE)
+                text = getString(R.string.home_source)
+                setOnClickListener { homeApiFab.performClick() }
+                setOnLongClickListener { homeApiFab.performLongClick() }
+            }
+            homeApiFab.isVisible = headerSource == null && isLayout(PHONE)
 
             homePreviewReloadProvider.setOnClickListener {
                 homeViewModel.loadAndCancel(
@@ -837,6 +844,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             binding.apply {
                 homeApiFab.text = getString(R.string.home_source) + "  ·  " + displayApiName + "   ▾"
                 homeApiFab.contentDescription = homeApiFab.text
+                root.findViewById<TextView>(R.id.cine_header_source)?.text =
+                    (displayApiName ?: getString(R.string.home_source)) + "  ▾"
                 homeChangeApi.text = "$displayApiName   ▾"
                 activity?.findViewById<com.lagradost.cloudstream3.ui.CineTvBar>(R.id.cine_tv_bar)
                     ?.setSourceLabel(displayApiName ?: getString(R.string.home_source))

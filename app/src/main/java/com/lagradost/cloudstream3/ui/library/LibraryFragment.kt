@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3.ui.library
 
+import androidx.navigation.findNavController
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
@@ -134,6 +135,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
         binding: FragmentLibraryBinding,
         savedInstanceState: Bundle?
     ) {
+        binding.cineBrowse.setOnClickListener { it.findNavController().navigate(R.id.navigation_search) }
         binding.sortFab.setOnClickListener(sortChangeClickListener)
         binding.librarySort.setOnClickListener(sortChangeClickListener)
 
@@ -332,7 +334,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     context?.let { LoadingPosterAdapter(it, 6 * 3) }
                 libraryLoadingOverlay.isVisible = true
                 libraryLoadingShimmer.startShimmer()
-                emptyListTextview.isVisible = false
+                cineLibraryNotice.isVisible = false
             }
         }
 
@@ -354,7 +356,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     val showNotice = pages.all { it.items.isEmpty() }
 
                     binding.apply {
-                        emptyListTextview.isVisible = showNotice
+                        cineLibraryNotice.isVisible = showNotice
                         if (showNotice) {
                             if (libraryViewModel.availableApiNames.size > 1) {
                                 emptyListTextview.setText(R.string.empty_library_logged_in_message)

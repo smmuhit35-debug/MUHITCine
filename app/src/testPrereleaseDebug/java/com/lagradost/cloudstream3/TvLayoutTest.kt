@@ -177,9 +177,27 @@ class TvLayoutTest {
         println("MUHITCine TV binding and remote navigation verified")
     }
 
+    @Test fun glassPlayerPanelsLeaveRoomForActions() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val inflater = LayoutInflater.from(context)
+        for (layout in listOf(R.layout.player_select_source_and_subs, R.layout.player_select_tracks)) {
+            val root = inflater.inflate(layout, null)
+            size(root, 800, 360)
+            val list = root.findViewById<View>(
+                if (layout == R.layout.player_select_tracks) R.id.video_tracks_list else R.id.sort_providers
+            )
+            assertTrue(list.height > 0)
+            assertTrue(root.findViewById<View>(R.id.apply_btt).left > root.findViewById<View>(R.id.cancel_btt).left)
+        }
+        val option = inflater.inflate(R.layout.cine_player_option, null) as android.widget.CheckedTextView
+        option.toggle()
+        assertTrue(option.isChecked)
+    }
+
     @Test fun sharedContentBindingsResolveOnTv() {
         val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
         val inflater = LayoutInflater.from(context)
+        com.lagradost.cloudstream3.databinding.FragmentLibraryBinding.bind(inflater.inflate(R.layout.fragment_library_tv, null))
         FragmentHomeBinding.bind(inflater.inflate(R.layout.fragment_home_tv, null))
         FragmentSearchBinding.bind(inflater.inflate(R.layout.fragment_search_tv, null))
     }

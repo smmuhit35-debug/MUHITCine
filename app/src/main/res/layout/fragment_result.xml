@@ -277,7 +277,7 @@
                         android:id="@+id/cine_backdrop"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:alpha="0.44"
+                        android:alpha="0.15"
                         android:importantForAccessibility="no"
                         android:scaleType="centerCrop" />
                     <View android:layout_width="match_parent" android:layout_height="match_parent"
@@ -430,7 +430,7 @@
 
                             <LinearLayout
                                 android:id="@+id/cine_primary_actions"
-                                android:background="@drawable/cine_pane"
+                                android:background="@android:color/transparent"
                                 android:paddingHorizontal="9dp"
                                 android:paddingVertical="4dp"
                                 android:elevation="3dp"
@@ -440,7 +440,7 @@
                                 android:orientation="vertical">
                                 <TextView android:id="@+id/cine_trailer_toggle"
                                     android:layout_width="match_parent" android:layout_height="46dp"
-                                    android:layout_marginVertical="5dp" android:gravity="center"
+                                    android:layout_marginTop="5dp" android:layout_marginBottom="5dp" android:gravity="center"
                                     android:background="@drawable/cine_action"
                                     android:text="@string/trailer" android:textSize="14sp" android:textStyle="bold"
                                     android:textColor="@color/cine_ink" android:focusable="true" android:visibility="gone"/>
@@ -540,7 +540,7 @@
                                 style="@style/WhiteButton"
                                 android:layout_width="match_parent"
                                 android:layout_gravity="center_vertical"
-                                android:layout_marginVertical="5dp"
+                                android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
                                 android:layout_marginStart="0dp"
                                 android:layout_marginEnd="0dp"
                                 android:ellipsize="end"
@@ -558,7 +558,7 @@
                                 android:visibility="gone"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginVertical="5dp">
+                                android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/result_play_movie"
@@ -571,7 +571,7 @@
                                     android:textColor="#111111"
                                     app:iconTint="#111111"
                                     app:backgroundTint="@color/cine_accent"
-                                    app:cornerRadius="10dp"
+                                    app:cornerRadius="25dp"
                                     android:layout_gravity="center_vertical"
                                     android:layout_marginStart="0dp"
                                     android:layout_marginEnd="0dp"
@@ -597,9 +597,9 @@
                                     android:textAllCaps="false"
                                     android:maxLines="1"
                                     android:ellipsize="end"
-                                    app:backgroundTint="#674E3C69"
+                                    app:backgroundTint="#83101E38"
                                     app:strokeWidth="1dp" app:strokeColor="#55FFFFFF"
-                                    app:cornerRadius="10dp" />
+                                    app:cornerRadius="25dp" />
                             </LinearLayout>
                             </LinearLayout>
                             <!--
@@ -646,7 +646,7 @@
                                                 android:layout_marginTop="0dp"
 
                                                 android:layout_marginBottom="10dp"
-                                                android:backgroundTint="#100B18"
+                                                android:backgroundTint="#900C1733"
 
                                                 android:minWidth="100dp"
                                                 android:nextFocusLeft="@id/result_back"
