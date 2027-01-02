@@ -27,7 +27,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
             height = width
         }
         background = RippleDrawable(
-            ColorStateList.valueOf(0x44DE9FFF),
+            ColorStateList.valueOf(0x4487E7FF),
             GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(fill)
@@ -39,7 +39,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                 addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(fill)
-                    setStroke(dp(4), 0xffDE9FFF.toInt())
+                    setStroke(dp(4), 0xff87E7FF.toInt())
                 })
                 addState(intArrayOf(), normal)
             }
@@ -84,7 +84,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                     for (state in listOf(android.R.attr.state_focused, android.R.attr.state_pressed)) {
                         addState(intArrayOf(state), GradientDrawable().apply {
                             cornerRadius = dp(12).toFloat()
-                            setColor(0xff743785.toInt())
+                            setColor(0xff196782.toInt())
                         })
                     }
                 }
@@ -119,7 +119,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     }
     if (tv) {
         playerVideoTitle.setTextColor(Color.WHITE)
-        playerVideoTitleRez.setTextColor(0xffF0C8FF.toInt())
+        playerVideoTitleRez.setTextColor(0xffBFEEFF.toInt())
     }
     cineQualityBadge.background = GradientDrawable().apply {
         setColor(0x33ffffff)
@@ -146,7 +146,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     }
     playerEpisodeOverlay.setPadding(dp(14), dp(8), dp(14), 0)
     playerEpisodeOverlay.isClickable = true
-    playerEpisodeOverlayTitle.setTextColor(0xffF0C8FF.toInt())
+    playerEpisodeOverlayTitle.setTextColor(0xffBFEEFF.toInt())
     playerEpisodeOverlayTitle.textSize = 13f
     skipChapterButton.apply {
         backgroundTintList = ColorStateList.valueOf(Color.WHITE)
@@ -160,10 +160,10 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
                 is MaterialButton -> child.apply {
                     backgroundTintList = ColorStateList(
                         arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
-                        intArrayOf(0xff743785.toInt(), 0x22FFFFFF)
+                        intArrayOf(0xff196782.toInt(), 0x22FFFFFF)
                     )
                     strokeWidth = dp(1)
-                    strokeColor = ColorStateList.valueOf(0x48F0C8FF)
+                    strokeColor = ColorStateList.valueOf(0x48BFEEFF)
                     cornerRadius = dp(24)
                     iconTint = ColorStateList.valueOf(Color.WHITE)
                     setTextColor(Color.WHITE)
@@ -208,7 +208,7 @@ internal fun PlayerCustomLayoutBinding.applyMuhitControls(tv: Boolean) {
     exoPosition.textSize = 12f
     exoDuration.textSize = 12f
     exoProgress.apply {
-        setPlayedColor(0xffDE9FFF.toInt())
+        setPlayedColor(0xff87E7FF.toInt())
         setBufferedColor(0x45FFFFFF)
         setUnplayedColor(0x30FFFFFF)
         setScrubberColor(Color.WHITE)

@@ -15,7 +15,7 @@
         android:paddingHorizontal="18dp"
         android:paddingTop="18dp"
         android:paddingBottom="10dp"
-        android:textSize="16sp"
+        android:textSize="20sp" android:fontFamily="serif"
         android:textColor="#F4F4F6"
         tools:text="@string/continue_watching"
         app:drawableRightCompat="@drawable/ic_baseline_arrow_forward_24"

@@ -70,17 +70,17 @@ internal fun PhoneExtensions(openManager: (String?) -> Unit) {
     var json by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Inspection?>(null) }
     val ink = Color(0xFFF4F4F6)
-    val muted = Color(0xFFD1C3DE)
-    val teal = Color(0xFFDE9FFF)
+    val muted = Color(0xFFDEEDFF)
+    val teal = Color(0xFF87E7FF)
     val field = OutlinedTextFieldDefaults.colors(
         focusedTextColor = ink, unfocusedTextColor = ink,
-        focusedContainerColor = Color(0xFF271D35), unfocusedContainerColor = Color(0xFF271D35),
+        focusedContainerColor = Color(0xFF172944), unfocusedContainerColor = Color(0xFF172944),
         focusedBorderColor = Color.White, unfocusedBorderColor = Color(0xFF624A73),
         cursorColor = teal
     )
     Column(
         Modifier.fillMaxSize()
-            .background(Brush.linearGradient(listOf(Color(0xFF442158), Color(0xFF100B18), Color(0xFF100B18))))
+            .background(Brush.linearGradient(listOf(Color(0xFF442158), Color(0xFF080E20), Color(0xFF080E20))))
             .displayCutoutPadding().imePadding().verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {

@@ -21,8 +21,6 @@
     <color name="cine_base">#080F21</color>
     <color name="cine_surface">#AC12203D</color>
     <item name="cine_first_key" type="id"/>
-    <string name="cine_browse">Browse titles</string>
-    <string name="cine_library_empty">Your library is empty</string>
     <string name="cine_video_quality">Video quality</string>
     <string name="cine_sources">Sources</string>
     <string name="cine_format">Format</string>

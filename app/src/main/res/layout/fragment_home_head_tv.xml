@@ -193,7 +193,7 @@
                             android:clickable="true"
                             android:text="@string/home_play"
                             android:textStyle="bold"
-                            android:textColor="#160D1D"
+                            android:textColor="#0A172B"
                             android:background="@drawable/cine_primary"
                             android:nextFocusUp="@id/home_preview_info_btt"
                             android:nextFocusLeft="@id/cine_tv_home"

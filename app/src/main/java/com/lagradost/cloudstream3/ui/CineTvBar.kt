@@ -27,16 +27,16 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         label.background = GradientDrawable().apply {
             cornerRadius = dp(22).toFloat()
             setColor(when {
-                focus -> 0xffDE9FFF.toInt()
-                label.tag == "profile" -> 0xff743785.toInt()
-                selected -> 0x4dDE9FFF
+                focus -> 0xff87E7FF.toInt()
+                label.tag == "profile" -> 0xff196782.toInt()
+                selected -> 0x4d87E7FF
                 else -> Color.TRANSPARENT
             })
         }
         label.setTextColor(when {
-            focus -> 0xff180C22.toInt()
+            focus -> 0xff081527.toInt()
             selected -> Color.WHITE
-            else -> 0xffD1C3DE.toInt()
+            else -> 0xffDEEDFF.toInt()
         })
         val zoom = if (focus) 1.1f else 1f
         label.animate().scaleX(zoom).scaleY(zoom).setDuration(180).start()
@@ -96,7 +96,7 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
         setBackgroundResource(R.drawable.muhit_tabs)
         addView(TextView(context).apply {
             text = android.text.SpannableString("MUHIT\nCINE").apply {
-                setSpan(android.text.style.ForegroundColorSpan(0xffDE9FFF.toInt()), 6, 10, 0)
+                setSpan(android.text.style.ForegroundColorSpan(0xff87E7FF.toInt()), 6, 10, 0)
             }
             setTextColor(Color.WHITE)
             textSize = 12f
@@ -170,10 +170,10 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
             setOnClickListener { sourceAction?.invoke() }
             background = GradientDrawable().apply {
                 cornerRadius = dp(18).toFloat()
-                setColor(0x337D4C99)
-                setStroke(dp(1), 0x667D4C99)
+                setColor(0x335ECDFF)
+                setStroke(dp(1), 0x665ECDFF)
             }
-            setTextColor(0xffE8DDF2.toInt())
+            setTextColor(0xffE2F4FF.toInt())
         }
         sourceLabel = sourceButton
         addView(sourceButton, LayoutParams(dp(142), dp(30)))
@@ -187,7 +187,7 @@ class CineTvBar(context: Context, attrs: AttributeSet?) : LinearLayout(context, 
             textSize = 11f
             format12Hour = "h:mm"
             format24Hour = "HH:mm"
-            setTextColor(0xffD1C3DE.toInt())
+            setTextColor(0xffDEEDFF.toInt())
         }, LayoutParams(dp(48), dp(30)))
         tab(View.NO_ID, "Profile")
         tabs.values.first().nextFocusLeftId = tabs.values.first().id

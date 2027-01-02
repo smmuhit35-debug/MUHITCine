@@ -8,7 +8,7 @@
 
     <FrameLayout
             android:id="@+id/result_top_bar"
-            android:background="@drawable/muhit_sky"
+            android:background="@color/cine_base"
             android:paddingStart="@dimen/result_padding"
             android:paddingEnd="@dimen/result_padding"
             android:layout_width="match_parent"
@@ -51,8 +51,10 @@
                 app:tint="?attr/white" />
         </LinearLayout>
 
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginStart="80dp" android:fillViewport="true" android:scrollbars="none">
         <LinearLayout
-                android:gravity="end"
+                android:gravity="end|center_vertical"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:id="@+id/media_route_button_holder"
@@ -78,9 +80,9 @@
                     tools:visibility="visible"
 
                     android:id="@+id/result_subscribe"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_margin="5dp"
+                    android:layout_width="42dp" android:padding="10dp"
+                    android:layout_height="42dp"
+                    android:layout_margin="3dp"
                     android:elevation="10dp"
                     android:tooltipText="@string/subscribe_tooltip"
                     android:background="@drawable/cine_action"
@@ -95,9 +97,9 @@
                 android:nextFocusRight="@id/result_share"
 
                 android:id="@+id/result_favorite"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:layout_margin="5dp"
+                android:layout_width="42dp" android:padding="10dp"
+                android:layout_height="42dp"
+                android:layout_margin="3dp"
                 android:elevation="10dp"
                 android:tooltipText="@string/action_add_to_favorites"
                 android:background="@drawable/cine_action"
@@ -112,9 +114,9 @@
                     android:nextFocusRight="@id/result_open_in_browser"
 
                     android:id="@+id/result_share"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_margin="5dp"
+                    android:layout_width="42dp" android:padding="10dp"
+                    android:layout_height="42dp"
+                    android:layout_margin="3dp"
                     android:elevation="10dp"
                     android:tooltipText="@string/result_share"
                     android:background="@drawable/cine_action"
@@ -130,9 +132,9 @@
                     android:nextFocusRight="@id/result_search"
 
                     android:id="@+id/result_open_in_browser"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_margin="5dp"
+                    android:layout_width="42dp" android:padding="10dp"
+                    android:layout_height="42dp"
+                    android:layout_margin="3dp"
                     android:elevation="10dp"
                     android:tooltipText="@string/result_open_in_browser"
                     android:background="@drawable/cine_action"
@@ -150,7 +152,7 @@
                     android:id="@+id/result_search"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_margin="5dp"
+                    android:layout_margin="3dp"
                     android:elevation="10dp"
                     android:tooltipText="@string/result_search_tooltip"
                     android:background="@drawable/cine_action"
@@ -166,9 +168,9 @@
                     android:nextFocusLeft="@id/result_search"
 
                     android:id="@+id/result_recommendations_btt"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_margin="5dp"
+                    android:layout_width="42dp" android:padding="10dp"
+                    android:layout_height="42dp"
+                    android:layout_margin="3dp"
                     android:elevation="10dp"
                     android:tooltipText="@string/recommendations_tooltip"
                     android:background="@drawable/cine_action"
@@ -177,6 +179,7 @@
                     android:contentDescription="@string/result_open_in_browser"
                     app:tint="?attr/textColor" />
         </LinearLayout>
+        </HorizontalScrollView>
     </FrameLayout>
 
     <FrameLayout

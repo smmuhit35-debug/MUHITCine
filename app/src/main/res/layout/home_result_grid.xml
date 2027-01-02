@@ -12,7 +12,7 @@
     android:layout_marginBottom="2dp"
     android:elevation="4dp"
     android:foreground="@drawable/outline_drawable"
-    app:cardBackgroundColor="#271D35"
+    app:cardBackgroundColor="#172944"
     app:cardCornerRadius="10dp">
 
     <ImageView

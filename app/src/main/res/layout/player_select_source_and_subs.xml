@@ -41,7 +41,7 @@
                     android:paddingTop="10dp"
                     android:paddingEnd="6dp"
                     android:paddingBottom="10dp"
-                    android:text="@string/pick_source"
+                    android:text="@string/cine_sources"
                     android:textColor="?attr/textColor"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -62,7 +62,7 @@
             </LinearLayout>
 
             <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
-                <LinearLayout android:id="@+id/cine_audio_choices" android:layout_width="wrap_content"
+                <LinearLayout android:id="@+id/cine_audio_choices" android:contentDescription="@string/cine_audio" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:orientation="horizontal"/>
             </HorizontalScrollView>
             <ListView
