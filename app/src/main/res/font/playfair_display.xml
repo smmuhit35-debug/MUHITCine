@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Playfair Display (SIL OFL), variable font. Bold (700) is used by the MUHITCine reference titles.
+     android:fontVariationSettings applies on API 26+; API 23-25 use the font's default weight. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/playfair_display_var"
+        android:fontStyle="normal"
+        android:fontWeight="700"
+        android:fontVariationSettings="'wght' 700" />
+</font-family>
