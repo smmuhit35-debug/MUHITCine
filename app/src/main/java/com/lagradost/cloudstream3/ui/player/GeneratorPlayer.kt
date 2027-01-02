@@ -1169,6 +1169,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
                         providerList.setOnItemClickListener { _, _, which, _ ->
                             sourceIndex = which
+                            binding.cineAudioChoices.isVisible = which == startSource
                             providerList.setItemChecked(which, true)
                         }
 
@@ -1472,7 +1473,7 @@ class GeneratorPlayer : FullScreenPlayer() {
                     ArrayAdapter<String>(ctx, R.layout.cine_player_option)
 
                 videosArrayAdapter.addAll(currentVideoTracks.mapIndexed { index, format ->
-                    if (format.height > 0 && format.width > 0) {
+                    if ((format.height ?: 0) > 0 && (format.width ?: 0) > 0) {
                         (format.label ?: "${format.height}p") + "\n${format.width} × ${format.height}"
                     } else format.label ?: index.toString()
                 })

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="8dp" android:background="@drawable/muhit_sky">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,7 +15,7 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:id="@+id/sort_sources_holder"
+            android:id="@+id/sort_sources_holder" android:padding="10dp" android:background="@drawable/cine_pane"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -34,7 +34,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/pick_source"
+                    android:text="@string/cine_sources"
                     android:textColor="?attr/textColor"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -52,19 +52,23 @@
                     tools:text="@string/profile_number" />
             </LinearLayout>
 
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:id="@+id/cine_audio_choices" android:contentDescription="@string/cine_audio" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="horizontal"/>
+            </HorizontalScrollView>
             <ListView
                 android:id="@+id/sort_providers"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:background="?attr/primaryBlackBackground"
+                android:background="@android:color/transparent" android:divider="@android:color/transparent" android:dividerHeight="5dp"
                 android:listSelector="@drawable/outline_drawable_forced"
                 android:requiresFadingEdge="vertical"
                 tools:listitem="@layout/sort_bottom_single_choice" />
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/sort_subtitles_holder"
+            android:id="@+id/sort_subtitles_holder" android:padding="10dp" android:background="@drawable/cine_pane"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -128,7 +132,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent" android:divider="@android:color/transparent" android:dividerHeight="5dp"
                     android:listSelector="@drawable/outline_drawable_forced"
                     android:requiresFadingEdge="vertical"
                     tools:listitem="@layout/sort_bottom_single_choice" />
@@ -138,7 +142,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="?attr/primaryBlackBackground"
+                    android:background="@android:color/transparent" android:divider="@android:color/transparent" android:dividerHeight="5dp"
                     android:listSelector="@drawable/outline_drawable_forced"
                     android:requiresFadingEdge="vertical"
                     tools:listitem="@layout/sort_bottom_single_choice" />
@@ -155,17 +159,18 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/apply_btt"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:text="@string/sort_apply"
-            style="@style/WhiteButton" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/cancel_btt"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:text="@string/sort_cancel"
-            style="@style/BlackButton" />
+            style="@style/BlackButton" android:textColor="@color/cine_ink"
+            app:cornerRadius="26dp" app:strokeWidth="1dp" app:strokeColor="#55FFFFFF" app:backgroundTint="#731C2943" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/apply_btt"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/sort_apply"
+            style="@style/WhiteButton" android:textColor="@color/cine_base"
+            app:cornerRadius="26dp" android:layout_marginStart="10dp" app:backgroundTint="@color/cine_accent" />
     </LinearLayout>
 </LinearLayout>

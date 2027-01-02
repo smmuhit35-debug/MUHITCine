@@ -177,6 +177,16 @@ class TvLayoutTest {
         println("MUHITCine TV binding and remote navigation verified")
     }
 
+    @Test @Config(qualifiers = "w390dp-h820dp-port-night")
+    fun portraitPlayerBindsAudioAndSubtitles() {
+        val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
+        val ui = com.lagradost.cloudstream3.databinding.PlayerSelectSourceAndSubsBinding.inflate(LayoutInflater.from(context))
+        size(ui.root, 390, 740)
+        assertTrue(ui.sortSourcesHolder.bottom <= ui.sortSubtitlesHolder.top)
+        assertTrue(ui.sortProviders.height > 0 && ui.sortSubtitles.height > 0)
+        assertNotNull(ui.cineAudioChoices)
+    }
+
     @Test fun glassPlayerPanelsLeaveRoomForActions() {
         val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme)
         val inflater = LayoutInflater.from(context)
