@@ -15,7 +15,7 @@
         android:paddingHorizontal="18dp"
         android:paddingTop="18dp"
         android:paddingBottom="10dp"
-        android:fontFamily="serif"
+        android:fontFamily="@font/playfair_display"
         android:textStyle="bold"
         android:textSize="20sp"
         android:textColor="#F4F4F6"
